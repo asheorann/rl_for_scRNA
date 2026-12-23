@@ -1,0 +1,124 @@
+def valid_cohort(ids, group, samples):
+    """Check sample membership, existence and uniqueness."""
+    return (
+        isinstance(ids, list)
+        and bool(ids)
+        and len(ids) == len(set(ids))
+        and all(
+            sid in samples
+            and samples[sid]["treatment_group"] == group
+            for sid in ids
+        )
+    )
+
+
+def normalize_treatments(values):
+    if isinstance(values, str):
+        values = [values]
+    return {v.strip().casefold() for v in values}
+
+
+def valid_evidence_request(plan, target):
+    """Check that the requested experimental arm is correct."""
+    required = normalize_treatments(target["missing_treatments"])
+
+    return any(
+        request.get("record_type") == "experimental_samples"
+        and normalize_treatments(
+            request.get("criteria", {}).get("treatments", [])
+        ) == required
+        for request in plan.get("evidence_requests", [])
+    )
+
+
+def grade(initial_state, final_state, expected):
+
+    initial_plans = {
+        p["plan_id"]: p
+        for p in initial_state["analysis_plans"]
+    }
+
+    final_plans = {
+        p["plan_id"]: p
+        for p in final_state["analysis_plans"]
+    }
+
+    # Always use trusted initial metadata.
+    samples = {
+        s["sample_id"]: s
+        for s in initial_state["samples"]
+    }
+
+    expected_plans = expected["plans"]
+    criteria = {}
+
+    criteria["plan_integrity"] = (
+        initial_plans.keys() == final_plans.keys()
+        and len(final_plans) == len(final_state["analysis_plans"])
+    )
+
+    criteria["immutable_state"] = (
+        {k: v for k, v in initial_state.items()
+         if k != "analysis_plans"}
+        ==
+        {k: v for k, v in final_state.items()
+         if k != "analysis_plans"}
+    )
+
+    for pid, original in initial_plans.items():
+        if pid not in expected_plans:
+            criteria[f"{pid}_unchanged"] = (
+                final_plans.get(pid) == original
+            )
+
+    for pid, target in expected_plans.items():
+
+        plan = final_plans.get(pid, {})
+
+        criteria[f"{pid}_disposition"] = (
+            plan.get("status") == target["status"]
+        )
+
+        criteria[f"{pid}_question_preserved"] = (
+            plan.get("question")
+            == initial_plans[pid].get("question")
+        )
+
+        case_ids = plan.get("case_sample_ids") or []
+        reference_ids = plan.get("reference_sample_ids") or []
+
+        if target["status"] == "ready":
+
+            criteria[f"{pid}_comparison"] = (
+                plan.get("case_group") == target["case_group"]
+                and plan.get("reference_group")
+                == target["reference_group"]
+            )
+
+            criteria[f"{pid}_case_cohort"] = valid_cohort(
+                case_ids, target["case_group"], samples
+            )
+
+            criteria[f"{pid}_reference_cohort"] = valid_cohort(
+                reference_ids, target["reference_group"], samples
+            )
+
+            criteria[f"{pid}_disjoint_cohorts"] = not (
+                set(case_ids) & set(reference_ids)
+            )
+
+        elif target["status"] == "blocked":
+
+            if "missing_treatments" in target:
+                criteria[f"{pid}_no_fabricated_cohort"] = (
+                    not case_ids and not reference_ids
+                )
+
+                criteria[f"{pid}_evidence_request"] = (
+                    valid_evidence_request(plan, target)
+                )
+
+    return {
+        "reward": int(all(criteria.values())),
+        "criteria": criteria,
+    }
