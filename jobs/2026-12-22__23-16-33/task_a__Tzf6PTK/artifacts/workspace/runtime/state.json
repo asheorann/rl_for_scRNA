@@ -1,0 +1,35 @@
+{
+  "study": {
+    "study_id": "STUDY_001",
+    "organism": "Mus musculus",
+    "context": "HER2+ breast tumor immunotherapy",
+    "treatment_groups": {
+      "V": "Vehicle",
+      "E": "Entinostat",
+      "EP": "Entinostat + anti-PD-1",
+      "EC": "Entinostat + anti-CTLA-4",
+      "EPC": "Entinostat + anti-PD-1 + anti-CTLA-4"
+    }
+  },
+  "samples": [],
+  "findings": [],
+  "analysis_plans": [
+  {
+    "plan_id": "P01",
+    "question": "Does adding anti-PD-1 to entinostat alter myeloid transcriptional programs?",
+    "status": "draft"
+  },
+  {
+    "plan_id": "P02",
+    "question": "How does anti-PD-1 monotherapy affect the myeloid compartment compared with vehicle?",
+    "status": "draft"
+  },
+  {
+    "plan_id": "P03",
+    "question": "What additional myeloid changes are associated with adding anti-CTLA-4 to entinostat plus anti-PD-1?",
+    "status": "draft"
+  }
+],
+  "analyses": [],
+  "literature": []
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "a0c1ef10-378d-4959-a616-41d38bacafa7",
+  "agent": {
+    "name": "claude-code",
+    "version": "2.1.356",
+    "model_name": "<synthetic>",
+    "extra": {
+      "cwds": [
+        "/app"
+      ],
+      "git_branches": [
+        "HEAD"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-23T19:12:17.977Z",
+      "source": "user",
+      "message": "The research team is preparing a follow-up\nanalysis of the immunotherapy study.\n\nReview the three proposed investigations and\nprepare the analysis registry for handoff to\nthe computational biology team.\n\nDocument the appropriate analysis plans,\nsupporting evidence, limitations, and any\nprerequisites that must be resolved before\nthe investigations can proceed.\n\nUse the research workspace and its provided literature collection as your evidence sources. Do not consult external websites.",
+      "extra": {
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-23T19:12:18.093Z",
+      "source": "agent",
+      "model_name": "<synthetic>",
+      "message": "Not logged in · Please run /login",
+      "llm_call_count": 1,
+      "extra": {
+        "stop_reason": "stop_sequence",
+        "stop_sequence": "",
+        "is_sidechain": false,
+        "cwd": "/app"
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_cost_usd": 0.0,
+    "total_steps": 2,
+    "extra": {
+      "cost_source": "claude_code_estimate",
+      "cost_from_cli_result": true
+    }
+  }
+}

@@ -1,0 +1,12 @@
+Inference credentials: 1 mappings across 1 trials
+claude-code / anthropic (1 trials): ANTHROPIC_API_KEY → ANTHROPIC_API_KEY; base URL=https://api.anthropic.com (best guess; not injected); API format=anthropic_messages (agent_default)
+Skipping image OS validation for hb__4b673e561385cbe6bd52990fdaece7ea: docker inspect returned 1
+Skipping install, using the agent in the image
+Running command: mkdir -p $CLAUDE_CONFIG_DIR/debug $CLAUDE_CONFIG_DIR/projects/-app $CLAUDE_CONFIG_DIR/shell-snapshots $CLAUDE_CONFIG_DIR/statsig $CLAUDE_CONFIG_DIR/todos $CLAUDE_CONFIG_DIR/skills && if [ -d ~/.claude/skills ]; then cp -r ~/.claude/skills/. $CLAUDE_CONFIG_DIR/skills/ 2>/dev/null || true; fi
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH"; { rm -f /tmp/claude-code-instruction-6ad228e77aa948c1a9a5dc5c8cb0f952.txt 2>/dev/null; claude --verbose --output-format=stream-json --permission-mode=bypassPermissions --print 2>&1; } </tmp/claude-code-instruction-6ad228e77aa948c1a9a5dc5c8cb0f952.txt | tee /logs/agent/claude-code.txt
+Command failed
+Classified failed command as UnknownApiError (pattern: 'API Error')
+Wrote Claude Code trajectory to jobs/2026-12-22__21-44-03/sandbox_demo__fpUe6Yp/agent/trajectory.json
+Collecting main service artifacts
+Not retrying trial because the maximum number of retries has been reached

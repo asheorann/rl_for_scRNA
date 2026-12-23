@@ -1,0 +1,73 @@
+{
+  "study": {
+    "study_id": "TEST_STUDY",
+    "organism": "Mus musculus",
+    "context": "Test fixture for Task B/C tools",
+    "treatment_groups": {
+      "V": "Vehicle",
+      "T": "Treatment"
+    },
+    "metadata_notes": ["Test fixture for unit testing research record tools"]
+  },
+  "samples": [
+    {
+      "sample_id": "TS001",
+      "mouse_id": "TM001",
+      "treatment_group": "V",
+      "sequencing_batch": "X",
+      "n_cells": 1000,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "TS002",
+      "mouse_id": "TM002",
+      "treatment_group": "V",
+      "sequencing_batch": "X",
+      "n_cells": 1200,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "TS003",
+      "mouse_id": "TM003",
+      "treatment_group": "T",
+      "sequencing_batch": "X",
+      "n_cells": 1100,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "TS004",
+      "mouse_id": "TM004",
+      "treatment_group": "T",
+      "sequencing_batch": "X",
+      "n_cells": 900,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F001",
+      "description": "Treatment increases marker expression",
+      "status": "preliminary",
+      "source": "initial_observation"
+    },
+    {
+      "finding_id": "F002",
+      "description": "Batch effects are minimal",
+      "status": "preliminary",
+      "source": "quality_control"
+    }
+  ],
+  "analysis_plans": [
+    {
+      "plan_id": "TP01",
+      "question": "Does treatment alter gene expression?",
+      "status": "draft"
+    }
+  ],
+  "analyses": [],
+  "documents": []
+}

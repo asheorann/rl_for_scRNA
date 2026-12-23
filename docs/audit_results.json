@@ -1,0 +1,347 @@
+{
+  "audit_date": "2026-12-22T23:52:05.988331",
+  "files": {
+    "matrix": {
+      "path": "/home/anushkas2003/projects/rl_for_scRNA/data/raw/GSE166321_aggrmatrix.mtx.gz",
+      "exists": true,
+      "md5": "6abaeee543345101c520294c45ee601f",
+      "size_bytes": 439637170,
+      "immutable": true
+    },
+    "barcodes": {
+      "path": "/home/anushkas2003/projects/rl_for_scRNA/data/raw/GSE166321_aggrbarcodes.tsv.gz",
+      "exists": true,
+      "md5": "5ac0289267db2fbf8abb07218be0f99b",
+      "size_bytes": 298444,
+      "immutable": true
+    },
+    "features": {
+      "path": "/home/anushkas2003/projects/rl_for_scRNA/data/raw/GSE166321_aggrfeatures.tsv.gz",
+      "exists": true,
+      "md5": "aee7b6f2cf83ee113b1d6f5f070915a7",
+      "size_bytes": 251118,
+      "immutable": true
+    }
+  },
+  "checks": {
+    "dimensions": {
+      "verification_type": "EXACT",
+      "orig_genes": 27998,
+      "orig_cells": 57029,
+      "orig_nnz": 115750807,
+      "h5_genes": 27998,
+      "h5_cells": 57029,
+      "h5_nnz": 115750807,
+      "genes_match": true,
+      "cells_match": true,
+      "nnz_match": true,
+      "all_match": true
+    },
+    "barcodes": {
+      "verification_type": "EXACT",
+      "h5_count": 57029,
+      "orig_count": 57029,
+      "count_match": true,
+      "exact_matches": 57029,
+      "exact_match_rate": 1.0,
+      "all_match": true
+    },
+    "genes": {
+      "verification_type": "EXACT",
+      "h5_count": 27998,
+      "orig_count": 27998,
+      "count_match": true,
+      "symbol_exact_matches": 27933,
+      "symbol_prefix_matches": 65,
+      "symbol_match_rate": 0.9976784056004,
+      "n_duplicates_handled": 65,
+      "gene_id_matches": 27998,
+      "gene_id_match_rate": 1.0,
+      "gene_ids_all_match": true
+    },
+    "count_integrity": {
+      "verification_type": "SPOT_CHECK",
+      "n_samples": 500,
+      "matches": 500,
+      "mismatches": 0,
+      "mismatch_details": [],
+      "match_rate": 1.0,
+      "all_matched": true
+    },
+    "barcode_mapping": {
+      "verification_type": "EXACT",
+      "errors": [],
+      "expected_samples": [
+        "AE3DGELIB",
+        "AEC13DGELIB",
+        "AEC23DGELIB",
+        "AEP13DGELIB",
+        "AEP23DGELIB",
+        "AEPC13DGELIB",
+        "AEPC23DGELIB",
+        "AV3DGELIB",
+        "BE3DGELIB",
+        "BEC13DGELIB",
+        "BEC23DGELIB",
+        "BEP13DGELIB",
+        "BEP23DGELIB",
+        "BEPC13DGELIB",
+        "BEPC23DGELIB",
+        "BV3DGELIB"
+      ],
+      "found_samples": [
+        "BEP23DGELIB",
+        "BEP13DGELIB",
+        "AEC13DGELIB",
+        "BE3DGELIB",
+        "AV3DGELIB",
+        "BEPC23DGELIB",
+        "BEPC13DGELIB",
+        "AEP23DGELIB",
+        "AE3DGELIB",
+        "AEP13DGELIB",
+        "AEPC23DGELIB",
+        "BEC13DGELIB",
+        "BEC23DGELIB",
+        "BV3DGELIB",
+        "AEPC13DGELIB",
+        "AEC23DGELIB"
+      ],
+      "samples_match": true,
+      "expected_treatments": [
+        "EP",
+        "EC",
+        "EPC",
+        "E",
+        "V"
+      ],
+      "found_treatments": [
+        "EP",
+        "EC",
+        "EPC",
+        "E",
+        "V"
+      ],
+      "treatments_match": true,
+      "suffix_distribution": {
+        "1": 2176,
+        "2": 3665,
+        "3": 2899,
+        "4": 4145,
+        "5": 2970,
+        "6": 3223,
+        "7": 5294,
+        "8": 4443,
+        "9": 2874,
+        "10": 3000,
+        "11": 3330,
+        "12": 4092,
+        "13": 3363,
+        "14": 4465,
+        "15": 3180,
+        "16": 3910
+      },
+      "all_16_suffixes": true
+    },
+    "no_transformations": {
+      "verification_type": "HEURISTIC",
+      "values_are_integers": true,
+      "has_negative": false,
+      "min_value": 1.0,
+      "max_value": 183.0,
+      "mean_value": 4.424,
+      "has_very_small_nonzero": false,
+      "likely_raw_counts": true
+    }
+  },
+  "h5_structure": {
+    "keys": [
+      "X",
+      "layers",
+      "obs",
+      "obsm",
+      "obsp",
+      "uns",
+      "var",
+      "varm",
+      "varp"
+    ],
+    "X_format": "sparse",
+    "X_keys": [
+      "data",
+      "indices",
+      "indptr"
+    ],
+    "X_nnz": 115750807,
+    "X_dtype": "float64",
+    "X_indices_shape": [
+      115750807
+    ],
+    "X_indptr_shape": [
+      57030
+    ],
+    "X_n_rows": 57029,
+    "obs_keys": [
+      "_index",
+      "barcode",
+      "mouse_id",
+      "sample_idx",
+      "sample_name",
+      "sequencing_run",
+      "treatment"
+    ],
+    "n_cells": 57029,
+    "first_10_barcodes": [
+      "AAACCTGAGTCCAGGA-1",
+      "AAACCTGCAATGGAAT-1",
+      "AAACCTGCAGCTCGCA-1",
+      "AAACCTGTCATCGCTC-1",
+      "AAACCTGTCTAACTTC-1",
+      "AAACGGGAGTCTTGCA-1",
+      "AAACGGGCACCATCCT-1",
+      "AAACGGGGTAGCTAAA-1",
+      "AAACGGGGTCGAACAG-1",
+      "AAACGGGGTCTGATCA-1"
+    ],
+    "last_10_barcodes": [
+      "TTTGGTTGTCAGTGGA-16",
+      "TTTGGTTGTTACGGAG-16",
+      "TTTGGTTTCGATAGAA-16",
+      "TTTGGTTTCGGAAACG-16",
+      "TTTGGTTTCGTTACAG-16",
+      "TTTGGTTTCTCTTATG-16",
+      "TTTGTCAAGCAAATCA-16",
+      "TTTGTCAAGCCGGTAA-16",
+      "TTTGTCAGTGTTCTTT-16",
+      "TTTGTCAGTTGGTGGA-16"
+    ],
+    "sample_name_categories": [
+      "AE3DGELIB",
+      "AEC13DGELIB",
+      "AEC23DGELIB",
+      "AEP13DGELIB",
+      "AEP23DGELIB",
+      "AEPC13DGELIB",
+      "AEPC23DGELIB",
+      "AV3DGELIB",
+      "BE3DGELIB",
+      "BEC13DGELIB",
+      "BEC23DGELIB",
+      "BEP13DGELIB",
+      "BEP23DGELIB",
+      "BEPC13DGELIB",
+      "BEPC23DGELIB",
+      "BV3DGELIB"
+    ],
+    "sample_name_unique": [
+      "BEP23DGELIB",
+      "BEP13DGELIB",
+      "AEC13DGELIB",
+      "BE3DGELIB",
+      "AV3DGELIB",
+      "BEPC23DGELIB",
+      "BEPC13DGELIB",
+      "AEP23DGELIB",
+      "AE3DGELIB",
+      "AEP13DGELIB",
+      "AEPC23DGELIB",
+      "BEC13DGELIB",
+      "BEC23DGELIB",
+      "BV3DGELIB",
+      "AEPC13DGELIB",
+      "AEC23DGELIB"
+    ],
+    "treatment_categories": [
+      "E",
+      "EC",
+      "EP",
+      "EPC",
+      "V"
+    ],
+    "treatment_unique": [
+      "EP",
+      "EC",
+      "EPC",
+      "E",
+      "V"
+    ],
+    "mouse_id_categories": [
+      "EC_1",
+      "EC_2",
+      "EC_3",
+      "EC_4",
+      "EPC_1",
+      "EPC_2",
+      "EPC_3",
+      "EPC_4",
+      "EP_1",
+      "EP_2",
+      "EP_3",
+      "EP_4",
+      "E_1",
+      "E_2",
+      "V_1",
+      "V_2"
+    ],
+    "mouse_id_unique": [
+      "EC_1",
+      "EP_2",
+      "E_2",
+      "EPC_3",
+      "EPC_2",
+      "EC_2",
+      "E_1",
+      "EC_4",
+      "V_2",
+      "EP_1",
+      "EP_3",
+      "EPC_1",
+      "EP_4",
+      "V_1",
+      "EPC_4",
+      "EC_3"
+    ],
+    "sample_idx_unique": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16"
+    ],
+    "var_keys": [
+      "_index",
+      "feature_type",
+      "gene_id"
+    ],
+    "n_genes": 27998,
+    "first_10_genes": [
+      "Xkr4",
+      "Gm1992",
+      "Gm37381",
+      "Rp1",
+      "Rp1-1",
+      "Sox17",
+      "Gm37323",
+      "Mrpl15",
+      "Lypla1",
+      "Gm37988"
+    ],
+    "layers": [
+      "counts"
+    ],
+    "uns_keys": [
+      "data_source"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "bae206b9-2895-45c7-a973-00330b3fcb32",
+  "agent": {
+    "name": "claude-code",
+    "version": "2.1.356",
+    "model_name": "<synthetic>",
+    "extra": {
+      "cwds": [
+        "/app"
+      ],
+      "git_branches": [
+        "HEAD"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-23T02:47:05.987Z",
+      "source": "user",
+      "message": "Bring the counter to 3 using the counter tool.\n\nAvailable commands:\n- counter get\n- counter increment",
+      "extra": {
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-23T02:47:06.441Z",
+      "source": "agent",
+      "model_name": "<synthetic>",
+      "message": "API Error: 400 The requested features are not available for HIPAA-configured organizations: context_management.",
+      "llm_call_count": 1,
+      "extra": {
+        "stop_reason": "stop_sequence",
+        "stop_sequence": "",
+        "is_sidechain": false,
+        "cwd": "/app"
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_cost_usd": 0.0,
+    "total_steps": 2,
+    "extra": {
+      "cost_source": "claude_code_estimate",
+      "cost_from_cli_result": true
+    }
+  }
+}

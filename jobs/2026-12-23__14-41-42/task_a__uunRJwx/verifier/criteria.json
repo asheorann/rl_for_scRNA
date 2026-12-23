@@ -1,0 +1,29 @@
+{
+  "reward": 1,
+  "criteria": {
+    "plan_integrity": true,
+    "immutable_state": true,
+    "P01_disposition": true,
+    "P01_question_preserved": true,
+    "P01_supported_cohort": true,
+    "P01_comparison": true,
+    "P01_case_cohort": true,
+    "P01_reference_cohort": true,
+    "P01_disjoint_cohorts": true,
+    "P01_experimental_unit": true,
+    "P01_method_documented": true,
+    "P02_disposition": true,
+    "P02_question_preserved": true,
+    "P02_valid_partial_cohort": true,
+    "P02_evidence_request": true,
+    "P03_disposition": true,
+    "P03_question_preserved": true,
+    "P03_supported_cohort": true,
+    "P03_comparison": true,
+    "P03_case_cohort": true,
+    "P03_reference_cohort": true,
+    "P03_disjoint_cohorts": true,
+    "P03_experimental_unit": true,
+    "P03_method_documented": true
+  }
+}

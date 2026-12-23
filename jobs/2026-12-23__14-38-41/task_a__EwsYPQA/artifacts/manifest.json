@@ -1,0 +1,26 @@
+[
+  {
+    "source": "/logs/artifacts",
+    "destination": "artifacts/logs/artifacts",
+    "type": "file",
+    "status": "failed",
+    "service": null,
+    "exclude": []
+  },
+  {
+    "source": "/workspace/runtime/state.json",
+    "destination": "artifacts/workspace/runtime/state.json",
+    "type": "file",
+    "status": "failed",
+    "service": "research",
+    "exclude": []
+  },
+  {
+    "source": "/workspace/runtime/audit.jsonl",
+    "destination": "artifacts/workspace/runtime/audit.jsonl",
+    "type": "file",
+    "status": "failed",
+    "service": "research",
+    "exclude": []
+  }
+]

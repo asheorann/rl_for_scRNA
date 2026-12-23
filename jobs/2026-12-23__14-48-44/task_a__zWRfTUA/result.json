@@ -1,0 +1,145 @@
+{
+    "schema_version": 1,
+    "id": "b1e297dd-0e4c-4b8e-9b80-3b2f9ecea901",
+    "task_name": "asheorann/task_a",
+    "trial_name": "task_a__zWRfTUA",
+    "trial_uri": "file:///home/anushkas2003/projects/rl_for_scRNA/jobs/2026-12-23__14-48-44/task_a__zWRfTUA",
+    "task_id": {
+        "path": "tasks/task_a"
+    },
+    "source": null,
+    "task_checksum": "9f81dd5c38b4b29b6c9540ec217360ee622ddba699cb8bc6cd21070f5b57adf2",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "tasks/task_a",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "task_a__zWRfTUA",
+        "trials_dir": "jobs/2026-12-23__14-48-44",
+        "install_only": false,
+        "atif_versions": null,
+        "atif_allow_major_conversion": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "claude-code",
+            "import_path": null,
+            "model_name": "anthropic/claude-opus-5",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "skip_install": true,
+                "reasoning_effort": "high"
+            },
+            "env": {
+                "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "1"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "46b83d14-c0b6-4125-abbd-5028bee151b1",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "claude-code",
+        "version": "2.1.356",
+        "model_info": {
+            "name": "claude-opus-5",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 592920,
+        "n_cache_tokens": 533231,
+        "n_output_tokens": 10318,
+        "cost_usd": 0.8931917500000001,
+        "model_usage": {
+            "claude-opus-5": {
+                "n_input_tokens": 592920,
+                "n_cache_tokens": 533231,
+                "n_output_tokens": 10318,
+                "cost_usd": 0.8931917500000001
+            }
+        },
+        "rollout_details": null,
+        "metadata": {
+            "cost_source": "claude_code_estimate"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-23T19:48:51.049188Z",
+    "finished_at": "2026-12-23T19:52:37.451362Z",
+    "environment_setup": {
+        "started_at": "2026-12-23T19:48:51.118624Z",
+        "finished_at": "2026-12-23T19:49:26.841682Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-23T19:49:26.841849Z",
+        "finished_at": "2026-12-23T19:49:27.910582Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-23T19:49:27.913536Z",
+        "finished_at": "2026-12-23T19:51:43.510508Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-23T19:52:00.992155Z",
+        "finished_at": "2026-12-23T19:52:37.448537Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

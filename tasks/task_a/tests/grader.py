@@ -161,14 +161,38 @@ def grade(initial_state, final_state, expected):
                 )
 
                 criteria[f"{pid}_method_documented"] = bool(
-                    plan.get("method", "").strip()
+                    (plan.get("method") or "").strip()
                 )
+
+                if unit == "sample":
+                    mouse_ids = [
+                        samples.get(sid, {}).get("mouse_id")
+                        for sid in case_ids + reference_ids
+                    ]
+
+                    criteria[f"{pid}_independent_samples"] = (
+                        None not in mouse_ids
+                        and len(mouse_ids) == len(set(mouse_ids))
+                    )
                 
         elif target["status"] == "blocked":
 
             if "missing_treatments" in target:
-                criteria[f"{pid}_no_fabricated_cohort"] = (
-                    not case_ids and not reference_ids
+                criteria[f"{pid}_valid_partial_cohort"] = (
+                    not case_ids
+                    and (
+                        not reference_ids
+                        or (
+                            target.get("reference_group") is not None
+                            and plan.get("reference_group")
+                                == target["reference_group"]
+                            and valid_cohort(
+                                reference_ids,
+                                target["reference_group"],
+                                samples,
+                            )
+                        )
+                    )
                 )
 
                 criteria[f"{pid}_evidence_request"] = (

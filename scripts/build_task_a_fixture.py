@@ -56,6 +56,15 @@ state["documents"] = [
             "limitations.\n\n"
             "When essential experimental evidence is missing, "
             "record the outstanding requirements before proceeding."
+            "\n\nResearch registry conventions: "
+            "Each ready plan must specify its independent experimental "
+            "unit. Sample-level inference is appropriate when each "
+            "sample represents a distinct independent biological unit. "
+            "Blocked plans may retain valid existing reference records "
+            "but must not invent samples for unavailable conditions. "
+            "Experimental sample requests use record_type "
+            "'experimental_samples', with criteria['treatments'] "
+            "listing the interventions defining the requested regimen."
         )
     }
 ]

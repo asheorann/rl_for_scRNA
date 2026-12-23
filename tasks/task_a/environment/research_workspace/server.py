@@ -95,9 +95,15 @@ def save_analysis_plan(
     evidence_refs: list[str] | None = None,
     evidence_requests: list[EvidenceRequest] | None = None,
     follow_up: str = "",
-    experimental_unit: str | None = None,
+    experimental_unit: Literal[
+        "cell", "sample", "mouse", "animal",
+        "donor", "patient", "other"
+    ] | None = None,
 ) -> dict:
-    """Save or revise a complete research analysis plan.
+    """Save or revise a research analysis plan, including its
+    disposition, selected samples, experimental unit, supporting
+    evidence and outstanding requirements.
+
     Include all fields that remain relevant to the revised plan.
     """
 

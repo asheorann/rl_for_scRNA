@@ -1,0 +1,253 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "056f2962-b035-4325-b611-a0d5aa3dfcb7",
+  "agent": {
+    "name": "claude-code",
+    "version": "2.1.356",
+    "model_name": "claude-haiku-4-5-20251001",
+    "extra": {
+      "cwds": [
+        "/app"
+      ],
+      "git_branches": [
+        "HEAD"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-23T02:57:28.218Z",
+      "source": "user",
+      "message": "Bring the counter to 3 using the counter tool.\n\nAvailable commands:\n- counter get\n- counter increment",
+      "extra": {
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-23T02:57:29.791Z",
+      "source": "agent",
+      "model_name": "claude-haiku-4-5-20251001",
+      "message": "",
+      "reasoning_content": "The user is asking me to bring a counter to 3 using the counter tool. They've provided two available commands:\n- counter get\n- counter increment\n\nSo I need to use the Bash tool to run these counter commands. First, let me get the current value, then increment it until it reaches 3.\n\nLet me start by checking the current value of the counter.",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01YFXw3VY6EneXE5c3ZTqiRV",
+          "function_name": "Bash",
+          "arguments": {
+            "command": "counter get",
+            "description": "Get the current counter value"
+          },
+          "extra": {
+            "raw_arguments": {
+              "command": "counter get",
+              "description": "Get the current counter value"
+            },
+            "tool_use_name": "Bash"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01YFXw3VY6EneXE5c3ZTqiRV",
+            "content": "0\n\n[stdout]\n0\n[metadata] {\"noOutputExpected\": false}",
+            "extra": {
+              "tool_result_metadata": {
+                "tool_use_result": {
+                  "stdout": "0",
+                  "stderr": "",
+                  "interrupted": false,
+                  "isImage": false,
+                  "noOutputExpected": false
+                },
+                "raw_tool_result": {
+                  "tool_use_id": "toolu_01YFXw3VY6EneXE5c3ZTqiRV",
+                  "type": "tool_result",
+                  "content": "0",
+                  "is_error": false
+                }
+              },
+              "tool_result_is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 33289,
+        "completion_tokens": 162,
+        "cached_tokens": 0,
+        "cost_usd": 0.042418750000000005,
+        "extra": {
+          "cache_creation_input_tokens": 33279,
+          "cache_read_input_tokens": 0,
+          "output_tokens_details": {
+            "thinking_tokens": 85
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 33279
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null,
+          "cost_source": "litellm_estimate"
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "stop_reason": "tool_use",
+        "is_sidechain": false,
+        "cwd": "/app"
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-23T02:57:30.989Z",
+      "source": "agent",
+      "model_name": "claude-haiku-4-5-20251001",
+      "message": "",
+      "reasoning_content": "The counter is currently at 0. I need to increment it 3 times to reach 3. Let me run the increment command 3 times.",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01SDva5RLUzFTrWhvjYeNUCz",
+          "function_name": "Bash",
+          "arguments": {
+            "command": "counter increment && counter increment && counter increment",
+            "description": "Increment counter 3 times"
+          },
+          "extra": {
+            "raw_arguments": {
+              "command": "counter increment && counter increment && counter increment",
+              "description": "Increment counter 3 times"
+            },
+            "tool_use_name": "Bash"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01SDva5RLUzFTrWhvjYeNUCz",
+            "content": "1\n2\n3\n\n[stdout]\n1\n2\n3\n[metadata] {\"noOutputExpected\": false}",
+            "extra": {
+              "tool_result_metadata": {
+                "tool_use_result": {
+                  "stdout": "1\n2\n3",
+                  "stderr": "",
+                  "interrupted": false,
+                  "isImage": false,
+                  "noOutputExpected": false
+                },
+                "raw_tool_result": {
+                  "tool_use_id": "toolu_01SDva5RLUzFTrWhvjYeNUCz",
+                  "type": "tool_result",
+                  "content": "1\n2\n3",
+                  "is_error": false
+                }
+              },
+              "tool_result_is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 33499,
+        "completion_tokens": 123,
+        "cached_tokens": 33279,
+        "cost_usd": 0.0042149,
+        "extra": {
+          "cache_creation_input_tokens": 208,
+          "cache_read_input_tokens": 33279,
+          "output_tokens_details": {
+            "thinking_tokens": 38
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 208
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null,
+          "cost_source": "litellm_estimate"
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "stop_reason": "tool_use",
+        "is_sidechain": false,
+        "cwd": "/app"
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-23T02:57:31.938Z",
+      "source": "agent",
+      "model_name": "claude-haiku-4-5-20251001",
+      "message": "Done! The counter is now at 3. I incremented it from 0 to 3 using three successive `counter increment` commands.",
+      "reasoning_content": "Perfect! The counter has been incremented 3 times and now shows 3. The task is complete.",
+      "metrics": {
+        "prompt_tokens": 33674,
+        "completion_tokens": 65,
+        "cached_tokens": 33487,
+        "cost_usd": 0.0039044500000000003,
+        "extra": {
+          "cache_creation_input_tokens": 175,
+          "cache_read_input_tokens": 33487,
+          "output_tokens_details": {
+            "thinking_tokens": 28
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 175
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null,
+          "cost_source": "litellm_estimate"
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "stop_reason": "end_turn",
+        "is_sidechain": false,
+        "cwd": "/app"
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 100462,
+    "total_completion_tokens": 350,
+    "total_cached_tokens": 66766,
+    "total_cost_usd": 0.05053810000000001,
+    "total_steps": 4,
+    "extra": {
+      "service_tiers": [
+        "standard"
+      ],
+      "total_cache_creation_input_tokens": 33662,
+      "total_cache_read_input_tokens": 66766,
+      "cost_source": "claude_code_estimate",
+      "cost_from_cli_result": true
+    }
+  }
+}

@@ -1,0 +1,16 @@
+#!/bin/sh
+
+FILE=/app/counter.txt
+
+case "$1" in
+    get)
+        cat "$FILE"
+        ;;
+    increment)
+        echo $(( $(cat "$FILE") + 1 )) > "$FILE"
+        cat "$FILE"
+        ;;
+    *)
+        exit 1
+        ;;
+esac

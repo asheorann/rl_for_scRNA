@@ -1,0 +1,4 @@
+Skipping image OS validation for hb__698a806402f125d85ac8fe8fc373e60a: docker inspect returned 1
+Running command: apt-get update && apt-get install -y curl nodejs npm
+Trial sandbox_demo__jPojPAd failed: Agent setup timed out after 360.0 seconds
+Collecting main service artifacts

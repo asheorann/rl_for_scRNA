@@ -1,0 +1,7 @@
+get_study successful
+list_samples successful
+list_analysis_plans successful
+get_document successful
+save_analysis_plan successful
+save_analysis_plan successful
+save_analysis_plan successful

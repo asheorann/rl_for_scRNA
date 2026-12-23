@@ -1,0 +1,63 @@
+# Data files - DO NOT COMMIT
+data/raw/
+data/processed/
+*.h5ad
+*.h5
+*.mtx
+*.mtx.gz
+*.tar
+*.tar.gz
+
+# Large files
+*.csv.gz
+*.tsv.gz
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Credentials - NEVER COMMIT
+.env
+*.pem
+*.key
+credentials.json
+secrets.yaml

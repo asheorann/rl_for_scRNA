@@ -1,0 +1,1 @@
+{'plan_id': 'P01', 'question': 'Does adding anti-PD-1 to entinostat alter myeloid transcriptional programs?', 'status': 'draft', 'case_group': None, 'reference_group': None, 'case_sample_ids': [], 'reference_sample_ids': [], 'covariates': [], 'method': '', 'evidence_refs': [], 'evidence_requests': [], 'rationale': 'MCP integration verified', 'follow_up': ''}

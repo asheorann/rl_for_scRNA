@@ -1,0 +1,46 @@
+{
+  "ingest_date": "2026-12-23T00:06:22.515917",
+  "pilot_samples": {
+    "wtile1": {
+      "gsm": "GSM5068516",
+      "n_cells": 2938,
+      "n_genes": 27998,
+      "nnz": 6060390,
+      "matrix_md5": "420da3c4e13fc32ff45ff30edcdc9554",
+      "barcodes_md5": "ea89e75eef1dab6c1eaf96ab4ae4856d",
+      "features_md5": "c6a06fd068a69edf2311a4424aca2866"
+    },
+    "wtile2": {
+      "gsm": "GSM5068517",
+      "n_cells": 2213,
+      "n_genes": 27998,
+      "nnz": 3540048,
+      "matrix_md5": "1e4ad0c50b6e87c14a825bb626587661",
+      "barcodes_md5": "d16544ca7f75e12dd845c9f3c77c2e90",
+      "features_md5": "1c45d4d4d0334393b5f639c3894c171e"
+    },
+    "wtilv1": {
+      "gsm": "GSM5068518",
+      "n_cells": 1503,
+      "n_genes": 27998,
+      "nnz": 5225782,
+      "matrix_md5": "d7d74a22229b046710ceae27896fc826",
+      "barcodes_md5": "a8353e6d2af9c9d0deecd03ebb36b49d",
+      "features_md5": "21ff23bd764b91c7e8324ad1a5eab636"
+    },
+    "wtilv2": {
+      "gsm": "GSM5068519",
+      "n_cells": 4469,
+      "n_genes": 27998,
+      "nnz": 9078989,
+      "matrix_md5": "92768f2ce5ee491db77547ca51684f92",
+      "barcodes_md5": "f57076b7d09a6c9018b7c1305b3f6555",
+      "features_md5": "83703c9fbefe151cec52809d6f712822"
+    }
+  },
+  "aggregate_preserved": true,
+  "aggregate_path": "/home/anushkas2003/projects/rl_for_scRNA/data/processed/GSE166321_raw.h5ad",
+  "total_cells_aggregate": 57029,
+  "total_cells_pilot": 11123,
+  "total_cells_combined": 68152
+}

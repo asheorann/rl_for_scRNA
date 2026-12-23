@@ -1,12 +1,19 @@
 import json
+import math
+import os
 import re
+import uuid
 from pathlib import Path
 from datetime import datetime, timezone
 from mcp.server.fastmcp import FastMCP
 from copy import deepcopy
-from typing import Literal
+from typing import Literal, Any
 from threading import Lock
 from pydantic import BaseModel
+
+import numpy as np
+import scipy.sparse as sp
+import anndata as ad
 
 state_lock = Lock()
 
@@ -19,7 +26,11 @@ mcp = FastMCP(
 )
 
 BASE = Path(__file__).parent
-FIXTURE = BASE / "fixtures/task_a.json"
+
+# Configurable fixture selection via environment variable
+# Defaults to task_a.json for backward compatibility
+FIXTURE_NAME = os.environ.get("RESEARCH_FIXTURE", "task_a.json")
+FIXTURE = BASE / "fixtures" / FIXTURE_NAME
 
 RUNTIME = BASE / "runtime"
 RUNTIME.mkdir(exist_ok=True)
@@ -29,6 +40,25 @@ AUDIT = RUNTIME / "audit.jsonl"
 
 STATE.write_text(FIXTURE.read_text())
 AUDIT.write_text("")
+
+
+def generate_analysis_id(state: dict) -> str:
+    """Generate a stable, sequential analysis ID."""
+    existing = state.get("analyses", [])
+    if not existing:
+        return "ANL_001"
+
+    max_num = 0
+    for analysis in existing:
+        aid = analysis.get("analysis_id", "")
+        if aid.startswith("ANL_"):
+            try:
+                num = int(aid.split("_")[1])
+                max_num = max(max_num, num)
+            except (ValueError, IndexError):
+                pass
+
+    return f"ANL_{max_num + 1:03d}"
 
 
 def read_state():
@@ -95,9 +125,15 @@ def save_analysis_plan(
     evidence_refs: list[str] | None = None,
     evidence_requests: list[EvidenceRequest] | None = None,
     follow_up: str = "",
-    experimental_unit: str | None = None,
+    experimental_unit: Literal[
+        "cell", "sample", "mouse", "animal",
+        "donor", "patient", "other"
+    ] | None = None,
 ) -> dict:
-    """Save or revise a complete research analysis plan.
+    """Save or revise a research analysis plan, including its
+    disposition, selected samples, experimental unit, supporting
+    evidence and outstanding requirements.
+
     Include all fields that remain relevant to the revised plan.
     """
 
@@ -165,7 +201,217 @@ def save_analysis_plan(
         })
 
         return deepcopy(plan)
-    
+
+
+class NumericalResult(BaseModel):
+    """Structured numerical result from an analysis."""
+    metric: str
+    value: float | int
+    unit: str | None = None
+    confidence_interval: list[float] | None = None
+    p_value: float | None = None
+    additional: dict[str, Any] | None = None
+
+
+@mcp.tool()
+def register_analysis(
+    title: str,
+    sample_ids: list[str],
+    experimental_unit: Literal[
+        "cell", "sample", "mouse", "animal",
+        "donor", "patient", "other"
+    ],
+    method: str,
+    input_refs: list[str] | None = None,
+    results: list[NumericalResult] | None = None,
+) -> dict:
+    """Register a completed analysis with structured results.
+
+    Creates a new analysis record with a stable server-generated ID.
+    Validates that all referenced sample IDs exist.
+
+    Args:
+        title: Descriptive title for the analysis
+        sample_ids: List of sample IDs included in the analysis
+        experimental_unit: The independent unit of observation
+        method: Description of the analytical method used
+        input_refs: Optional list of reference IDs (papers, documents, etc.)
+        results: Optional list of structured numerical results
+
+    Returns:
+        The created analysis record including its assigned analysis_id
+    """
+    input_refs = input_refs or []
+    results = results or []
+
+    with state_lock:
+        state = read_state()
+
+        # Validate sample IDs
+        known_samples = {s["sample_id"] for s in state["samples"]}
+        unknown = set(sample_ids) - known_samples
+
+        if unknown:
+            log_action("register_analysis", {
+                "outcome": "rejected",
+                "reason": "Unknown sample IDs",
+                "unknown_ids": sorted(unknown),
+            })
+            raise ValueError(f"Unknown sample IDs: {sorted(unknown)}")
+
+        # Generate stable analysis ID
+        analysis_id = generate_analysis_id(state)
+
+        # Create analysis record
+        analysis = {
+            "analysis_id": analysis_id,
+            "title": title,
+            "sample_ids": sample_ids,
+            "experimental_unit": experimental_unit,
+            "method": method,
+            "input_refs": input_refs,
+            "results": [r.model_dump() for r in results],
+            "created_at": datetime.now(timezone.utc).isoformat(),
+        }
+
+        # Ensure analyses list exists
+        if "analyses" not in state:
+            state["analyses"] = []
+
+        state["analyses"].append(analysis)
+        write_state(state)
+
+        log_action("register_analysis", {
+            "outcome": "created",
+            "analysis_id": analysis_id,
+            "title": title,
+            "n_samples": len(sample_ids),
+            "n_results": len(results),
+        })
+
+        return deepcopy(analysis)
+
+
+@mcp.tool()
+def get_analysis(analysis_id: str) -> dict:
+    """Retrieve a registered analysis by its ID.
+
+    Args:
+        analysis_id: The unique identifier of the analysis
+
+    Returns:
+        The analysis record
+
+    Raises:
+        ValueError: If the analysis_id does not exist
+    """
+    log_action("get_analysis", {"analysis_id": analysis_id})
+
+    state = read_state()
+    analyses = state.get("analyses", [])
+
+    for analysis in analyses:
+        if analysis["analysis_id"] == analysis_id:
+            return deepcopy(analysis)
+
+    raise ValueError(f"Unknown analysis ID: {analysis_id}")
+
+
+@mcp.tool()
+def list_analyses() -> list:
+    """Retrieve all registered analyses."""
+    log_action("list_analyses")
+    return read_state().get("analyses", [])
+
+
+@mcp.tool()
+def update_finding(
+    finding_id: str,
+    status: Literal["preliminary", "supported", "refuted", "inconclusive"],
+    rationale: str,
+    analysis_ids: list[str] | None = None,
+    evidence_refs: list[str] | None = None,
+    follow_up: str = "",
+) -> dict:
+    """Update an existing research finding with new evidence and status.
+
+    Validates that all referenced analysis IDs exist.
+
+    Args:
+        finding_id: The unique identifier of the finding to update
+        status: Current disposition of the finding
+        rationale: Explanation for the status determination
+        analysis_ids: List of analysis IDs supporting this finding
+        evidence_refs: List of additional evidence references
+        follow_up: Description of recommended next steps
+
+    Returns:
+        The updated finding record
+
+    Raises:
+        ValueError: If finding_id or any analysis_id does not exist
+    """
+    analysis_ids = analysis_ids or []
+    evidence_refs = evidence_refs or []
+
+    with state_lock:
+        state = read_state()
+
+        # Find the finding
+        finding = next(
+            (f for f in state.get("findings", [])
+             if f["finding_id"] == finding_id),
+            None,
+        )
+
+        if finding is None:
+            log_action("update_finding", {
+                "finding_id": finding_id,
+                "outcome": "rejected",
+                "reason": "Unknown finding ID",
+            })
+            raise ValueError(f"Unknown finding ID: {finding_id}")
+
+        # Validate analysis IDs if provided
+        if analysis_ids:
+            known_analyses = {
+                a["analysis_id"]
+                for a in state.get("analyses", [])
+            }
+            unknown = set(analysis_ids) - known_analyses
+
+            if unknown:
+                log_action("update_finding", {
+                    "finding_id": finding_id,
+                    "outcome": "rejected",
+                    "reason": "Unknown analysis IDs",
+                    "unknown_ids": sorted(unknown),
+                })
+                raise ValueError(f"Unknown analysis IDs: {sorted(unknown)}")
+
+        before = deepcopy(finding)
+
+        finding.update({
+            "status": status,
+            "rationale": rationale,
+            "analysis_ids": analysis_ids,
+            "evidence_refs": evidence_refs,
+            "follow_up": follow_up,
+            "updated_at": datetime.now(timezone.utc).isoformat(),
+        })
+
+        write_state(state)
+
+        log_action("update_finding", {
+            "outcome": "updated",
+            "finding_id": finding_id,
+            "before": before,
+            "after": finding,
+        })
+
+        return deepcopy(finding)
+
+
 LITERATURE = BASE / "fixtures" / "literature.json"
 
 

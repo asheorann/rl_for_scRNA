@@ -117,3 +117,25 @@ class TestRealFixture(unittest.TestCase):
         ] = "cell"
 
         self.assert_reward(final, 0)
+    
+
+    def test_blocked_with_valid_reference(self):
+        final = self.correct_final()
+        final["analysis_plans"][1].update({
+            "reference_group": "V",
+            "reference_sample_ids": ["S008", "S016"],
+        })
+        self.assert_reward(final, 1)
+
+    def test_blocked_with_wrong_reference(self):
+        final = self.correct_final()
+        final["analysis_plans"][1].update({
+            "reference_group": "V",
+            "reference_sample_ids": ["S004"],
+        })
+        self.assert_reward(final, 0)
+
+    def test_sample_level_equivalent_to_mouse(self):
+        final = self.correct_final()
+        final["analysis_plans"][0]["experimental_unit"] = "sample"
+        self.assert_reward(final, 1)

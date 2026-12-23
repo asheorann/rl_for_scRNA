@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "/home/anushkas2003/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/single_step.py", line 77, in _run_agent
+    await self._run_agent_phase(
+    ...<5 lines>...
+    )
+  File "/home/anushkas2003/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/trial.py", line 808, in _run_agent_phase
+    await wait_for_real_time(
+    ...<6 lines>...
+    )
+  File "/home/anushkas2003/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/deadline.py", line 56, in wait_for_real_time
+    result = await aw
+             ^^^^^^^^
+  File "/home/anushkas2003/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/agents/installed/base.py", line 202, in wrapper
+    return await fn(self, instruction, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/anushkas2003/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/agents/installed/claude_code.py", line 2569, in run
+    await self.exec_as_agent(
+    ...<14 lines>...
+    )
+  File "/home/anushkas2003/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/agents/installed/base.py", line 1126, in exec_as_agent
+    return await self._exec(
+           ^^^^^^^^^^^^^^^^^
+        environment, command, env=env, cwd=cwd, timeout_sec=timeout_sec
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/anushkas2003/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/agents/installed/base.py", line 1093, in _exec
+    raise self._classify_exec_error(command, result)
+harbor.agents.installed.base.UnknownApiError: Command failed (exit 1): export PATH="$HOME/.local/bin:$PATH"; { rm -f /tmp/claude-code-instruction-6ad228e77aa948c1a9a5dc5c8cb0f952.txt 2>/dev/null; claude --verbose --output-format=stream-json --permission-mode=bypassPermissions --print 2>&1; } </tmp/claude-code-instruction-6ad228e77aa948c1a9a5dc5c8cb0f952.txt | tee /logs/agent/claude-code.txt
+stdout: {"duration_api_ms":0,"stop_reason":"stop_sequence","session_id":"bae206b9-2895-45c7-a973-00330b3fcb32","total_cost_usd":0,"usage":{"output_tokens_details":{"thinking_tokens":0},"input_tokens":0,"cache_creation_input_tokens":0,"cache_read_input_tokens ... [405 chars truncated] ... _required","subagent_stats":{"spawned":0,"requested":{"background":0,"foreground":0,"unset":0},"started_in_background":0,"max_depth":0,"spawned_by_subagents":0,"completed":0,"failed":0,"killed":{"parent":0,"user":0,"system":0},"refused":{"depth_limit":0,"concurrency_limit":0,"budget":0},"by_type":{}},"safety_stops":0,"is_error":true,"num_turns":1,"subtype":"success","api_error_status":400,"api_error_type":"invalid_request_error","result":"API Error: 400 The requested features are not available for HIPAA-configured organizations: context_management.","type":"result","duration_ms":680,"uuid":"e14f1a79-d2bf-499f-be14-dbe17d829f89","queued_turn_count":0,"result_index":0,"model_usage_since_last_result":{},"written_at":"2026-12-23T02:47:06.630Z"}
+stderr: None

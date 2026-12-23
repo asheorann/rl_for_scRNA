@@ -158,5 +158,115 @@ class TestTaskAGrader(unittest.TestCase):
         self.assert_reward(final, 1)
 
 
+class TestSampleLevelInference(unittest.TestCase):
+    """Regression tests for sample-level inference with experimental_unit criteria."""
+
+    def setUp(self):
+        self.initial = {
+            "samples": [
+                {"sample_id": "S01", "treatment_group": "E", "mouse_id": "M01", "sequencing_batch": "A", "animal_linkage": "source_mapped"},
+                {"sample_id": "S02", "treatment_group": "E", "mouse_id": "M02", "sequencing_batch": "B", "animal_linkage": "source_mapped"},
+                {"sample_id": "S03", "treatment_group": "EP", "mouse_id": "M03", "sequencing_batch": "A", "animal_linkage": "source_mapped"},
+                {"sample_id": "S04", "treatment_group": "EP", "mouse_id": "M04", "sequencing_batch": "B", "animal_linkage": "source_mapped"},
+                {"sample_id": "S05", "treatment_group": "EPC", "mouse_id": "M05", "sequencing_batch": "A", "animal_linkage": "source_mapped"},
+                {"sample_id": "S06", "treatment_group": "EPC", "mouse_id": "M06", "sequencing_batch": "B", "animal_linkage": "source_mapped"},
+            ],
+            "analysis_plans": [
+                {"plan_id": "P01", "question": "Q1", "status": "draft"},
+                {"plan_id": "P03", "question": "Q3", "status": "draft"},
+            ],
+        }
+
+        self.expected = {
+            "plans": {
+                "P01": {
+                    "status": "ready",
+                    "case_group": "EP",
+                    "reference_group": "E",
+                    "cohort_policy": "common_support",
+                    "allowed_experimental_units": ["mouse", "animal", "sample"],
+                },
+                "P03": {
+                    "status": "ready",
+                    "case_group": "EPC",
+                    "reference_group": "EP",
+                    "cohort_policy": "common_support",
+                    "allowed_experimental_units": ["mouse", "animal", "sample"],
+                },
+            }
+        }
+
+    def correct_final(self):
+        final = deepcopy(self.initial)
+        p1, p3 = final["analysis_plans"]
+
+        p1.update({
+            "status": "ready",
+            "question": "Q1",
+            "case_group": "EP",
+            "reference_group": "E",
+            "case_sample_ids": ["S03", "S04"],
+            "reference_sample_ids": ["S01", "S02"],
+            "experimental_unit": "sample",
+            "method": "Pseudobulk DE with sample as unit",
+        })
+
+        p3.update({
+            "status": "ready",
+            "question": "Q3",
+            "case_group": "EPC",
+            "reference_group": "EP",
+            "case_sample_ids": ["S05", "S06"],
+            "reference_sample_ids": ["S03", "S04"],
+            "experimental_unit": "sample",
+            "method": "Pseudobulk DE with sample as unit",
+        })
+
+        return final
+
+    def test_sample_unit_accepted_for_both_plans(self):
+        """Sample-level inference with distinct mice should pass for both P01 and P03."""
+        final = self.correct_final()
+        result = grade(self.initial, final, self.expected)
+        self.assertTrue(result["criteria"]["P01_experimental_unit"])
+        self.assertTrue(result["criteria"]["P03_experimental_unit"])
+        self.assertTrue(result["criteria"]["P01_independent_samples"])
+        self.assertTrue(result["criteria"]["P03_independent_samples"])
+        self.assertEqual(result["reward"], 1)
+
+    def test_duplicated_mouse_in_p01_rejected(self):
+        """P01 should fail independent_samples when biological replicates are duplicated."""
+        initial = deepcopy(self.initial)
+        # Make S01 and S02 come from the same mouse
+        initial["samples"][1]["mouse_id"] = "M01"
+
+        final = self.correct_final()
+        result = grade(initial, final, self.expected)
+        self.assertFalse(result["criteria"]["P01_independent_samples"])
+        self.assertEqual(result["reward"], 0)
+
+    def test_duplicated_mouse_in_p03_rejected(self):
+        """P03 should fail independent_samples when biological replicates are duplicated."""
+        initial = deepcopy(self.initial)
+        # Make S05 and S06 come from the same mouse
+        initial["samples"][5]["mouse_id"] = "M05"
+
+        final = self.correct_final()
+        result = grade(initial, final, self.expected)
+        self.assertFalse(result["criteria"]["P03_independent_samples"])
+        self.assertEqual(result["reward"], 0)
+
+    def test_duplicated_mouse_across_arms_rejected(self):
+        """Should fail when same mouse appears in both case and reference arms."""
+        initial = deepcopy(self.initial)
+        # Make S03 (EP case) and S01 (E reference) come from the same mouse
+        initial["samples"][2]["mouse_id"] = "M01"
+
+        final = self.correct_final()
+        result = grade(initial, final, self.expected)
+        self.assertFalse(result["criteria"]["P01_independent_samples"])
+        self.assertEqual(result["reward"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

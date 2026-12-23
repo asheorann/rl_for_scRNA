@@ -1,0 +1,14 @@
+{
+  "expected_mice": 20,
+  "found_mice": 20,
+  "issues": [],
+  "warnings": [
+    "Pilot samples (wtile1, wtile2, wtilv1, wtilv2) are assigned mouse IDs E_3, E_4, V_3, V_4 based on treatment only. Individual mouse identity cannot be verified from public data."
+  ],
+  "mice_per_batch": {
+    "A": 8,
+    "B": 8,
+    "pilot": 4
+  },
+  "passed": true
+}

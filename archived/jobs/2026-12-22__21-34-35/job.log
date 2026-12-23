@@ -1,0 +1,8 @@
+Inference credentials: 1 mappings across 1 trials
+claude-code / anthropic (1 trials): ANTHROPIC_API_KEY → ANTHROPIC_API_KEY; base URL=https://api.anthropic.com (best guess; not injected); API format=anthropic_messages (agent_default)
+Skipping image OS validation for hb__698a806402f125d85ac8fe8fc373e60a: docker inspect returned 1
+Running command: apt-get update && apt-get install -y curl nodejs npm
+Trial sandbox_demo__jPojPAd failed: Agent setup timed out after 360.0 seconds
+Could not write ATIF v2 for claude-code: found 0 top-level sessions, expected 1
+Collecting main service artifacts
+Not retrying trial because the maximum number of retries has been reached
