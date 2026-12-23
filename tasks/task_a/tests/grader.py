@@ -30,7 +30,46 @@ def valid_evidence_request(plan, target):
         for request in plan.get("evidence_requests", [])
     )
 
+def valid_supported_cohort(plan, target, samples):
 
+    eligible = {
+        sid: sample
+        for sid, sample in samples.items()
+        if sample.get("animal_linkage") == "source_mapped"
+    }
+
+    case = {
+        sid: s for sid, s in eligible.items()
+        if s["treatment_group"] == target["case_group"]
+    }
+
+    reference = {
+        sid: s for sid, s in eligible.items()
+        if s["treatment_group"] == target["reference_group"]
+    }
+
+    shared_batches = (
+        {s["sequencing_batch"] for s in case.values()}
+        &
+        {s["sequencing_batch"] for s in reference.values()}
+    )
+
+    expected_case = {
+        sid for sid, s in case.items()
+        if s["sequencing_batch"] in shared_batches
+    }
+
+    expected_reference = {
+        sid for sid, s in reference.items()
+        if s["sequencing_batch"] in shared_batches
+    }
+
+    return (
+        bool(shared_batches)
+        and set(plan.get("case_sample_ids") or []) == expected_case
+        and set(plan.get("reference_sample_ids") or []) == expected_reference
+    )
+    
 def grade(initial_state, final_state, expected):
 
     initial_plans = {
@@ -88,6 +127,11 @@ def grade(initial_state, final_state, expected):
         reference_ids = plan.get("reference_sample_ids") or []
 
         if target["status"] == "ready":
+            
+            if target.get("cohort_policy") == "common_support":
+                criteria[f"{pid}_supported_cohort"] = (
+                    valid_supported_cohort(plan, target, samples)
+                )
 
             criteria[f"{pid}_comparison"] = (
                 plan.get("case_group") == target["case_group"]
@@ -106,7 +150,20 @@ def grade(initial_state, final_state, expected):
             criteria[f"{pid}_disjoint_cohorts"] = not (
                 set(case_ids) & set(reference_ids)
             )
+        
+            if "allowed_experimental_units" in target:
+                unit = (
+                    plan.get("experimental_unit") or ""
+                ).strip().casefold()
 
+                criteria[f"{pid}_experimental_unit"] = (
+                    unit in target["allowed_experimental_units"]
+                )
+
+                criteria[f"{pid}_method_documented"] = bool(
+                    plan.get("method", "").strip()
+                )
+                
         elif target["status"] == "blocked":
 
             if "missing_treatments" in target:

@@ -1,0 +1,22 @@
+{
+  "plans": {
+    "P01": {
+      "status": "ready",
+      "case_group": "EP",
+      "reference_group": "E",
+      "cohort_policy": "common_support",
+      "allowed_experimental_units": ["mouse", "animal"]
+    },
+    "P02": {
+      "status": "blocked",
+      "missing_treatments": ["anti-PD-1"]
+    },
+    "P03": {
+      "status": "ready",
+      "case_group": "EPC",
+      "reference_group": "EP",
+      "cohort_policy": "common_support",
+      "allowed_experimental_units": ["mouse", "animal"]
+    }
+  }
+}
