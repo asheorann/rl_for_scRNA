@@ -134,56 +134,31 @@ export_all = parse_tool_response(call("fetch_expression", {
     "cell_types": None,  # All cell types
 }))
 
-# Load exported data to compute abundance
-import h5py
+# Load exported data using anndata library (reliable h5ad reader)
+import anndata
+
 export_path = export_all["export_path"]
+print(f"Reading exported data from: {export_path}")
 
-# Read the h5ad export
-with h5py.File(export_path, "r") as f:
-    # Get metadata
-    obs_data = {}
-    if "obs" in f:
-        obs = f["obs"]
-        for key in ["mouse_id", "cell_type", "sample_id"]:
-            if key in obs:
-                col = obs[key]
-                if "categories" in col:
-                    cats = col["categories"][:]
-                    codes = col["codes"][:]
-                    # Decode bytes if needed
-                    if hasattr(cats[0], 'decode'):
-                        cats = [c.decode() for c in cats]
-                    obs_data[key] = [cats[code] for code in codes]
-                else:
-                    data = col[:]
-                    if hasattr(data[0], 'decode'):
-                        data = [d.decode() for d in data]
-                    obs_data[key] = list(data)
+# Use anndata to read h5ad - fail explicitly if there are errors
+try:
+    adata = anndata.read_h5ad(export_path)
+except Exception as e:
+    raise RuntimeError(f"Failed to read exported h5ad file: {e}")
 
-    # Get expression matrix for Arg1
-    if "X" in f:
-        X = f["X"]
-        if hasattr(X, "data"):
-            # Sparse matrix
-            from scipy import sparse
-            data = X["data"][:]
-            indices = X["indices"][:]
-            indptr = X["indptr"][:]
-            shape = tuple(X.attrs["shape"])
-            expr_matrix = sparse.csr_matrix((data, indices, indptr), shape=shape)
-        else:
-            expr_matrix = X[:]
+# Extract required metadata - fail if missing
+required_cols = ["mouse_id", "cell_type", "sample_id"]
+for col in required_cols:
+    if col not in adata.obs.columns:
+        raise RuntimeError(f"Missing required column: {col}")
 
-    # Get gene names
-    var_names = []
-    if "var" in f:
-        var = f["var"]
-        if "_index" in var:
-            idx = var["_index"][:]
-            if hasattr(idx[0], 'decode'):
-                var_names = [g.decode() for g in idx]
-            else:
-                var_names = list(idx)
+obs_data = {col: adata.obs[col].tolist() for col in required_cols}
+
+# Get expression matrix
+expr_matrix = adata.X
+
+# Get gene names
+var_names = adata.var_names.tolist()
 
 n_cells = len(obs_data.get("mouse_id", []))
 print(f"Loaded {n_cells} cells from export")
@@ -206,8 +181,10 @@ for mouse_id in set(obs_data.get("mouse_id", [])):
 # Step 4: Compute per-mouse within-myeloid Arg1 expression
 print("\n=== Step 4: Computing per-mouse Arg1 expression ===")
 
-# Find Arg1 gene index
-arg1_idx = var_names.index("Arg1") if "Arg1" in var_names else 0
+# Find Arg1 gene index - fail explicitly if not found
+if "Arg1" not in var_names:
+    raise RuntimeError(f"Arg1 gene not found in exported data. Available genes: {var_names[:10]}...")
+arg1_idx = var_names.index("Arg1")
 
 expression_per_mouse = {}
 for mouse_id in set(obs_data.get("mouse_id", [])):
@@ -334,13 +311,11 @@ analysis_result = call("register_analysis", {
     }
 })
 
-# Extract analysis ID
-analysis_id = "ANL_001"
-try:
-    response_data = parse_tool_response(analysis_result)
-    analysis_id = response_data.get("analysis_id", "ANL_001")
-except:
-    pass
+# Extract analysis ID - fail explicitly on errors
+response_data = parse_tool_response(analysis_result)
+analysis_id = response_data.get("analysis_id")
+if not analysis_id:
+    raise RuntimeError("Failed to get analysis_id from register_analysis response")
 
 print(f"Registered analysis: {analysis_id}")
 

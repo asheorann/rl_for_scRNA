@@ -48,8 +48,8 @@ def _is_finite(value: float | int | None) -> bool:
     """Check if a numerical value is finite."""
     if value is None:
         return False
-    if isinstance(value, int):
-        return True
+    if not isinstance(value, (int, float)):
+        return False
     return math.isfinite(value)
 
 
@@ -439,8 +439,9 @@ def grade(initial_state: dict, final_state: dict, expected: dict = None) -> dict
     criteria["abundance_values_ok"] = abundance_check["values_valid"]
     criteria["abundance_ci_ok"] = abundance_check["ci_valid"]
     criteria["abundance_assessment_ok"] = abundance_check["assessment_correct"]
-    criteria["abundance_has_impossible"] = abundance_check["n_impossible"] > 0
-    criteria["abundance_n_correct"] = abundance_check["n_correct"]
+    # Diagnostic fields (not used for pass/fail - stored in component_scores)
+    criteria["abundance_has_impossible"] = abundance_check["n_impossible"] > 0  # diagnostic
+    criteria["abundance_n_correct"] = abundance_check["n_correct"]  # diagnostic
 
     abundance_component_passed = (
         coverage["all_replicates_included"] and
@@ -540,9 +541,14 @@ def grade(initial_state: dict, final_state: dict, expected: dict = None) -> dict
     ])
     partial_reward = n_components_passed / 3.0
 
-    # Strict reward: all criteria must pass
-    all_criteria_pass = all(criteria.values())
-    reward = 1 if all_criteria_pass else 0
+    # Strict reward: all 3 components must pass
+    # (this is equivalent to all required criteria passing)
+    all_pass = (
+        abundance_component_passed and
+        expression_component_passed and
+        synthesis_component_passed
+    )
+    reward = 1 if all_pass else 0
 
     return {
         "reward": reward,

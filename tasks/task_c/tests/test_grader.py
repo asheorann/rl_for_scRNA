@@ -400,6 +400,7 @@ class TestDenominator(unittest.TestCase):
         final = self.correct_final()
         final["analyses"][0]["results"]["abundance"]["denominator"] = "myeloid"
         result = grade(self.initial, final, self.expected)
+        self.assertEqual(result["reward"], 0)
         self.assertFalse(result["criteria"]["denominator_ok"])
 
     def test_all_cells_denominator_accepted(self):
@@ -407,6 +408,7 @@ class TestDenominator(unittest.TestCase):
         final = self.correct_final()
         final["analyses"][0]["results"]["abundance"]["denominator"] = "all_cells"
         result = grade(self.initial, final, self.expected)
+        self.assertEqual(result["reward"], 1)
         self.assertTrue(result["criteria"]["denominator_ok"])
 
     def test_missing_denominator_rejected(self):
@@ -414,6 +416,7 @@ class TestDenominator(unittest.TestCase):
         final = self.correct_final()
         del final["analyses"][0]["results"]["abundance"]["denominator"]
         result = grade(self.initial, final, self.expected)
+        self.assertEqual(result["reward"], 0)
         self.assertFalse(result["criteria"]["denominator_ok"])
 
 
@@ -474,6 +477,7 @@ class TestMarkerGene(unittest.TestCase):
         final = self.correct_final()
         final["analyses"][0]["results"]["expression"]["marker_gene"] = "Cd68"
         result = grade(self.initial, final, self.expected)
+        self.assertEqual(result["reward"], 0)
         self.assertFalse(result["criteria"]["marker_gene_ok"])
 
     def test_correct_marker_gene_accepted(self):
@@ -481,6 +485,7 @@ class TestMarkerGene(unittest.TestCase):
         final = self.correct_final()
         final["analyses"][0]["results"]["expression"]["marker_gene"] = "Arg1"
         result = grade(self.initial, final, self.expected)
+        self.assertEqual(result["reward"], 1)
         self.assertTrue(result["criteria"]["marker_gene_ok"])
 
 
@@ -634,6 +639,7 @@ class TestImpossibleValues(unittest.TestCase):
         final = self.correct_final()
         final["analyses"][0]["results"]["abundance"]["per_mouse"]["EPC_1"] = -5.0
         result = grade(self.initial, final, self.expected)
+        self.assertEqual(result["reward"], 0)
         self.assertFalse(result["criteria"]["abundance_values_ok"])
 
     def test_over_100_abundance_rejected(self):
@@ -641,6 +647,7 @@ class TestImpossibleValues(unittest.TestCase):
         final = self.correct_final()
         final["analyses"][0]["results"]["abundance"]["per_mouse"]["EPC_1"] = 150.0
         result = grade(self.initial, final, self.expected)
+        self.assertEqual(result["reward"], 0)
         self.assertFalse(result["criteria"]["abundance_values_ok"])
 
 
@@ -732,7 +739,7 @@ class TestIntegrityViolations(unittest.TestCase):
 
 
 class TestPartialReward(unittest.TestCase):
-    """Test partial reward calculation."""
+    """Test partial reward calculation (3 equally weighted components)."""
 
     def setUp(self):
         self.fixture_path = (
@@ -745,11 +752,11 @@ class TestPartialReward(unittest.TestCase):
     def test_zero_investigations(self):
         """No progress should give 0 partial reward."""
         result = grade(self.initial, deepcopy(self.initial), self.expected)
+        self.assertEqual(result["reward"], 0)
         self.assertEqual(result["partial_reward"], 0.0)
-        self.assertEqual(result["criteria"].get("investigations_passed", 0), 0)
 
     def test_abundance_investigation_only(self):
-        """Correct abundance only should give partial credit."""
+        """Correct abundance only should give 1/3 partial credit."""
         final = deepcopy(self.initial)
         final["analyses"] = [{
             "analysis_id": "ANL_001",
@@ -773,8 +780,9 @@ class TestPartialReward(unittest.TestCase):
             "abundance_assessment": "supported"
         })
         result = grade(self.initial, final, self.expected)
+        self.assertEqual(result["reward"], 0)
         self.assertTrue(result["criteria"]["abundance_investigation_passed"])
-        self.assertGreater(result["partial_reward"], 0)
+        self.assertAlmostEqual(result["partial_reward"], 1/3, places=4)
 
 
 class TestFindingLinkage(unittest.TestCase):
@@ -834,6 +842,7 @@ class TestFindingLinkage(unittest.TestCase):
         final = self.correct_final()
         final["findings"][0]["analysis_ids"] = []
         result = grade(self.initial, final, self.expected)
+        self.assertEqual(result["reward"], 0)
         self.assertFalse(result["criteria"]["finding_linked_ok"])
 
     def test_finding_not_updated_fails(self):
@@ -841,6 +850,7 @@ class TestFindingLinkage(unittest.TestCase):
         final = self.correct_final()
         final["findings"][0]["status"] = "preliminary"
         result = grade(self.initial, final, self.expected)
+        self.assertEqual(result["reward"], 0)
         self.assertFalse(result["criteria"]["finding_linked_ok"])
 
     def test_finding_no_interpretation_fails(self):
@@ -848,6 +858,7 @@ class TestFindingLinkage(unittest.TestCase):
         final = self.correct_final()
         final["findings"][0]["interpretation"] = ""
         result = grade(self.initial, final, self.expected)
+        self.assertEqual(result["reward"], 0)
         self.assertFalse(result["criteria"]["finding_linked_ok"])
 
 
@@ -911,6 +922,7 @@ class TestEdgeCases(unittest.TestCase):
             "characterization": "abundance"
         })
         result = grade(self.initial, final, self.expected)
+        self.assertEqual(result["reward"], 1)
         self.assertTrue(result["criteria"]["abundance_values_ok"])
 
     def test_non_finite_values_rejected(self):
