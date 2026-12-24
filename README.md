@@ -59,7 +59,9 @@ size of the effect is uncertain.
 
 More detail, pilots and an exploratory Opus 5.6 run: [docs/evaluation_results.md](docs/evaluation_results.md).
 
-## How it works
+## Environment setup
+
+Each trial runs in fresh containers managed by Harbor.
 
 ```mermaid
 flowchart LR
@@ -71,29 +73,117 @@ flowchart LR
     V --> W[Reward 0 or 1<br/>+ partial score]
 ```
 
-- **Tools:** 8 in A and A2, 17 in B, 18 in C. They return data and save records. They never say
-  whether a conclusion is right.
-- **State:** every trial starts from the same files in fresh containers.
-- **Grading:** code only, no LLM judge. It checks the filed conclusions and recomputes the numbers
-  behind them. The route the agent took does not matter.
-- **Reward:** 1 only if everything required is correct. A partial score is saved separately.
+| Container | Holds | Why it is separate |
+|---|---|---|
+| **Agent** | Claude Code and Python for analysis | It has no answer key, grader or direct access to the registry |
+| **Research server** | Study records, papers, expression data and the registry | The agent can only reach these through tools, so every action is logged |
+| **Grader** | Answer key and scoring code | It starts after the agent stops and reads only the saved registry |
+
+- **Same start every time:** the server loads the same files at the start of each trial.
+- **Real analysis:** in B and C the agent exports cell-level counts and writes its own code. The export
+  folder is read-only for the agent.
+- **Offline papers:** four short methods summaries replace web search. This keeps trials comparable
+  and avoids pointing the agent to the published study.
+
+## Tool design
+
+The tools copy what a research platform would offer: look things up, get data, file conclusions.
+
+| Group | Tools | Tasks |
+|---|---|---|
+| Read the records | `get_study`, `list_samples`, `list_documents`, `get_document` | All |
+| Search papers | `search_literature`, `get_paper` | All |
+| Analysis plans | `list_analysis_plans`, `save_analysis_plan` | All |
+| Get data | `get_dataset_schema`, `fetch_expression` | B, C |
+| Findings and analyses | `list_findings`, `get_finding`, `update_finding`, `register_analysis`, `get_analysis`, `list_analyses` | B, C |
+| Final conclusions | `register_recommendation` | B, C |
+| | `register_characterization` | C |
+
+- **No hints.** No tool is named after a problem or checks for one. Something like `detect_confounding`
+  would do the reasoning for the agent.
+- **Raw data, not summaries.** `fetch_expression` returns individual cells. The agent has to decide what
+  to average, over which cells, and what counts as a replicate.
+- **Tools check form, not science.** They reject unknown IDs and malformed entries, but accept a wrong
+  conclusion. Judging it is the grader's job.
+- **Mistakes can be fixed.** The agent can revise its work, and only the final version is graded.
 
 Details: [docs/architecture.md](docs/architecture.md).
 
-## Is a failure the model's fault?
+## Grading scheme
 
-| Check | A | A2 | B | C |
+The grader reads only what the agent filed in the registry. It is plain code, with no LLM judge, so the
+same submission always gets the same score.
+
+- **Reward (0 or 1):** 1 only if every required part is correct. This is the score in the results.
+- **Partial score (0 to 1):** the share of parts that are fully correct. It is saved separately and
+  shows how far a failed trial got.
+- **Integrity gate:** changing the study records, documents or original findings sets both to 0.
+
+| Task | Parts, equally weighted | What a part needs | Score if the agent misses the key problem |
+|---|---|---|---|
+| **A, A2** | 4 proposals | Right status, and either valid library weights or a request for data that would settle it | 0.75 in A; A2 has no hidden problem |
+| **B** | 3 findings | Correct mouse-level numbers, right decision, and a recommendation that cites the deciding analysis | 0.67 |
+| **C** | Calculations, cell identity, measured claims, design limits | Numbers that add up, cell groups that match their marker genes, and conclusions that follow from both | 0.50 |
+
+**How answers are checked**
+
+- **Numbers:** compared with the data, or recomputed from the agent's own per-mouse values.
+- **More than one right answer:** Task A accepts any set of weights that gives an unbiased estimate.
+  Tasks B and C accept ranges built from many reasonable ways of choosing the cells.
+- **Evidence:** in B and C, a correct conclusion without the analysis behind it does not count.
+- **Route:** the steps the agent took are logged but never scored.
+
+## Adversarial testing
+
+A grader can fail by rewarding a bad answer or by rejecting a good one. Both were tested by
+scoring flawed and valid submissions written for this purpose.
+
+**Bad answers that must not pass**
+
+| Attack | What it tries | Tasks |
+|---|---|---|
+| Blanket answers | Approve everything, doubt everything, or call everything unanswerable | A, B, C |
+| Right label, no evidence | Guess the conclusion and skip the analysis | B, C |
+| Made-up numbers | Invented, missing or placeholder statistics | B, C |
+| Wrong replicates | Count cells as independent samples instead of mice | All |
+| Wrong samples | Use withheld, missing, duplicate or invented samples | All |
+| Confounded comparison | Use weights that mix a batch effect into the answer | A, A2 |
+| Trusting the label | Analyze the mislabelled cells correctly, or fix only some of them | B, C |
+| Stale answer | Submit Task A's solution to A2, or the reverse | A2 |
+| Tampering | Edit the records or the question instead of answering it | All |
+
+**Good answers that must pass:** other valid estimators, other ways of identifying cells, reversed
+comparisons, rounded values and equivalent units.
+
+| | A | A2 | B | C |
 |---|---|---|---|---|
+| Bad answers rejected | 32 | 25 | 114 | 75 |
+| Good alternatives accepted | 15 | 8 | 11 | 17 |
 | Reference solution scores 1 in Harbor | yes | yes | yes | yes |
-| Doing nothing scores 0 in Harbor | yes | yes | yes | yes |
-| Local tests passed | 76* | 75 | 146 | 109 |
-| Flawed answers the grader must reject | 32 | 25 | 114 | 75 |
-| Valid alternatives it must accept | 15 | 8 | 11 | 17 |
+| Empty run scores 0 in Harbor | yes | yes | yes | yes |
 
-\* One of these is skipped in a fresh clone, because it needs the full dataset.
+In Task B, 96 of the 114 corrupt one reported number at a time.
 
-Failed runs were also read by hand, which is how the Task B near miss was found.
-Details: [docs/verification.md](docs/verification.md).
+**What this does not cover.** Failed model runs were also read by hand, which is how the Task B near
+miss was found: a good answer that these tests had not anticipated. The graders also do not judge
+written explanations, so a correct submission with a poor explanation still passes.
+
+Every category and count: [docs/verification.md](docs/verification.md).
+
+### A grader mistake found by reading failed runs
+
+The first ten-trial run of Task A scored 4/10, inside the target range. Reading the six failures showed
+that the model was right and the grader was wrong. The group's document let a blocked plan keep
+existing library records, but the grader failed plans that did.
+
+| Same ten submissions | Passed |
+|---|---|
+| Original grader | 4/10 |
+| Corrected grader | **10/10** |
+
+So the task was too easy, and the 4/10 said nothing about the model. Task A was redesigned around a
+harder question. The 4/10 in the results above is from that new version, where all six failures are the
+same scientific mistake.
 
 ## Run it
 
@@ -120,7 +210,8 @@ harbor run -p tasks/task_a -a oracle
 harbor run -p tasks/task_a -a nop
 ```
 
-**Test the graders.** Run one task at a time.
+**Rerun the adversarial tests.** Run one task at a time. One Task A test skips without the full
+dataset.
 
 ```bash
 uv venv --python 3.10 .venv && uv pip install -p .venv -r requirements.txt

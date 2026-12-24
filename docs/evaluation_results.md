@@ -33,6 +33,19 @@ Every trial got the first three proposals right. All six failures are on the fou
 In the same runs, these agents correctly marked the first proposal `conditional`. They knew the
 rule but did not see that it applied here.
 
+### An earlier 4/10 that was a grader mistake
+
+The previous version (v1.0.0, `archived_jobs/2026-12-23__15-54-21`) also scored 4/10, for a different
+reason. All six failures were on one check, `P01_valid_partial_cohort`. It required a blocked plan to
+list no libraries, while the group's document said such plans "may retain valid existing reference
+records". Two of the six kept only reference libraries. The other four listed existing libraries for both
+groups, without inventing any.
+
+Scoring the same ten submissions with the corrected grader gives **10/10**. This was repeated on
+2026-12-24 with the grader from commit `438aba6` and the documents the agents saw. It is an offline
+re-grade, not a new run, and the recorded 4/10 is unchanged. It showed that v1.0.0 was too easy, which
+led to v2.0.0.
+
 ## Task A2: 10/10
 
 A2 releases one more library, S009, which puts all four groups in batch B. Two answers change from

@@ -9,7 +9,7 @@ are December 2026.
 |---|---|---|---|
 | Sandbox demo | 22 | `archived/jobs` | Checked the Harbor setup with a toy counter task |
 | v1.0.0, first | 22 | Haiku 4.5 1/1, Opus 5 1/1 | Too easy to be informative |
-| v1.0.0, revised | 23 | Opus 5 0/1, 0/1, then 1/1 and 4/10 on the last revision | All six failures in the ten-trial run were on the P01 cohort check |
+| v1.0.0, revised | 23 | Opus 5 0/1, 0/1, then 1/1 and 4/10 on the last revision | The 4/10 was a grader mistake. The corrected grader gives 10/10 on the same submissions, so the task was too easy |
 | v2.0.0 | 23 | Opus 5 4/10 (2/3, then 2/7) | Redesigned around estimability, with estimators graded algebraically |
 
 The version number stayed at 1.0.0 through several revisions, so use the digest in `lock.json`
