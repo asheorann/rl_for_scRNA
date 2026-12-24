@@ -1,0 +1,45 @@
+{
+  "study": {
+    "study_id": "STUDY_001",
+    "title": "Immune checkpoint combination therapy in HER2+ breast cancer",
+    "description": "Single-cell RNA sequencing of tumor-infiltrating immune cells from mice treated with immune checkpoint combinations",
+    "organism": "Mus musculus"
+  },
+  "samples": [
+    {"sample_id": "S001", "mouse_id": "EPC_1", "treatment_group": "EPC", "sequencing_batch": "A", "n_cells": 3223},
+    {"sample_id": "S002", "mouse_id": "EPC_2", "treatment_group": "EPC", "sequencing_batch": "A", "n_cells": 5294},
+    {"sample_id": "S003", "mouse_id": "EPC_3", "treatment_group": "EPC", "sequencing_batch": "B", "n_cells": 4465},
+    {"sample_id": "S004", "mouse_id": "EPC_4", "treatment_group": "EPC", "sequencing_batch": "B", "n_cells": 3180},
+    {"sample_id": "S005", "mouse_id": "EC_1", "treatment_group": "EC", "sequencing_batch": "A", "n_cells": 3665},
+    {"sample_id": "S006", "mouse_id": "EC_2", "treatment_group": "EC", "sequencing_batch": "A", "n_cells": 2899},
+    {"sample_id": "S007", "mouse_id": "EC_3", "treatment_group": "EC", "sequencing_batch": "B", "n_cells": 3000},
+    {"sample_id": "S008", "mouse_id": "EC_4", "treatment_group": "EC", "sequencing_batch": "B", "n_cells": 3330}
+  ],
+  "treatments": {
+    "EPC": "Entinostat + anti-PD-1 + anti-CTLA-4",
+    "EC": "Entinostat + anti-CTLA-4"
+  },
+  "cell_types": ["Cancer", "Myeloid", "CAF", "Lymphoid"],
+  "findings": [
+    {
+      "finding_id": "F001",
+      "title": "Myeloid differences between triple combination and dual therapy",
+      "status": "preliminary",
+      "claim": "Adding anti-PD-1 to EC treatment appears to alter myeloid cell characteristics in the tumor microenvironment. Preliminary visual inspection suggests differences between EPC and EC tumors. The biological nature of this difference requires characterization: does the difference reflect a change in myeloid population size (relative abundance), a change in myeloid cell state (Arg1 expression within the population), or both?",
+      "methodology": "Visual inspection of pooled UMAP projections",
+      "interpretation": "Pending quantitative characterization",
+      "analysis_ids": [],
+      "evidence_refs": []
+    }
+  ],
+  "analyses": [],
+  "documents": [
+    {
+      "document_id": "DOC001",
+      "title": "Single-Cell Analysis Standard Operating Procedure",
+      "document_type": "SOP",
+      "version": "2.0",
+      "content": "SINGLE-CELL ANALYSIS STANDARD OPERATING PROCEDURE\n\n1. BIOLOGICAL REPLICATION\n\nThe experimental unit is the biological replicate (mouse), not the cell. Each mouse provides one independent observation per metric. Cells within a mouse are technical replicates and must be aggregated to mouse-level summaries before statistical comparison.\n\nAll available biological replicates must be included. Excluding replicates without documented justification invalidates the analysis.\n\n2. ESTIMAND DEFINITIONS\n\nAbundance (compositional) estimand:\n- Definition: Fraction of captured cells belonging to the target cell type\n- Calculation: (count of target cell type) / (count of all captured cells)\n- Unit: Percentage per mouse\n- Denominator: All captured cells, not a subset\n\nExpression (transcriptional) estimand:\n- Definition: Mean raw UMI count for the marker gene within the target cell type\n- Calculation: Mean of raw counts across cells of the target type\n- Unit: UMI counts per mouse\n- Population: Only cells of the target type\n\nThese estimands address distinct biological questions and must be assessed independently.\n\n3. UNCERTAINTY REPORTING\n\nAll group comparisons must include:\n- Per-replicate values for each mouse\n- 95% confidence interval for the group difference\n- Clear statement of whether evidence supports the claim\n\nA confidence interval excluding zero provides evidence supporting a difference. A confidence interval including zero indicates the evidence is inconclusive for that metric.\n\n4. EVIDENCE QUALITY\n\nInconclusive evidence is not equivalent to evidence of no effect. High variability, limited replicates, or wide confidence intervals may leave a question unresolved rather than answered.\n\nDo not force conclusions when evidence is insufficient. Report inconclusive findings honestly.\n\n5. INTERPRETATION LIMITS\n\n- Relative fractions cannot establish absolute cell counts\n- Observational comparisons cannot establish causation\n- Broad cell-type annotations may mask subtype heterogeneity\n- Absence of evidence is not evidence of absence\n\n6. ANALYSIS REGISTRATION\n\nRegistered analyses must include structured results with:\n- results.abundance.per_mouse: Dict mapping mouse_id to percentage\n- results.abundance.denominator: Must specify 'all_cells'\n- results.abundance.confidence_interval: [lower, upper] bounds\n- results.expression.per_mouse: Dict mapping mouse_id to mean expression\n- results.expression.marker_gene: Gene symbol used\n- results.expression.confidence_interval: [lower, upper] bounds\n- results.abundance_assessment: Evidence assessment for abundance\n- results.expression_assessment: Evidence assessment for expression\n- results.characterization: Overall synthesis\n\n7. FINDING UPDATES\n\nUpdated findings must:\n- Reference the supporting analysis_ids\n- Include a characterization consistent with the registered analysis\n- Provide an interpretation explaining the conclusion\n- Not contradict the evidence assessments"
+    }
+  ]
+}

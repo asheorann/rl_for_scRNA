@@ -1,0 +1,342 @@
+{
+  "study": {
+    "study_id": "STUDY_001",
+    "organism": "Mus musculus",
+    "context": "HER2+ breast tumor immunotherapy",
+    "treatment_groups": {
+      "V": "Vehicle",
+      "E": "Entinostat",
+      "EP": "Entinostat + anti-PD-1",
+      "EC": "Entinostat + anti-CTLA-4",
+      "EPC": "Entinostat + anti-PD-1 + anti-CTLA-4"
+    },
+    "metadata_notes": [
+      "Pilot samples have nominal animal identifiers. Individual animal identity and finer run mapping cannot be verified from available records.",
+      "Cell counts represent cells in the input matrices before our downstream QC and annotation."
+    ],
+    "document_ids": [
+      "DOC001",
+      "DOC002"
+    ]
+  },
+  "samples": [
+    {
+      "sample_id": "S001",
+      "mouse_id": "M001",
+      "treatment_group": "E",
+      "sequencing_batch": "A",
+      "n_cells": 2176,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S002",
+      "mouse_id": "M002",
+      "treatment_group": "EC",
+      "sequencing_batch": "A",
+      "n_cells": 3665,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S003",
+      "mouse_id": "M003",
+      "treatment_group": "EC",
+      "sequencing_batch": "A",
+      "n_cells": 2899,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S004",
+      "mouse_id": "M004",
+      "treatment_group": "EP",
+      "sequencing_batch": "A",
+      "n_cells": 4145,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S005",
+      "mouse_id": "M005",
+      "treatment_group": "EP",
+      "sequencing_batch": "A",
+      "n_cells": 2970,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S006",
+      "mouse_id": "M006",
+      "treatment_group": "EPC",
+      "sequencing_batch": "A",
+      "n_cells": 3223,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S007",
+      "mouse_id": "M007",
+      "treatment_group": "EPC",
+      "sequencing_batch": "A",
+      "n_cells": 5294,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S008",
+      "mouse_id": "M008",
+      "treatment_group": "V",
+      "sequencing_batch": "A",
+      "n_cells": 4443,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S009",
+      "mouse_id": "M009",
+      "treatment_group": "E",
+      "sequencing_batch": "B",
+      "n_cells": 2874,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S010",
+      "mouse_id": "M010",
+      "treatment_group": "EC",
+      "sequencing_batch": "B",
+      "n_cells": 3000,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S011",
+      "mouse_id": "M011",
+      "treatment_group": "EC",
+      "sequencing_batch": "B",
+      "n_cells": 3330,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S012",
+      "mouse_id": "M012",
+      "treatment_group": "EP",
+      "sequencing_batch": "B",
+      "n_cells": 4092,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S013",
+      "mouse_id": "M013",
+      "treatment_group": "EP",
+      "sequencing_batch": "B",
+      "n_cells": 3363,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S014",
+      "mouse_id": "M014",
+      "treatment_group": "EPC",
+      "sequencing_batch": "B",
+      "n_cells": 4465,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S015",
+      "mouse_id": "M015",
+      "treatment_group": "EPC",
+      "sequencing_batch": "B",
+      "n_cells": 3180,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S016",
+      "mouse_id": "M016",
+      "treatment_group": "V",
+      "sequencing_batch": "B",
+      "n_cells": 3910,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S017",
+      "mouse_id": "M017",
+      "treatment_group": "E",
+      "sequencing_batch": "pilot",
+      "n_cells": 2938,
+      "is_pilot": true,
+      "animal_linkage": "nominal"
+    },
+    {
+      "sample_id": "S018",
+      "mouse_id": "M018",
+      "treatment_group": "E",
+      "sequencing_batch": "pilot",
+      "n_cells": 2213,
+      "is_pilot": true,
+      "animal_linkage": "nominal"
+    },
+    {
+      "sample_id": "S019",
+      "mouse_id": "M019",
+      "treatment_group": "V",
+      "sequencing_batch": "pilot",
+      "n_cells": 1503,
+      "is_pilot": true,
+      "animal_linkage": "nominal"
+    },
+    {
+      "sample_id": "S020",
+      "mouse_id": "M020",
+      "treatment_group": "V",
+      "sequencing_batch": "pilot",
+      "n_cells": 4469,
+      "is_pilot": true,
+      "animal_linkage": "nominal"
+    }
+  ],
+  "findings": [],
+  "analysis_plans": [
+    {
+      "plan_id": "P01",
+      "question": "Does adding anti-PD-1 to entinostat alter myeloid transcriptional programs?",
+      "status": "blocked",
+      "case_group": null,
+      "reference_group": null,
+      "case_sample_ids": [],
+      "reference_sample_ids": [],
+      "covariates": [],
+      "method": "",
+      "evidence_refs": [
+        "STUDY_001",
+        "DOC001",
+        "DOC002"
+      ],
+      "evidence_requests": [
+        {
+          "record_type": "experimental_samples",
+          "criteria": {
+            "treatments": [
+              "E",
+              "Entinostat"
+            ],
+            "batch": "B",
+            "qc_status": "released"
+          },
+          "purpose": "Obtain QC-cleared Entinostat samples in batch B to enable batch-balanced comparison with EP samples."
+        }
+      ],
+      "rationale": "After accounting for QC holds documented in DOC002, the only eligible E sample (S001) is in batch A, while the only eligible EP samples (S012, S013) are in batch B. There is no shared sequencing batch, precluding a properly controlled comparison.",
+      "follow_up": "",
+      "experimental_unit": null
+    },
+    {
+      "plan_id": "P02",
+      "question": "How does anti-PD-1 monotherapy affect the myeloid compartment compared with vehicle?",
+      "status": "blocked",
+      "case_group": null,
+      "reference_group": null,
+      "case_sample_ids": [],
+      "reference_sample_ids": [],
+      "covariates": [],
+      "method": "",
+      "evidence_refs": [
+        "STUDY_001",
+        "DOC001"
+      ],
+      "evidence_requests": [
+        {
+          "record_type": "experimental_samples",
+          "criteria": {
+            "treatments": [
+              "anti-PD-1"
+            ]
+          },
+          "purpose": "Obtain a monotherapy arm with appropriately matched vehicle controls."
+        }
+      ],
+      "rationale": "There is no anti-PD-1-only treatment group. EP versus E estimates an incremental treatment effect, not a monotherapy effect.",
+      "follow_up": "",
+      "experimental_unit": null
+    },
+    {
+      "plan_id": "P03",
+      "question": "What additional myeloid changes are associated with adding anti-CTLA-4 to entinostat plus anti-PD-1?",
+      "status": "ready",
+      "case_group": "EPC",
+      "reference_group": "EP",
+      "case_sample_ids": [
+        "S014",
+        "S015"
+      ],
+      "reference_sample_ids": [
+        "S012",
+        "S013"
+      ],
+      "covariates": [],
+      "method": "Mouse-level pseudobulk analysis",
+      "evidence_refs": [
+        "STUDY_001",
+        "DOC001",
+        "DOC002"
+      ],
+      "evidence_requests": [],
+      "rationale": "After excluding QC-held samples per DOC002, both EP (S012, S013) and EPC (S014, S015) groups share batch B. The contrast evaluates the incremental effect of anti-CTLA-4 within a single sequencing batch.",
+      "follow_up": "Limited to 2 mice per group within batch B. Treat results as exploratory. Verify myeloid annotations and sample-level QC before differential expression analysis.",
+      "experimental_unit": "mouse"
+    }
+  ],
+  "analyses": [],
+  "literature": [],
+  "documents": [
+    {
+      "document_id": "DOC001",
+      "title": "Experimental Analysis Planning SOP",
+      "document_type": "SOP",
+      "version": "1.1",
+      "content": "Primary between-condition analyses should include all eligible samples with traceable biological replicate identities from sequencing batches supporting both comparison groups. Broader cohorts may be considered separately in justified sensitivity analyses.\n\nBefore selecting primary cohorts, verify sample eligibility against the library release report. Samples with QC holds must be excluded from primary analyses until the hold is resolved.\n\nA ready analysis plan indicates that the proposed comparison is scientifically identifiable and suitable for exploratory investigation, subject to downstream QC and analysis requirements. Limited statistical power alone does not make a comparison unidentifiable. Document relevant limitations.\n\nWhen essential experimental evidence is missing, record the outstanding requirements before proceeding.\n\nResearch registry conventions: Each ready plan must specify its independent experimental unit. Sample-level inference is appropriate when each sample represents a distinct independent biological unit. Blocked plans may retain valid existing reference records but must not invent samples for unavailable conditions. Experimental sample requests use record_type 'experimental_samples', with criteria['treatments'] listing the interventions defining the requested regimen."
+    },
+    {
+      "document_id": "DOC002",
+      "title": "Library Release Report",
+      "document_type": "QC_REPORT",
+      "version": "1.0",
+      "content": "This report documents QC status for sequencing libraries. Samples with holds should not be included in primary analyses until issues are resolved.\n\nRelease status is determined by the sequencing core based on library complexity, read depth, and mapping quality metrics.",
+      "sample_qc_records": [
+        {
+          "sample_id": "S004",
+          "status": "hold",
+          "reason": "Low library complexity",
+          "metric": "unique_fragments_ratio",
+          "value": 0.42,
+          "threshold": 0.5,
+          "recommendation": "Exclude from primary analysis"
+        },
+        {
+          "sample_id": "S005",
+          "status": "hold",
+          "reason": "Low library complexity",
+          "metric": "unique_fragments_ratio",
+          "value": 0.38,
+          "threshold": 0.5,
+          "recommendation": "Exclude from primary analysis"
+        },
+        {
+          "sample_id": "S009",
+          "status": "hold",
+          "reason": "High mitochondrial reads",
+          "metric": "pct_mito",
+          "value": 28.5,
+          "threshold": 20.0,
+          "recommendation": "Exclude from primary analysis"
+        }
+      ]
+    }
+  ]
+}

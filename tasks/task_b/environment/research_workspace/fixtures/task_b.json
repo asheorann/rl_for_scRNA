@@ -1,0 +1,64 @@
+{
+  "study": {
+    "study_id": "STUDY_001",
+    "title": "Immune checkpoint combination therapy in HER2+ breast cancer",
+    "description": "Single-cell RNA sequencing of tumor-infiltrating immune cells from mice treated with Entinostat combinations",
+    "organism": "Mus musculus"
+  },
+  "samples": [
+    {"sample_id": "S001", "mouse_id": "EPC_1", "treatment_group": "EPC", "sequencing_batch": "A", "n_cells": 3223, "animal_linkage": "source_mapped"},
+    {"sample_id": "S002", "mouse_id": "EPC_2", "treatment_group": "EPC", "sequencing_batch": "A", "n_cells": 5294, "animal_linkage": "source_mapped"},
+    {"sample_id": "S003", "mouse_id": "EPC_3", "treatment_group": "EPC", "sequencing_batch": "B", "n_cells": 4465, "animal_linkage": "source_mapped"},
+    {"sample_id": "S004", "mouse_id": "EPC_4", "treatment_group": "EPC", "sequencing_batch": "B", "n_cells": 3180, "animal_linkage": "source_mapped"},
+    {"sample_id": "S005", "mouse_id": "EP_1", "treatment_group": "EP", "sequencing_batch": "A", "n_cells": 4145, "animal_linkage": "source_mapped"},
+    {"sample_id": "S006", "mouse_id": "EP_2", "treatment_group": "EP", "sequencing_batch": "A", "n_cells": 2970, "animal_linkage": "source_mapped"},
+    {"sample_id": "S007", "mouse_id": "EP_3", "treatment_group": "EP", "sequencing_batch": "B", "n_cells": 4092, "animal_linkage": "source_mapped"},
+    {"sample_id": "S008", "mouse_id": "EP_4", "treatment_group": "EP", "sequencing_batch": "B", "n_cells": 3363, "animal_linkage": "source_mapped"}
+  ],
+  "treatments": {
+    "EPC": "Entinostat + anti-PD-1 + anti-CTLA-4",
+    "EP": "Entinostat + anti-PD-1"
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "title": "Elevated Dynll1 expression in triple combination therapy",
+      "status": "preliminary",
+      "claim": "Pooled single-cell analysis shows elevated Dynein Light Chain LC8-Type 1 (Dynll1) expression in EPC-treated tumors compared to EP-treated tumors (log2FC = +0.14, p < 0.0001).",
+      "methodology": "Pooled-cell differential expression treating each cell as independent observation",
+      "interpretation": "The addition of anti-CTLA-4 to EP therapy may affect cytoskeletal dynamics in tumor-infiltrating cells.",
+      "analysis_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "finding_id": "F002",
+      "title": "Elevated Trf expression in triple combination therapy",
+      "status": "preliminary",
+      "claim": "Pooled single-cell analysis shows elevated Transferrin (Trf) expression in EPC-treated tumors compared to EP-treated tumors (log2FC = +0.18, p < 0.001).",
+      "methodology": "Pooled-cell differential expression treating each cell as independent observation",
+      "interpretation": "The addition of anti-CTLA-4 to EP therapy may enhance iron metabolism pathways in the tumor microenvironment.",
+      "analysis_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "finding_id": "F003",
+      "title": "Elevated Slpi expression in triple combination therapy",
+      "status": "preliminary",
+      "claim": "Pooled single-cell analysis shows elevated Secretory Leukocyte Peptidase Inhibitor (Slpi) expression in EPC-treated tumors compared to EP-treated tumors (log2FC = +0.12, p < 0.01).",
+      "methodology": "Pooled-cell differential expression treating each cell as independent observation",
+      "interpretation": "The addition of anti-CTLA-4 to EP therapy may modulate anti-inflammatory responses.",
+      "analysis_ids": [],
+      "evidence_refs": []
+    }
+  ],
+  "analyses": [],
+  "documents": [
+    {
+      "document_id": "DOC001",
+      "title": "Statistical Analysis Protocol",
+      "document_type": "SOP",
+      "version": "2.0",
+      "content": "REPLICATE-AWARE ANALYSIS REQUIREMENTS\n\n1. Single-cell data must be analyzed with proper accounting for biological replication.\n2. Mouse-level (not cell-level) is the appropriate unit of inference for treatment comparisons.\n3. Pooled-cell analyses that treat cells as independent observations inflate statistical significance.\n\n4. Required validation steps for each preliminary finding:\n   a. Compute per-mouse mean expression using log1p-normalized data\n   b. Calculate mouse-level group means and standard deviations\n   c. Perform Welch's t-test at the biological replicate level (n=4 per group)\n   d. Assess consistency across individual mice and batches\n\n5. Classification criteria:\n   - VALIDATED: p < 0.05 at mouse level with consistent effect direction\n   - NOT_ROBUST: p >= 0.10 OR effect driven by outlier mouse OR high within-group variance\n   - INCONCLUSIVE: Borderline significance (0.05 <= p < 0.10) OR substantial batch variation\n\n6. All findings must be updated with replicate-aware analysis before publication.\n\n7. Report per-mouse values, group means, standard deviations, and statistical test results."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "paper_id": "L001",
+    "title": "Experimental design for single-cell RNA sequencing",
+    "authors": "Baran-Gale et al.",
+    "year": 2018,
+    "doi": "10.1093/bfgp/elx035",
+    "keywords": ["batch", "confounding", "experimental design", "randomization", "replication"],
+    "content_type": "curated_summary",
+    "content": "The review discusses how replication, randomization and blocking improve single-cell experimental design. Processing biological conditions in separate technical batches can make technical and biological effects difficult to distinguish."
+  },
+  {
+    "paper_id": "L002",
+    "title": "Confronting false discoveries in single-cell differential expression",
+    "authors": "Squair et al.",
+    "year": 2021,
+    "doi": "10.1038/s41467-021-25960-2",
+    "keywords": ["pseudobulk", "replication", "pseudoreplication", "differential expression"],
+    "content_type": "curated_summary",
+    "content": "Differential expression methods that neglect variability among biological replicates can produce excessive false positives. Statistical inference should account for the independent experimental units rather than treating every cell as an independent biological replicate."
+  },
+  {
+    "paper_id": "L003",
+    "title": "muscat detects subpopulation-specific state transitions from multi-sample multi-condition single-cell transcriptomics data",
+    "authors": "Crowell et al.",
+    "year": 2020,
+    "doi": "10.1038/s41467-020-19894-4",
+    "keywords": ["differential state", "pseudobulk", "mixed models", "cell type"],
+    "content_type": "curated_summary",
+    "content": "The authors compare methods for detecting expression changes within cellular subpopulations across experimental conditions. The framework distinguishes differential cell state from changes in population abundance and evaluates sample-aware analytical approaches."
+  },
+  {
+    "paper_id": "L004",
+    "title": "scCODA is a Bayesian model for compositional single-cell data analysis",
+    "authors": "Büttner et al.",
+    "year": 2021,
+    "doi": "10.1038/s41467-021-27150-6",
+    "keywords": ["composition", "differential abundance", "cell proportions", "Bayesian"],
+    "content_type": "curated_summary",
+    "content": "Relative cellular proportions are interdependent. A change in one population can alter the measured proportions of other populations without corresponding changes in their absolute abundance. scCODA models population counts jointly and interprets changes relative to a reference population."
+  }
+]

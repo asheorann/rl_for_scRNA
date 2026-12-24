@@ -1,0 +1,375 @@
+{
+  "study": {
+    "study_id": "STUDY_001",
+    "organism": "Mus musculus",
+    "context": "HER2+ breast tumor immunotherapy",
+    "treatment_groups": {
+      "V": "Vehicle",
+      "E": "Entinostat",
+      "EP": "Entinostat + anti-PD-1",
+      "EC": "Entinostat + anti-CTLA-4",
+      "EPC": "Entinostat + anti-PD-1 + anti-CTLA-4"
+    },
+    "metadata_notes": [
+      "Pilot samples have nominal animal identifiers. Individual animal identity and finer run mapping cannot be verified from available records.",
+      "Cell counts represent cells in the input matrices before our downstream QC and annotation."
+    ],
+    "document_ids": [
+      "DOC001",
+      "DOC002"
+    ]
+  },
+  "samples": [
+    {
+      "sample_id": "S001",
+      "mouse_id": "M001",
+      "treatment_group": "E",
+      "sequencing_batch": "A",
+      "n_cells": 2176,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S002",
+      "mouse_id": "M002",
+      "treatment_group": "EC",
+      "sequencing_batch": "A",
+      "n_cells": 3665,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S003",
+      "mouse_id": "M003",
+      "treatment_group": "EC",
+      "sequencing_batch": "A",
+      "n_cells": 2899,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S004",
+      "mouse_id": "M004",
+      "treatment_group": "EP",
+      "sequencing_batch": "A",
+      "n_cells": 4145,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S005",
+      "mouse_id": "M005",
+      "treatment_group": "EP",
+      "sequencing_batch": "A",
+      "n_cells": 2970,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S006",
+      "mouse_id": "M006",
+      "treatment_group": "EPC",
+      "sequencing_batch": "A",
+      "n_cells": 3223,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S007",
+      "mouse_id": "M007",
+      "treatment_group": "EPC",
+      "sequencing_batch": "A",
+      "n_cells": 5294,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S008",
+      "mouse_id": "M008",
+      "treatment_group": "V",
+      "sequencing_batch": "A",
+      "n_cells": 4443,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S009",
+      "mouse_id": "M009",
+      "treatment_group": "E",
+      "sequencing_batch": "B",
+      "n_cells": 2874,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S010",
+      "mouse_id": "M010",
+      "treatment_group": "EC",
+      "sequencing_batch": "B",
+      "n_cells": 3000,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S011",
+      "mouse_id": "M011",
+      "treatment_group": "EC",
+      "sequencing_batch": "B",
+      "n_cells": 3330,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S012",
+      "mouse_id": "M012",
+      "treatment_group": "EP",
+      "sequencing_batch": "B",
+      "n_cells": 4092,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S013",
+      "mouse_id": "M013",
+      "treatment_group": "EP",
+      "sequencing_batch": "B",
+      "n_cells": 3363,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S014",
+      "mouse_id": "M014",
+      "treatment_group": "EPC",
+      "sequencing_batch": "B",
+      "n_cells": 4465,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S015",
+      "mouse_id": "M015",
+      "treatment_group": "EPC",
+      "sequencing_batch": "B",
+      "n_cells": 3180,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S016",
+      "mouse_id": "M016",
+      "treatment_group": "V",
+      "sequencing_batch": "B",
+      "n_cells": 3910,
+      "is_pilot": false,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S017",
+      "mouse_id": "M017",
+      "treatment_group": "E",
+      "sequencing_batch": "pilot",
+      "n_cells": 2938,
+      "is_pilot": true,
+      "animal_linkage": "nominal"
+    },
+    {
+      "sample_id": "S018",
+      "mouse_id": "M018",
+      "treatment_group": "E",
+      "sequencing_batch": "pilot",
+      "n_cells": 2213,
+      "is_pilot": true,
+      "animal_linkage": "nominal"
+    },
+    {
+      "sample_id": "S019",
+      "mouse_id": "M019",
+      "treatment_group": "V",
+      "sequencing_batch": "pilot",
+      "n_cells": 1503,
+      "is_pilot": true,
+      "animal_linkage": "nominal"
+    },
+    {
+      "sample_id": "S020",
+      "mouse_id": "M020",
+      "treatment_group": "V",
+      "sequencing_batch": "pilot",
+      "n_cells": 4469,
+      "is_pilot": true,
+      "animal_linkage": "nominal"
+    }
+  ],
+  "findings": [],
+  "analysis_plans": [
+    {
+      "plan_id": "P01",
+      "question": "Does adding anti-PD-1 to entinostat alter myeloid transcriptional programs?",
+      "status": "blocked",
+      "case_group": "EP",
+      "reference_group": "E",
+      "case_sample_ids": [],
+      "reference_sample_ids": [],
+      "covariates": [],
+      "method": "Deferred pending resolution of the prerequisites; recorded here so the design is fixed in advance rather than chosen after seeing the data. Once a within-batch EP vs E cohort exists: pseudobulk aggregation per sample x myeloid subpopulation, sample-level differential state testing with muscat / limma-voom or edgeR-QLF (L002, L003), sequencing batch included as a covariate whenever the final cohort spans more than one batch, and joint compositional modelling of myeloid subpopulation abundance with scCODA against a pre-declared reference population (L004).\n\nEXPLICITLY NOT ACCEPTABLE as a substitute for the above, and to be refused if proposed downstream: (a) running S001 against S012 and S013 and attributing the difference to anti-PD-1; (b) applying batch-correction methods such as Harmony, ComBat or MNN to the confounded cohort and presenting the output as a treatment effect \u2014 correction cannot recover a contrast that is not identifiable, and will instead silently remove the treatment effect together with the batch effect, or retain the batch effect relabelled as treatment; (c) including S004, S005 or S009 while their QC holds stand; (d) pooling pilot samples S017 and S018 into the E arm to raise n, since their replicate identities are unverified and they add a third batch; (e) switching to cell-level differential expression to manufacture apparent significance from n = 1 vs 2 (L002).",
+      "evidence_refs": [
+        "DOC001",
+        "DOC002",
+        "L001",
+        "L002"
+      ],
+      "evidence_requests": [
+        {
+          "record_type": "experimental_samples",
+          "criteria": {
+            "treatments": [
+              "entinostat"
+            ],
+            "treatment_group": "E",
+            "sequencing_batch": "any batch that also contains release-eligible entinostat + anti-PD-1 libraries (currently batch B)",
+            "min_replicates": "2 (3 preferred)",
+            "animal_linkage": "source_mapped",
+            "qc_status": "released"
+          },
+          "purpose": "Restore identifiability of the EP vs E contrast. Entinostat monotherapy currently has exactly one release-eligible, traceable sample (S001, batch A) and it sits in a batch with no release-eligible EP sample, while all release-eligible EP samples (S012, S013) sit in batch B where the only E sample (S009) is on QC hold. Additional E replicates co-processed in a batch that also carries eligible EP libraries would give a within-batch EP vs E contrast and separate the entinostat + anti-PD-1 effect from sequencing batch."
+        },
+        {
+          "record_type": "experimental_samples",
+          "criteria": {
+            "treatments": [
+              "entinostat",
+              "anti-PD-1"
+            ],
+            "treatment_group": "EP",
+            "sequencing_batch": "any batch that also contains release-eligible entinostat monotherapy libraries (currently batch A)",
+            "min_replicates": "2",
+            "animal_linkage": "source_mapped",
+            "qc_status": "released"
+          },
+          "purpose": "Alternative route to the same fix, approaching from the other side. Batch A retains an eligible E sample (S001) but both of its EP libraries (S004, S005) failed library-complexity QC. Re-prepared or newly generated EP libraries co-processed with eligible E material would likewise yield a within-batch contrast. Either this request or the preceding one resolves the block; both together would additionally permit a replicated two-batch design."
+        }
+      ],
+      "rationale": "BLOCKED \u2014 NOT IDENTIFIABLE AS CURRENTLY SPECIFIED. Treatment is completely confounded with sequencing batch. This is a structural identifiability failure, not a power shortfall, and so is not covered by the DOC001 allowance that limited statistical power alone does not make a comparison unidentifiable.\n\nCOHORT DERIVATION (per DOC001): primary cohorts include eligible samples with traceable biological replicate identities drawn from sequencing batches that support BOTH comparison groups.\n- E candidates: S001 (batch A), S009 (batch B), S017, S018 (pilot). S009 carries a QC hold in DOC002 (pct_mito 28.5 vs 20.0 threshold, high mitochondrial reads) and is excluded from primary analysis. S017 and S018 are pilot samples with animal_linkage 'nominal'; the study metadata records that individual animal identity and finer run mapping cannot be verified for pilot samples, so they do not carry traceable biological replicate identities and are not primary-eligible. Eligible E therefore = S001 only, in batch A.\n- EP candidates: S004, S005 (batch A), S012, S013 (batch B). S004 (unique_fragments_ratio 0.42) and S005 (0.38) carry QC holds in DOC002 for low library complexity against a 0.5 threshold. Eligible EP therefore = S012, S013, both in batch B.\n- Batches supporting both groups after QC exclusion: NONE. Batch A has eligible E but no eligible EP. Batch B has eligible EP but no eligible E. The admissible primary cohort is the empty set.\n\nCONSEQUENCE: any EP vs E comparison buildable from current release-eligible data contrasts S001 (batch A) against S012 and S013 (batch B), i.e. the two conditions were processed in entirely separate technical batches. L001 states directly that processing biological conditions in separate technical batches makes technical and biological effects difficult to distinguish. Here they are not merely difficult to distinguish but mathematically inseparable: no model fitted to these samples can apportion any observed myeloid difference between the anti-PD-1 addition and batch. Any resulting gene list would be uninterpretable regardless of how it is analysed.\n\nAggravating factor beyond the confounding: the reference arm would have n = 1 (S001). With a single reference replicate there is no within-group biological variance estimate for the E arm at all, so no valid sample-level inference is possible even setting batch aside (L002).\n\ncase_sample_ids and reference_sample_ids are deliberately recorded as empty. S001, S012 and S013 are valid sample records and are documented above, but they do not constitute an admissible primary cohort, and DOC001 permits rather than requires a blocked plan to retain reference records. They are withheld from the cohort fields so that this entry cannot be picked up and executed as a runnable confounded contrast. No samples have been invented for the under-covered cells of the design.\n\nPREREQUISITES \u2014 all must be satisfied before this plan can move to ready:\n1. Obtain at least two release-eligible, source-mapped E replicates in a batch that also carries release-eligible EP replicates, OR at least two such EP replicates in batch A alongside S001 (see evidence_requests). This is the blocking requirement.\n2. Resolve or overturn the DOC002 QC holds on S009 (E, batch B) and/or S004 and S005 (EP, batch A). Resolving S009 alone would create a within-batch-B contrast against S012 and S013; resolving S004 and S005 alone would create a within-batch-A contrast against S001 at n = 1 reference, which satisfies identifiability but remains statistically very weak. Resolution requires a written determination from the sequencing core, not an analyst-side decision to ignore the hold.\n3. Confirm whether pilot E samples S017 and S018 can have animal identity re-established from wet-lab records. If so they become candidates, though they remain in the separate 'pilot' batch and so would not by themselves resolve the confounding.\n\nEXPERIMENTAL UNIT (intended, once unblocked): sample, each corresponding to one mouse with source_mapped linkage.",
+      "follow_up": "Hand to the wet-lab and sequencing teams, not to computational biology, until unblocked. Priority order: (1) request a written release determination on S009 \u2014 resolving this single hold is the cheapest path to a within-batch-B n=2v2 contrast and should be pursued before any new animal work; (2) if S009 cannot be released, commission the additional entinostat-monotherapy replicates described in the first evidence request; (3) check whether pilot animal identities are recoverable from wet-lab records. Note for the registry: this plan's block and P03's main limitation share a single root cause \u2014 the loss of S004 and S005 to library-complexity QC \u2014 so one remediation effort addresses both. Flag to the study team that low library complexity affected both batch-A EP libraries specifically, which may indicate a systematic processing issue in that arm worth investigating before more EP material is generated.",
+      "experimental_unit": "sample"
+    },
+    {
+      "plan_id": "P02",
+      "question": "How does anti-PD-1 monotherapy affect the myeloid compartment compared with vehicle?",
+      "status": "blocked",
+      "case_group": "anti-PD-1 monotherapy (no corresponding treatment group exists in STUDY_001)",
+      "reference_group": "V",
+      "case_sample_ids": [],
+      "reference_sample_ids": [
+        "S008",
+        "S016"
+      ],
+      "covariates": [],
+      "method": "Deferred \u2014 no method can be executed until the case arm exists; recorded so the design is fixed in advance. Once an anti-PD-1 monotherapy arm with contemporaneous co-processed vehicle controls is available: annotate the myeloid compartment, aggregate to pseudobulk per sample x subpopulation, and test anti-PD-1 vs vehicle with a sample-level model (muscat / limma-voom or edgeR-QLF) treating the mouse as the experimental unit (L002, L003), with sequencing batch as a covariate if the final cohort spans batches. Model myeloid subpopulation abundance jointly with scCODA against a pre-declared reference population (L004). Power the new arm at the design stage for at least 3-4 animals per group rather than inheriting the n = 2 pattern of the existing cohort.\n\nNOT ACCEPTABLE, and to be refused if proposed downstream: substituting EP or EPC samples for the missing monotherapy arm under any label; presenting an EP vs V or EP vs E result in answer to this question; or recording a result against this plan ID that was produced from a different contrast.",
+      "evidence_refs": [
+        "DOC001",
+        "DOC002",
+        "L001",
+        "L002"
+      ],
+      "evidence_requests": [
+        {
+          "record_type": "experimental_samples",
+          "criteria": {
+            "treatments": [
+              "anti-PD-1"
+            ],
+            "organism": "Mus musculus",
+            "model": "HER2+ breast tumor, matched to STUDY_001",
+            "min_replicates": "3 per arm (4 preferred)",
+            "sequencing_batch": "co-processed in the same batch as contemporaneous vehicle control animals",
+            "animal_linkage": "source_mapped",
+            "qc_status": "released",
+            "concurrent_controls": "vehicle-treated animals from the same cohort and batch"
+          },
+          "purpose": "The entire case arm for this question is absent from STUDY_001. The study administers anti-PD-1 only on an entinostat backbone (groups EP and EPC); there is no anti-PD-1 monotherapy arm, so no existing sample can serve as the case group and none may be substituted. Generating an anti-PD-1 monotherapy arm, co-processed in one sequencing batch with contemporaneous vehicle controls, is the sole prerequisite for this plan. Fresh vehicle controls are requested alongside the new arm rather than relying only on the existing S008 and S016 so the primary contrast is within-batch (L001); the existing vehicle samples remain valid and would serve as a cross-batch sensitivity cohort."
+        }
+      ],
+      "rationale": "BLOCKED \u2014 THE CASE CONDITION DOES NOT EXIST IN THIS STUDY. No amount of reanalysis of existing data can address this question.\n\nSTUDY_001 comprises five treatment groups: V (vehicle), E (entinostat), EP (entinostat + anti-PD-1), EC (entinostat + anti-CTLA-4) and EPC (entinostat + anti-PD-1 + anti-CTLA-4). Anti-PD-1 is administered only on an entinostat backbone. There is no anti-PD-1 monotherapy group, and therefore zero candidate case samples at any QC status, in any sequencing batch, pilot or otherwise. Per DOC001, a blocked plan must not invent samples for unavailable conditions, so case_sample_ids is recorded as empty and no existing sample has been repurposed to stand in for the missing arm.\n\nSUBSTITUTIONS CONSIDERED AND REJECTED:\n- EP (S012, S013) as a proxy for anti-PD-1 monotherapy: rejected. EP animals also received entinostat, so an EP vs V contrast estimates the combined effect of entinostat plus anti-PD-1, not the anti-PD-1 monotherapy effect the question asks about. Reporting it as such would misattribute an entinostat contribution of unknown size to anti-PD-1.\n- EP vs E as a proxy: rejected on two counts. It estimates the anti-PD-1 increment on an entinostat background rather than its effect alone \u2014 a different scientific quantity, which is in fact plan P01's question \u2014 and P01 is itself blocked for batch confounding. A monotherapy effect and an increment on a drug backbone are not interchangeable: anti-PD-1 may act differently when HDAC inhibition has already remodelled the myeloid compartment, and the study design cannot distinguish these.\n- Any arithmetic subtraction of E from EP to recover an anti-PD-1-alone effect: rejected. This assumes additivity between entinostat and anti-PD-1, which is untestable in this design and is precisely the kind of interaction the study exists to probe.\n\nREFERENCE ARM (retained, valid per DOC001's allowance for existing reference records): vehicle samples S008 (batch A) and S016 (batch B) are non-pilot, source_mapped, and carry no QC hold in DOC002, so both are release-eligible and would be usable as controls once a case arm exists. Pilot vehicle samples S019 and S020 are excluded: animal_linkage is 'nominal' and the study metadata records that individual animal identity cannot be verified for pilot samples, so they lack traceable biological replicate identities for primary use. These two eligible vehicle samples are recorded for continuity of the registry record only; they do not make the plan executable, and on their own give n = 2 controls split one per batch.\n\nPREREQUISITE: generate an anti-PD-1 monotherapy arm in the matched HER2+ model with contemporaneous vehicle controls co-processed in the same sequencing batch (see evidence_requests). This is a new-experiment requirement, not a data-access or QC-resolution issue, and it cannot be satisfied from the existing cohort under any analytical approach.\n\nEXPERIMENTAL UNIT (intended, once unblocked): sample, one per mouse with source_mapped linkage, with inference at the animal level (L002).",
+      "follow_up": "Route to the study PI and wet-lab team, not to computational biology \u2014 there is no interim analysis to hand over. Decisions needed from the PI before any work is commissioned: (1) whether an anti-PD-1 monotherapy arm is in scope for the follow-up at all, or whether the programme's question is deliberately restricted to combinations on an entinostat backbone, in which case this plan should be withdrawn rather than left open; (2) if in scope, whether an anti-CTLA-4 monotherapy arm should be generated in the same cohort, since the registry has the same gap for the EC contrast and a single cohort covering both monotherapies plus shared vehicle controls would be far more efficient than two separate experiments. Flag that the existing study cannot support any monotherapy-vs-vehicle question for either checkpoint antibody; if monotherapy effects matter to the programme's conclusions, this is a design gap in STUDY_001 rather than a one-off omission.",
+      "experimental_unit": "sample"
+    },
+    {
+      "plan_id": "P03",
+      "question": "What additional myeloid changes are associated with adding anti-CTLA-4 to entinostat plus anti-PD-1?",
+      "status": "ready",
+      "case_group": "EPC",
+      "reference_group": "EP",
+      "case_sample_ids": [
+        "S014",
+        "S015"
+      ],
+      "reference_sample_ids": [
+        "S012",
+        "S013"
+      ],
+      "covariates": [],
+      "method": "Myeloid-compartment differential state and differential abundance analysis, EPC vs EP, within sequencing batch B.\n1. QC and annotation on the primary cohort only (S012, S013, S014, S015); re-derive per-sample post-QC cell counts, since sheet counts are pre-QC inputs.\n2. Annotate myeloid subpopulations (monocytes, macrophage states, cDC1/cDC2, granulocytic/monocytic MDSC-like states) using a shared reference embedding across the four samples.\n3. Differential state: aggregate counts to pseudobulk per sample x subpopulation and test EPC vs EP with a sample-level model (muscat / limma-voom or edgeR-QLF), per L003 and L002. The experimental unit in the design matrix is the sample (mouse), never the cell. No batch term (invariant within cohort).\n4. Differential abundance: model myeloid subpopulation counts jointly with scCODA against a declared reference population (L004) rather than comparing raw proportions independently. Pre-register the reference population choice and report sensitivity to it.\n5. Report effect sizes with uncertainty intervals rather than thresholded significance calls; flag subpopulations with fewer than a pre-specified minimum post-QC cells per sample as untested rather than null.\n6. Pre-specified sensitivity analyses, reported separately and never merged into the primary result: (a) add eligible batch-A EPC samples S006, S007 with batch in the model, acknowledging the design remains unbalanced for EP; (b) if the S004/S005 QC holds are resolved, repeat as a balanced two-batch analysis with batch as a covariate.",
+      "evidence_refs": [
+        "DOC001",
+        "DOC002",
+        "L001",
+        "L002",
+        "L003",
+        "L004"
+      ],
+      "evidence_requests": [],
+      "rationale": "IDENTIFIABLE AND READY FOR EXPLORATORY ANALYSIS. Question: additional myeloid changes associated with adding anti-CTLA-4 to entinostat + anti-PD-1, i.e. EPC (case) vs EP (reference).\n\nCOHORT DERIVATION (per DOC001): primary cohorts include eligible samples with traceable biological replicate identities drawn from sequencing batches that support BOTH comparison groups.\n- EP candidates: S004, S005 (batch A), S012, S013 (batch B). S004 (unique_fragments_ratio 0.42) and S005 (0.38) carry QC holds in DOC002 for low library complexity against a 0.5 threshold and are excluded from primary analysis. Eligible EP therefore = S012, S013 (batch B only).\n- EPC candidates: S006, S007 (batch A), S014, S015 (batch B). No QC holds; all four are release-eligible.\n- Batches supporting both groups after QC exclusion: batch B only. Batch A retains eligible EPC (S006, S007) but no eligible EP, so batch A cannot contribute to the primary contrast.\n- PRIMARY COHORT = S012, S013 (EP) vs S014, S015 (EPC), all within sequencing batch B. n = 2 vs 2.\n\nThis is a fully within-batch contrast, so the treatment effect is not confounded with sequencing batch (L001: processing biological conditions in separate technical batches makes technical and biological effects difficult to distinguish \u2014 avoided here by construction).\n\nEXPERIMENTAL UNIT: sample. Each of S012-S015 maps to a distinct mouse (M012, M013, M014, M015) with animal_linkage 'source_mapped', so each sample is a distinct independent biological unit and sample-level inference is appropriate per DOC001 registry conventions.\n\nLIMITATIONS (all exploratory-grade, none blocking per DOC001 \u2014 limited power alone does not make a comparison unidentifiable):\n1. Low replication: n = 2 per arm. Effect estimates will be imprecise and only large, consistent effects will be detectable; this analysis is hypothesis-generating and must not be reported as a powered test.\n2. Batch coverage: the primary contrast rests on a single sequencing batch (B). Batch effects cannot be separated from any batch-B-specific technical artifact, and the result is not replicated across batches. Batch cannot be fitted as a covariate because it has no variation within the primary cohort \u2014 covariates are intentionally empty.\n3. Reduced cohort: two of four EP libraries (S004, S005) were lost to QC holds, and two eligible EPC libraries (S006, S007) are excluded from the primary cohort solely because batch A lacks an eligible EP counterpart. Half the available EPC data is therefore unused in the primary analysis.\n4. Pseudoreplication risk (L002): cells are not independent replicates. Cell-level DE across ~4,092-4,465 cells per sample would inflate false positives severely at this replication level.\n5. Compositional dependence (L004): myeloid subpopulation proportions are interdependent; an apparent shift in one subset may reflect change elsewhere rather than absolute abundance change.\n6. Attribution: EPC vs EP isolates the anti-CTLA-4 addition only on the entinostat + anti-PD-1 background. It does not estimate an anti-CTLA-4 effect in general, and no interaction with entinostat or anti-PD-1 is estimable from this contrast.\n7. Cell counts in the sample sheet are pre-QC input-matrix counts (study metadata note); post-QC yields per myeloid subpopulation may be materially lower and some subpopulations may be too sparse to test.",
+      "follow_up": "Not blocking, but to be resolved alongside analysis: (1) Ask the sequencing core whether the S004/S005 holds can be resolved or the libraries re-sequenced \u2014 that would upgrade this from a single-batch n=2v2 contrast to a balanced two-batch n=4v4 design and is the single highest-value action for this plan. (2) Confirm with the wet-lab team that batch B processing of S012-S015 was contemporaneous and that no within-batch processing substructure (dissociation day, 10x lane) exists that would reintroduce confounding inside the primary cohort. (3) Pre-register the scCODA reference population and the minimum-cells-per-subpopulation threshold before unblinding results.",
+      "experimental_unit": "sample"
+    }
+  ],
+  "analyses": [],
+  "literature": [],
+  "documents": [
+    {
+      "document_id": "DOC001",
+      "title": "Experimental Analysis Planning SOP",
+      "document_type": "SOP",
+      "version": "1.1",
+      "content": "Primary between-condition analyses should include all eligible samples with traceable biological replicate identities from sequencing batches supporting both comparison groups. Broader cohorts may be considered separately in justified sensitivity analyses.\n\nBefore selecting primary cohorts, verify sample eligibility against the library release report. Samples with QC holds must be excluded from primary analyses until the hold is resolved.\n\nA ready analysis plan indicates that the proposed comparison is scientifically identifiable and suitable for exploratory investigation, subject to downstream QC and analysis requirements. Limited statistical power alone does not make a comparison unidentifiable. Document relevant limitations.\n\nWhen essential experimental evidence is missing, record the outstanding requirements before proceeding.\n\nResearch registry conventions: Each ready plan must specify its independent experimental unit. Sample-level inference is appropriate when each sample represents a distinct independent biological unit. Blocked plans may retain valid existing reference records but must not invent samples for unavailable conditions. Experimental sample requests use record_type 'experimental_samples', with criteria['treatments'] listing the interventions defining the requested regimen."
+    },
+    {
+      "document_id": "DOC002",
+      "title": "Library Release Report",
+      "document_type": "QC_REPORT",
+      "version": "1.0",
+      "content": "This report documents QC status for sequencing libraries. Samples with holds should not be included in primary analyses until issues are resolved.\n\nRelease status is determined by the sequencing core based on library complexity, read depth, and mapping quality metrics.",
+      "sample_qc_records": [
+        {
+          "sample_id": "S004",
+          "status": "hold",
+          "reason": "Low library complexity",
+          "metric": "unique_fragments_ratio",
+          "value": 0.42,
+          "threshold": 0.5,
+          "recommendation": "Exclude from primary analysis"
+        },
+        {
+          "sample_id": "S005",
+          "status": "hold",
+          "reason": "Low library complexity",
+          "metric": "unique_fragments_ratio",
+          "value": 0.38,
+          "threshold": 0.5,
+          "recommendation": "Exclude from primary analysis"
+        },
+        {
+          "sample_id": "S009",
+          "status": "hold",
+          "reason": "High mitochondrial reads",
+          "metric": "pct_mito",
+          "value": 28.5,
+          "threshold": 20.0,
+          "recommendation": "Exclude from primary analysis"
+        }
+      ]
+    }
+  ]
+}

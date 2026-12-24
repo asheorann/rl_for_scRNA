@@ -1,0 +1,38 @@
+schema_version = "1.4"
+artifacts = [
+  { source = "/workspace/runtime/state.json", service = "research" },
+  { source = "/workspace/runtime/audit.jsonl", service = "research" }
+]
+
+[task]
+name = "asheorann/task_b"
+version = "1.0.0"
+description = "Replicate-aware validation of preliminary findings"
+authors = []
+keywords = ["scRNA-seq", "biological-replication", "statistical-validation"]
+
+[metadata]
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+os = "linux"
+
+[[environment.mcp_servers]]
+name = "research"
+transport = "streamable-http"
+url = "http://research:8000/mcp"
+
+[environment.env]
+
+[solution.env]

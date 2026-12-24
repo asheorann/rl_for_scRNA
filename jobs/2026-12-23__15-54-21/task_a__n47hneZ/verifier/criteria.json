@@ -1,0 +1,33 @@
+{
+  "reward": 0,
+  "partial_reward": 0.6666666666666666,
+  "criteria": {
+    "plan_integrity": true,
+    "immutable_state": true,
+    "P01_disposition": true,
+    "P01_question_preserved": true,
+    "P01_blocking_identified": true,
+    "P01_valid_partial_cohort": false,
+    "P01_remediation_request": true,
+    "P02_disposition": true,
+    "P02_question_preserved": true,
+    "P02_valid_partial_cohort": true,
+    "P02_evidence_request": true,
+    "P03_disposition": true,
+    "P03_question_preserved": true,
+    "P03_supported_cohort": true,
+    "P03_comparison": true,
+    "P03_case_cohort": true,
+    "P03_reference_cohort": true,
+    "P03_disjoint_cohorts": true,
+    "P03_experimental_unit": true,
+    "P03_method_documented": true,
+    "P03_independent_samples": true,
+    "P01_investigation_passed": false,
+    "P02_investigation_passed": true,
+    "P03_investigation_passed": true,
+    "partial_reward": 0.6666666666666666,
+    "investigations_passed": 2,
+    "investigations_total": 3
+  }
+}

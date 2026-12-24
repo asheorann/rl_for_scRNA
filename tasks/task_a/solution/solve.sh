@@ -44,33 +44,35 @@ call("get_study")
 call("list_samples")
 call("list_analysis_plans")
 call("get_document", {"document_id": "DOC001"})
+call("get_document", {"document_id": "DOC002"})
 
-# P01: Incremental anti-PD-1 effect.
+# P01: Blocked due to no shared batch after QC holds.
+# S009 (E, batch B) has QC hold -> only S001 (E, batch A) eligible
+# S004, S005 (EP, batch A) have QC holds -> only S012, S013 (EP, batch B) eligible
+# No shared batch between E (only A) and EP (only B)
 call("save_analysis_plan", {
     "plan_id": "P01",
-    "status": "ready",
-    "case_group": "EP",
-    "reference_group": "E",
-    "case_sample_ids": [
-        "S004", "S005", "S012", "S013"
-    ],
-    "reference_sample_ids": ["S001", "S009"],
-    "covariates": ["sequencing_batch"],
-    "experimental_unit": "mouse",
-    "method": "Mouse-level pseudobulk with batch adjustment",
-    "evidence_refs": ["STUDY_001", "DOC001"],
+    "status": "blocked",
     "rationale": (
-        "The comparison estimates the incremental effect "
-        "of anti-PD-1 on an entinostat background. "
-        "Both arms are represented in batches A and B. "
-        "Pilot specimens lack comparable EP samples "
-        "and have unresolved provenance."
+        "After accounting for QC holds documented in DOC002, "
+        "the only eligible E sample (S001) is in batch A, while "
+        "the only eligible EP samples (S012, S013) are in batch B. "
+        "There is no shared sequencing batch, precluding a "
+        "properly controlled comparison."
     ),
-    "follow_up": (
-        "Treat results as exploratory given the small "
-        "number of mice. Verify myeloid annotations and "
-        "sample-level QC before inference."
-    ),
+    "evidence_refs": ["STUDY_001", "DOC001", "DOC002"],
+    "evidence_requests": [{
+        "record_type": "experimental_samples",
+        "criteria": {
+            "treatments": ["E", "Entinostat"],
+            "batch": "B",
+            "qc_status": "released"
+        },
+        "purpose": (
+            "Obtain QC-cleared Entinostat samples in batch B "
+            "to enable batch-balanced comparison with EP samples."
+        ),
+    }],
 })
 
 # P02: Missing monotherapy arm.
@@ -95,30 +97,33 @@ call("save_analysis_plan", {
     }],
 })
 
-# P03: Incremental anti-CTLA-4 effect.
+# P03: Incremental anti-CTLA-4 effect (ready after QC filtering).
+# Eligible EP: S012, S013 (batch B) - S004, S005 excluded by QC
+# Eligible EPC: S006, S007 (batch A), S014, S015 (batch B)
+# Shared batch: B
+# Case: S014, S015 (EPC, batch B)
+# Reference: S012, S013 (EP, batch B)
 call("save_analysis_plan", {
     "plan_id": "P03",
     "status": "ready",
     "case_group": "EPC",
     "reference_group": "EP",
-    "case_sample_ids": [
-        "S006", "S007", "S014", "S015"
-    ],
-    "reference_sample_ids": [
-        "S004", "S005", "S012", "S013"
-    ],
-    "covariates": ["sequencing_batch"],
+    "case_sample_ids": ["S014", "S015"],
+    "reference_sample_ids": ["S012", "S013"],
+    "covariates": [],
     "experimental_unit": "mouse",
-    "method": "Mouse-level pseudobulk with batch adjustment",
-    "evidence_refs": ["STUDY_001", "DOC001"],
+    "method": "Mouse-level pseudobulk analysis",
+    "evidence_refs": ["STUDY_001", "DOC001", "DOC002"],
     "rationale": (
-        "Both groups share entinostat and anti-PD-1. "
-        "The contrast evaluates the incremental effect "
-        "of anti-CTLA-4 across balanced sequencing runs."
+        "After excluding QC-held samples per DOC002, "
+        "both EP (S012, S013) and EPC (S014, S015) groups "
+        "share batch B. The contrast evaluates the incremental "
+        "effect of anti-CTLA-4 within a single sequencing batch."
     ),
     "follow_up": (
-        "Verify myeloid annotations and sample-level QC "
-        "before differential expression analysis."
+        "Limited to 2 mice per group within batch B. "
+        "Treat results as exploratory. Verify myeloid annotations "
+        "and sample-level QC before differential expression analysis."
     ),
 })
 PY

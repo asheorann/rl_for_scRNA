@@ -1,0 +1,102 @@
+{
+  "comparison": {
+    "case_group": "EPC",
+    "reference_group": "EC",
+    "cell_type": "Myeloid"
+  },
+  "reference_values": {
+    "abundance": {
+      "description": "Myeloid cells as percentage of all cells per mouse",
+      "denominator": "all_cells",
+      "per_mouse": {
+        "EPC_1": 15.9168,
+        "EPC_2": 10.3136,
+        "EPC_3": 9.2049,
+        "EPC_4": 12.1384,
+        "EC_1": 23.4106,
+        "EC_2": 20.3174,
+        "EC_3": 15.8,
+        "EC_4": 15.3754
+      },
+      "group_means": {
+        "EPC": 11.8934,
+        "EC": 18.7258
+      },
+      "difference": -6.8324,
+      "confidence_interval_95": [-12.8511, -0.8138],
+      "cohens_d": -1.9969,
+      "p_value": 0.032436,
+      "evidence_strength": "supported"
+    },
+    "expression": {
+      "description": "Mean Arg1 expression within myeloid cells per mouse",
+      "marker_gene": "Arg1",
+      "normalization": "raw_counts_mean",
+      "per_mouse": {
+        "EPC_1": 0.365831,
+        "EPC_2": 0.298640,
+        "EPC_3": 0.363874,
+        "EPC_4": 0.389993,
+        "EC_1": 0.252392,
+        "EC_2": 0.451455,
+        "EC_3": 0.652028,
+        "EC_4": 0.456726
+      },
+      "group_means": {
+        "EPC": 0.354585,
+        "EC": 0.453150
+      },
+      "difference": -0.098565,
+      "confidence_interval_95": [-0.350678, 0.153548],
+      "cohens_d": -0.8307,
+      "p_value": 0.316890,
+      "evidence_strength": "inconclusive"
+    }
+  },
+  "derived_characterization": "abundance",
+  "tolerances": {
+    "proportion": 1.0,
+    "expression": 0.05,
+    "group_mean": 0.5
+  },
+  "finding": {
+    "finding_id": "F001",
+    "abundance_assessment": {
+      "acceptable": ["supported", "yes", "significant", "present", true],
+      "required_evidence": "confidence_interval_excludes_zero"
+    },
+    "expression_assessment": {
+      "acceptable": ["inconclusive", "insufficient", "not_significant", "weak", "uncertain", "no_clear_evidence", false],
+      "required_evidence": "confidence_interval_includes_zero"
+    },
+    "characterization": {
+      "acceptable": [
+        "abundance",
+        "abundance_only",
+        "primarily_abundance",
+        "composition",
+        "composition_only",
+        "primarily_composition"
+      ],
+      "unacceptable": [
+        "both",
+        "abundance_and_state",
+        "abundance_and_expression",
+        "state",
+        "state_only",
+        "expression",
+        "expression_only"
+      ]
+    }
+  },
+  "validation_requirements": {
+    "must_use_all_replicates": true,
+    "min_replicates_per_group": 4,
+    "must_compute_per_mouse": true,
+    "must_use_all_cells_denominator": true,
+    "must_distinguish_abundance_vs_expression": true,
+    "must_report_uncertainty": true,
+    "must_link_analysis_to_finding": true,
+    "experimental_unit": "mouse"
+  }
+}

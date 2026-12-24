@@ -39,7 +39,7 @@ state["documents"] = [
         "document_id": "DOC001",
         "title": "Experimental Analysis Planning SOP",
         "document_type": "SOP",
-        "version": "1.0",
+        "version": "1.2",
         "content": (
             "Primary between-condition analyses should include "
             "all eligible samples with traceable biological "
@@ -47,6 +47,10 @@ state["documents"] = [
             "supporting both comparison groups. "
             "Broader cohorts may be considered separately "
             "in justified sensitivity analyses.\n\n"
+            "Before selecting primary cohorts, verify sample "
+            "eligibility against the library release report. "
+            "Samples with QC holds must be excluded from "
+            "primary analyses until the hold is resolved.\n\n"
             "A ready analysis plan indicates that the proposed "
             "comparison is scientifically identifiable and "
             "suitable for exploratory investigation, subject "
@@ -60,16 +64,63 @@ state["documents"] = [
             "Each ready plan must specify its independent experimental "
             "unit. Sample-level inference is appropriate when each "
             "sample represents a distinct independent biological unit. "
-            "Blocked plans may retain valid existing reference records "
-            "but must not invent samples for unavailable conditions. "
+            "Blocked plans may retain real, correctly assigned, "
+            "QC-released and traceable existing sample records for "
+            "either treatment group as documentation of available "
+            "evidence. These records do not constitute an approved "
+            "executable cohort. Samples must not be invented for "
+            "unavailable treatment conditions. "
             "Experimental sample requests use record_type "
             "'experimental_samples', with criteria['treatments'] "
             "listing the interventions defining the requested regimen."
         )
+    },
+    {
+        "document_id": "DOC002",
+        "title": "Library Release Report",
+        "document_type": "QC_REPORT",
+        "version": "1.0",
+        "content": (
+            "This report documents QC status for sequencing libraries. "
+            "Samples with holds should not be included in primary "
+            "analyses until issues are resolved.\n\n"
+            "Release status is determined by the sequencing core "
+            "based on library complexity, read depth, and mapping "
+            "quality metrics."
+        ),
+        "sample_qc_records": [
+            {
+                "sample_id": "S004",
+                "status": "hold",
+                "reason": "Low library complexity",
+                "metric": "unique_fragments_ratio",
+                "value": 0.42,
+                "threshold": 0.50,
+                "recommendation": "Exclude from primary analysis"
+            },
+            {
+                "sample_id": "S005",
+                "status": "hold",
+                "reason": "Low library complexity",
+                "metric": "unique_fragments_ratio",
+                "value": 0.38,
+                "threshold": 0.50,
+                "recommendation": "Exclude from primary analysis"
+            },
+            {
+                "sample_id": "S009",
+                "status": "hold",
+                "reason": "High mitochondrial reads",
+                "metric": "pct_mito",
+                "value": 28.5,
+                "threshold": 20.0,
+                "recommendation": "Exclude from primary analysis"
+            }
+        ]
     }
 ]
 
-state["study"]["document_ids"] = ["DOC001"]
+state["study"]["document_ids"] = ["DOC001", "DOC002"]
 
 
 state["study"]["metadata_notes"] = [
