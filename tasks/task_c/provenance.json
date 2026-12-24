@@ -1,0 +1,146 @@
+{
+  "source": {
+    "accession": "GSE166321",
+    "file": "data/processed/GSE166321_annotated_simple.h5ad",
+    "matrix": "layers/counts (raw UMI counts)",
+    "cell_type_labels": "Quick per-cell annotation made while setting up this project, not the study authors' labels. Highest mean log-normalized expression among Cancer (Epcam, Krt8, Krt18), Myeloid (Itgam, Cd68, Ly6g, Ly6c1), Lymphoid (Cd3e, Cd8a, Cd4, Cd19) and CAF (Col1a1, Acta2, Fap); ties go to the first listed."
+  },
+  "preparation": [
+    "Kept every cell from the EPC and EC arms (eight mice).",
+    "Kept raw counts for the genes listed; no cell was removed for having no counts.",
+    "Kept the cell_type labels exactly as they were, including their errors.",
+    "total_counts is each cell's UMI total over all source genes, before gene selection.",
+    "Replaced barcodes with sequential identifiers in source order."
+  ],
+  "n_cells": 29056,
+  "n_genes": 64,
+  "genes": [
+    "Adgre1",
+    "Apoe",
+    "Arg1",
+    "C1qa",
+    "C1qb",
+    "C1qc",
+    "Ccr2",
+    "Cd14",
+    "Cd2",
+    "Cd3d",
+    "Cd3e",
+    "Cd3g",
+    "Cd68",
+    "Cd74",
+    "Cd79a",
+    "Cdh1",
+    "Cdh5",
+    "Cldn3",
+    "Cldn4",
+    "Cldn5",
+    "Cldn7",
+    "Col1a1",
+    "Col1a2",
+    "Col3a1",
+    "Csf1r",
+    "Csf3r",
+    "Ctss",
+    "Cxcr2",
+    "Cybb",
+    "Dcn",
+    "Egfl7",
+    "Epcam",
+    "Erbb2",
+    "Fap",
+    "Fcer1g",
+    "Flt3",
+    "Il1b",
+    "Itgam",
+    "Kdr",
+    "Krt18",
+    "Krt19",
+    "Krt7",
+    "Krt8",
+    "Laptm5",
+    "Lcn2",
+    "Ltb",
+    "Lum",
+    "Lyz2",
+    "Mki67",
+    "Mrc1",
+    "Nkg7",
+    "Pdgfra",
+    "Pdgfrb",
+    "Pecam1",
+    "Ptprc",
+    "Rgs5",
+    "S100a8",
+    "S100a9",
+    "Sparc",
+    "Tgfb1",
+    "Top2a",
+    "Tyrobp",
+    "Vegfa",
+    "Wfdc18"
+  ],
+  "fixture": {
+    "file": "tasks/task_c/environment/research_workspace/fixtures/expression_data.h5ad",
+    "bytes": 1962145,
+    "sha256": "185845fc3467c210623d5ec6e1af796fe9525fefc9b516b60c1bee21ce021738"
+  },
+  "sample_mapping": [
+    {
+      "sample_id": "S001",
+      "batch": "A",
+      "treatment_group": "EC",
+      "source_mouse_id": "EC_1",
+      "n_cells": 3665
+    },
+    {
+      "sample_id": "S002",
+      "batch": "A",
+      "treatment_group": "EC",
+      "source_mouse_id": "EC_2",
+      "n_cells": 2899
+    },
+    {
+      "sample_id": "S003",
+      "batch": "A",
+      "treatment_group": "EPC",
+      "source_mouse_id": "EPC_1",
+      "n_cells": 3223
+    },
+    {
+      "sample_id": "S004",
+      "batch": "A",
+      "treatment_group": "EPC",
+      "source_mouse_id": "EPC_2",
+      "n_cells": 5294
+    },
+    {
+      "sample_id": "S005",
+      "batch": "B",
+      "treatment_group": "EC",
+      "source_mouse_id": "EC_3",
+      "n_cells": 3000
+    },
+    {
+      "sample_id": "S006",
+      "batch": "B",
+      "treatment_group": "EC",
+      "source_mouse_id": "EC_4",
+      "n_cells": 3330
+    },
+    {
+      "sample_id": "S007",
+      "batch": "B",
+      "treatment_group": "EPC",
+      "source_mouse_id": "EPC_3",
+      "n_cells": 4465
+    },
+    {
+      "sample_id": "S008",
+      "batch": "B",
+      "treatment_group": "EPC",
+      "source_mouse_id": "EPC_4",
+      "n_cells": 3180
+    }
+  ]
+}

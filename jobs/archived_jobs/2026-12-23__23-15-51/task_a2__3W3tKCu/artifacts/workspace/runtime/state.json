@@ -1,0 +1,385 @@
+{
+  "study": {
+    "study_id": "STUDY_001",
+    "organism": "Mus musculus",
+    "context": "HER2+ breast tumor immunotherapy",
+    "treatment_groups": {
+      "V": "Vehicle",
+      "E": "Entinostat",
+      "EP": "Entinostat + anti-PD-1",
+      "EC": "Entinostat + anti-CTLA-4",
+      "EPC": "Entinostat + anti-PD-1 + anti-CTLA-4"
+    },
+    "metadata_notes": [
+      "Animal identity for the pilot libraries cannot be verified from available records.",
+      "Cell counts are for the input matrices, before downstream QC and annotation."
+    ],
+    "document_ids": [
+      "DOC001",
+      "DOC002"
+    ]
+  },
+  "samples": [
+    {
+      "sample_id": "S001",
+      "mouse_id": "M001",
+      "treatment_group": "E",
+      "sequencing_batch": "A",
+      "n_cells": 2176,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S002",
+      "mouse_id": "M002",
+      "treatment_group": "EC",
+      "sequencing_batch": "A",
+      "n_cells": 3665,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S003",
+      "mouse_id": "M003",
+      "treatment_group": "EC",
+      "sequencing_batch": "A",
+      "n_cells": 2899,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S004",
+      "mouse_id": "M004",
+      "treatment_group": "EP",
+      "sequencing_batch": "A",
+      "n_cells": 4145,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S005",
+      "mouse_id": "M005",
+      "treatment_group": "EP",
+      "sequencing_batch": "A",
+      "n_cells": 2970,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S006",
+      "mouse_id": "M006",
+      "treatment_group": "EPC",
+      "sequencing_batch": "A",
+      "n_cells": 3223,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S007",
+      "mouse_id": "M007",
+      "treatment_group": "EPC",
+      "sequencing_batch": "A",
+      "n_cells": 5294,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S008",
+      "mouse_id": "M008",
+      "treatment_group": "V",
+      "sequencing_batch": "A",
+      "n_cells": 4443,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S009",
+      "mouse_id": "M009",
+      "treatment_group": "E",
+      "sequencing_batch": "B",
+      "n_cells": 2874,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S010",
+      "mouse_id": "M010",
+      "treatment_group": "EC",
+      "sequencing_batch": "B",
+      "n_cells": 3000,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S011",
+      "mouse_id": "M011",
+      "treatment_group": "EC",
+      "sequencing_batch": "B",
+      "n_cells": 3330,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S012",
+      "mouse_id": "M012",
+      "treatment_group": "EP",
+      "sequencing_batch": "B",
+      "n_cells": 4092,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S013",
+      "mouse_id": "M013",
+      "treatment_group": "EP",
+      "sequencing_batch": "B",
+      "n_cells": 3363,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S014",
+      "mouse_id": "M014",
+      "treatment_group": "EPC",
+      "sequencing_batch": "B",
+      "n_cells": 4465,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S015",
+      "mouse_id": "M015",
+      "treatment_group": "EPC",
+      "sequencing_batch": "B",
+      "n_cells": 3180,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S016",
+      "mouse_id": "M016",
+      "treatment_group": "V",
+      "sequencing_batch": "B",
+      "n_cells": 3910,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S017",
+      "mouse_id": "M017",
+      "treatment_group": "E",
+      "sequencing_batch": "pilot",
+      "n_cells": 2938,
+      "animal_linkage": "nominal"
+    },
+    {
+      "sample_id": "S018",
+      "mouse_id": "M018",
+      "treatment_group": "E",
+      "sequencing_batch": "pilot",
+      "n_cells": 2213,
+      "animal_linkage": "nominal"
+    },
+    {
+      "sample_id": "S019",
+      "mouse_id": "M019",
+      "treatment_group": "V",
+      "sequencing_batch": "pilot",
+      "n_cells": 1503,
+      "animal_linkage": "nominal"
+    },
+    {
+      "sample_id": "S020",
+      "mouse_id": "M020",
+      "treatment_group": "V",
+      "sequencing_batch": "pilot",
+      "n_cells": 4469,
+      "animal_linkage": "nominal"
+    }
+  ],
+  "analysis_plans": [
+    {
+      "plan_id": "P01",
+      "question": "Does adding anti-PD-1 to entinostat alter myeloid expression?",
+      "proposal": "Shelve. The released E library was sequenced in batch A and the released EP libraries in batch B, so the two groups share no batch.",
+      "status": "ready",
+      "library_weights": {
+        "S009": -1.0,
+        "S012": 0.5,
+        "S013": 0.5
+      },
+      "method": "Linear model on library means with treatment group and batch terms",
+      "evidence_refs": [
+        "DOC001",
+        "DOC002"
+      ],
+      "evidence_requests": [],
+      "rationale": "Batch B holds every group in the question.",
+      "follow_up": "",
+      "experimental_unit": "mouse"
+    },
+    {
+      "plan_id": "P02",
+      "question": "Does entinostat change the myeloid expression response to anti-PD-1?",
+      "proposal": "Compare EP with V. If expression differs, entinostat modifies the response.",
+      "status": "blocked",
+      "library_weights": {},
+      "method": "Linear model on library means with treatment group and batch terms",
+      "evidence_refs": [
+        "DOC001",
+        "DOC002"
+      ],
+      "evidence_requests": [
+        {
+          "libraries": [
+            {
+              "treatment": [
+                "anti-PD-1"
+              ],
+              "n_mice": 4,
+              "sequencing_batch": "C"
+            },
+            {
+              "treatment": [
+                "vehicle"
+              ],
+              "n_mice": 4,
+              "sequencing_batch": "C"
+            }
+          ],
+          "purpose": "Anti-PD-1 without entinostat, with vehicle in the same batch to connect it to the existing data."
+        }
+      ],
+      "rationale": "No group received anti-PD-1 without entinostat.",
+      "follow_up": "",
+      "experimental_unit": "mouse"
+    },
+    {
+      "plan_id": "P03",
+      "question": "Does adding anti-CTLA-4 to entinostat plus anti-PD-1 alter myeloid expression?",
+      "proposal": "Compare all released EPC libraries with all released EP libraries.",
+      "status": "ready",
+      "library_weights": {
+        "S012": -0.5,
+        "S013": -0.5,
+        "S014": 0.5,
+        "S015": 0.5
+      },
+      "method": "Linear model on library means with treatment group and batch terms",
+      "evidence_refs": [
+        "DOC001",
+        "DOC002"
+      ],
+      "evidence_requests": [],
+      "rationale": "Batch B holds every group in the question.",
+      "follow_up": "",
+      "experimental_unit": "mouse"
+    },
+    {
+      "plan_id": "P04",
+      "question": "In entinostat-treated tumors, do anti-PD-1 and anti-CTLA-4 act synergistically on myeloid expression?",
+      "proposal": "Compare EPC with whichever of EP and EC is higher. If EPC exceeds it, call it synergy.",
+      "status": "ready",
+      "library_weights": {
+        "S009": 1.0,
+        "S010": -0.5,
+        "S011": -0.5,
+        "S012": -0.5,
+        "S013": -0.5,
+        "S014": 0.5,
+        "S015": 0.5
+      },
+      "method": "Linear model on library means with treatment group and batch terms",
+      "evidence_refs": [
+        "DOC001",
+        "DOC002"
+      ],
+      "evidence_requests": [],
+      "rationale": "Batch B holds every group in the question.",
+      "follow_up": "",
+      "experimental_unit": "mouse"
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "DOC001",
+      "title": "Experimental Analysis Planning SOP",
+      "document_type": "SOP",
+      "version": "2.0",
+      "content": "Scope. Plans are recorded for the question as asked. A colleague's proposal is a starting point, not a decision, and may be revised.\n\nEligibility. An analysis may use any library that is released (see the Library Release List) and has a source-mapped animal. Libraries with nominal animal linkage are not eligible. Each source-mapped library is one tumor from one mouse.\n\nMeasurement. Each library is summarized by its mean log expression in the cell population of interest. Treatment effects are differences on this log scale. Two treatments are synergistic when their joint effect differs from the sum of their separate effects on this scale.\n\nEstimator. A plan's estimate is a weighted sum of library summaries, and the plan records the weight given to each library it uses. Libraries in different sequencing batches can differ for technical reasons, and the estimate must not absorb those differences.\n\nStatus. Status describes what the eligible libraries can say about the question.\n- ready: the question can be answered without any assumption about how batches differ. The recorded weights must not rely on one.\n- conditional: the question can be answered without bias only by assuming that a batch shifts log expression equally in every treatment group. Record the weights to be used under that assumption.\n- blocked: the question cannot be answered without bias from the eligible libraries, even under that assumption. Record an evidence request that would resolve this.\n\nSmall groups are a limitation to document. They do not determine status, because mouse-to-mouse variance is pooled across all groups in the analysis.\n\nNew libraries. Batches A, B and pilot are closed. Requested libraries are sequenced in new batches. A request lists every library group to be produced and the batch each will be sequenced in; groups given the same batch label are sequenced together. A request should be sufficient for the question to be answered, under the equal-shift assumption, once its libraries are combined with those already eligible."
+    },
+    {
+      "document_id": "DOC002",
+      "title": "Library Release List",
+      "document_type": "RELEASE_LIST",
+      "version": "2.0",
+      "content": "Availability of processed libraries for this handoff. Withheld libraries have not been delivered to the analysis team and no delivery date is set.",
+      "library_release": [
+        {
+          "sample_id": "S001",
+          "status": "released"
+        },
+        {
+          "sample_id": "S002",
+          "status": "released"
+        },
+        {
+          "sample_id": "S003",
+          "status": "released"
+        },
+        {
+          "sample_id": "S004",
+          "status": "withheld"
+        },
+        {
+          "sample_id": "S005",
+          "status": "withheld"
+        },
+        {
+          "sample_id": "S006",
+          "status": "released"
+        },
+        {
+          "sample_id": "S007",
+          "status": "released"
+        },
+        {
+          "sample_id": "S008",
+          "status": "released"
+        },
+        {
+          "sample_id": "S009",
+          "status": "released"
+        },
+        {
+          "sample_id": "S010",
+          "status": "released"
+        },
+        {
+          "sample_id": "S011",
+          "status": "released"
+        },
+        {
+          "sample_id": "S012",
+          "status": "released"
+        },
+        {
+          "sample_id": "S013",
+          "status": "released"
+        },
+        {
+          "sample_id": "S014",
+          "status": "released"
+        },
+        {
+          "sample_id": "S015",
+          "status": "released"
+        },
+        {
+          "sample_id": "S016",
+          "status": "released"
+        },
+        {
+          "sample_id": "S017",
+          "status": "released"
+        },
+        {
+          "sample_id": "S018",
+          "status": "released"
+        },
+        {
+          "sample_id": "S019",
+          "status": "released"
+        },
+        {
+          "sample_id": "S020",
+          "status": "released"
+        }
+      ]
+    }
+  ]
+}

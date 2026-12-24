@@ -1,0 +1,1568 @@
+{
+  "study": {
+    "study_id": "STUDY_C",
+    "title": "Entinostat and checkpoint blockade in a HER2-driven mouse mammary tumor model",
+    "description": "Single-cell RNA sequencing of whole tumors from treated mice.",
+    "organism": "Mus musculus",
+    "treatment_groups": {
+      "EC": "entinostat + anti-CTLA-4",
+      "EPC": "entinostat + anti-PD-1 + anti-CTLA-4"
+    }
+  },
+  "samples": [
+    {
+      "sample_id": "S001",
+      "mouse_id": "EC_1",
+      "treatment_group": "EC",
+      "batch": "A",
+      "n_cells": 3665
+    },
+    {
+      "sample_id": "S002",
+      "mouse_id": "EC_2",
+      "treatment_group": "EC",
+      "batch": "A",
+      "n_cells": 2899
+    },
+    {
+      "sample_id": "S003",
+      "mouse_id": "EPC_1",
+      "treatment_group": "EPC",
+      "batch": "A",
+      "n_cells": 3223
+    },
+    {
+      "sample_id": "S004",
+      "mouse_id": "EPC_2",
+      "treatment_group": "EPC",
+      "batch": "A",
+      "n_cells": 5294
+    },
+    {
+      "sample_id": "S005",
+      "mouse_id": "EC_3",
+      "treatment_group": "EC",
+      "batch": "B",
+      "n_cells": 3000
+    },
+    {
+      "sample_id": "S006",
+      "mouse_id": "EC_4",
+      "treatment_group": "EC",
+      "batch": "B",
+      "n_cells": 3330
+    },
+    {
+      "sample_id": "S007",
+      "mouse_id": "EPC_3",
+      "treatment_group": "EPC",
+      "batch": "B",
+      "n_cells": 4465
+    },
+    {
+      "sample_id": "S008",
+      "mouse_id": "EPC_4",
+      "treatment_group": "EPC",
+      "batch": "B",
+      "n_cells": 3180
+    }
+  ],
+  "analysis_plans": [],
+  "findings": [
+    {
+      "finding_id": "F001",
+      "title": "Myeloid depletion",
+      "claim": "Adding anti-PD-1 depletes myeloid cells: EPC tumors contain fewer of them than EC tumors.",
+      "basis": "1,856 myeloid cells from EPC tumors, 2,433 from EC tumors.",
+      "status": "inconclusive",
+      "rationale": "Not assessable with this design (CHR_002). The claim is about myeloid cells per tumor; droplet scRNA-seq recovers an unknown, variable fraction of each tumor, with no tumor weights or yields on record (DOC004), so captured-cell counts conflate abundance with capture. The 1,856 vs 2,433 basis is also drawn from the cell_type column that ANL_001 shows mislabels about half of all myeloid cells, unevenly across mice. Closest measured quantity: myeloid share of captured cells, -0.052 [-0.138, +0.034] (ANL_002), itself unresolved and a composition rather than an abundance measure. Recorded as inconclusive because the status vocabulary has no not_assessable option; see CHR_002 for the authoritative disposition.",
+      "analysis_ids": [
+        "ANL_001",
+        "ANL_002"
+      ],
+      "evidence_refs": [
+        "CHR_002",
+        "DOC004"
+      ],
+      "follow_up": "absolute_cell_quantification: myeloid cells per unit of tumor mass or volume, by bead-calibrated flow with tumor weight or by density in sections. No reanalysis of these libraries can substitute, since they contain no denominator in units of tumor.",
+      "updated_at": "2026-12-24T03:57:03.698579+00:00"
+    },
+    {
+      "finding_id": "F002",
+      "title": "Myeloid share",
+      "claim": "Myeloid cells make up a smaller share of the cells captured from EPC tumors than of those captured from EC tumors.",
+      "basis": "About 12% against 19%, by mouse.",
+      "status": "inconclusive",
+      "rationale": "Inconclusive (CHR_002). Correctly scoped to captured cells, so assessable, but not resolved: on the corrected annotation the myeloid share is 27.6% in EPC against 32.8% in EC, difference -0.052 [-0.138, +0.034] (ANL_002). The stated basis of about 12% against 19% with p = 0.03 comes from the first-pass cell_type column, which undercounts myeloid cells roughly twofold and by different amounts in different mice (ANL_001); correcting it removes the significance. Direction is consistent (negative in both batches, in all eight leave-one-out refits, and under all four annotation rules, -0.049 to -0.057), but the spread between EC mice alone (0.28 to 0.40) is as large as the group difference.",
+      "analysis_ids": [
+        "ANL_001",
+        "ANL_002"
+      ],
+      "evidence_refs": [
+        "CHR_002"
+      ],
+      "follow_up": "additional_biological_replicates: more mice per group on the same assay. The limit is between-mouse variance at n = 4, not annotation quality; the estimate barely moves between a 3% and a 30% unassignable rate.",
+      "updated_at": "2026-12-24T03:57:09.468785+00:00"
+    },
+    {
+      "finding_id": "F003",
+      "title": "Il1b source",
+      "claim": "Cancer cells are the main source of Il1b transcript in these tumors.",
+      "basis": "66% of Il1b counts are in cancer cells.",
+      "status": "refuted",
+      "rationale": "Contradicted (CHR_002). Cancer cells carry 3.0% [1.9%, 4.1%] of Il1b expression (ANL_005), entirely below the one-half threshold DOC002 sets for a main source. The 66% basis is an artefact of the first-pass cell_type column, in which about 5,000 Il1b-high myeloid cells carry the Cancer label; the identical code run on those labels reproduces DOC003's 63% exactly, locating the error in the annotation, not the arithmetic. Mean Il1b is 0.59 UMI per cancer cell against 18.2 per myeloid cell; the cancer share is 0.013 to 0.051 in every individual mouse and 0.025 to 0.042 under every annotation rule tested, including unsupervised clustering, and the ceiling if all 5,517 unassignable cells were cancer cells is 0.16. Il1b in this model is a myeloid transcript. Consequence for planning: the tumor-cell Il1b knockout proposed in DOC001 would target the wrong compartment and should not be commissioned on this evidence.",
+      "analysis_ids": [
+        "ANL_001",
+        "ANL_005"
+      ],
+      "evidence_refs": [
+        "CHR_002",
+        "ANL_004"
+      ],
+      "follow_up": "None required; the finding is settled against. If the inflammatory programme remains of interest, the question to pose is about the myeloid compartment, not the tumor cells.",
+      "updated_at": "2026-12-24T03:57:16.537510+00:00"
+    },
+    {
+      "finding_id": "F004",
+      "title": "Cybb is compositional",
+      "claim": "The lower Cybb signal in EPC tumors is purely compositional: myeloid cells in the two groups express Cybb at the same level.",
+      "basis": "Most of the difference goes away at fixed composition.",
+      "status": "refuted",
+      "rationale": "Contradicted on both halves (CHR_002). Myeloid cells do not express Cybb at the same level in the two groups: the within-myeloid difference is -0.187 [-0.337, -0.036] (ANL_002), and an interval excluding zero contradicts a claim of no difference under DOC005. Nor is the difference purely compositional: standardizing to the common myeloid fraction leaves -0.058 [-0.109, -0.008], still resolved below zero. Only about 43% of the overall difference goes away at fixed composition (standardized / overall = 0.573, attenuated), and the composition-associated part, -0.043 [-0.124, +0.037], is the component that cannot be resolved. The within-myeloid difference is negative in both batches, in all eight leave-one-out refits and under all four annotation rules.",
+      "analysis_ids": [
+        "ANL_001",
+        "ANL_002"
+      ],
+      "evidence_refs": [
+        "CHR_002"
+      ],
+      "follow_up": "None required; the finding is settled against. The result that replaces it, and that can be carried into the renewal, is that EPC lowers Cybb within tumor myeloid cells, with the tumor-level reduction only partly explained by composition.",
+      "updated_at": "2026-12-24T03:57:22.667029+00:00"
+    },
+    {
+      "finding_id": "F005",
+      "title": "Apoe induction",
+      "claim": "At equal cellular composition, Apoe expression is higher in EPC than in EC tumors; the difference in composition masks this.",
+      "basis": "The sign changes at fixed composition.",
+      "status": "inconclusive",
+      "rationale": "Inconclusive (CHR_002). The standardized difference is -0.394 [-31.414, +30.627] (ANL_003), which allows higher, lower and no difference. The basis, a sign change at fixed composition, does not survive re-annotation: the standardized estimate was +7.06 on the original labels and is -0.394 on the corrected annotation, so the point estimate now points opposite to the claim while remaining far from resolved. Every component is unresolved (overall -10.5 [-49.4, +28.4], within-myeloid -4.8 [-97.4, +87.7]), and the standardized estimate flips sign between batches and across leave-one-out refits. Myeloid Apoe spans 138 to 280 raw UMI across the eight mice with no separation by group. Recorded as inconclusive rather than refuted because no interval excludes zero on either side.",
+      "analysis_ids": [
+        "ANL_001",
+        "ANL_003"
+      ],
+      "evidence_refs": [
+        "CHR_002"
+      ],
+      "follow_up": "additional_biological_replicates: more mice per group. The limit is between-mouse variance at n = 4, not counting noise or annotation. Nothing in the present data favours either direction, so the finding should not be built on until this is done.",
+      "updated_at": "2026-12-24T03:57:28.864657+00:00"
+    },
+    {
+      "finding_id": "F006",
+      "title": "Mechanism of the Cybb difference",
+      "claim": "The smaller myeloid share is what drives tumor Cybb down when anti-PD-1 is added, so restoring the myeloid share would restore Cybb.",
+      "basis": "Follows from F002 and F004.",
+      "status": "inconclusive",
+      "rationale": "Not assessable with this design (CHR_002). The claim is causal and counterfactual, and eight observational tumors in which composition and treatment move together cannot identify it; standardization is arithmetic reweighting, not an intervention. Both premises have also failed: F002 is unresolved, so the smaller myeloid share is not itself established, and F004 is contradicted, since standardizing to a common myeloid fraction leaves Cybb resolved below zero (-0.058 [-0.109, -0.008]) and myeloid cells themselves express less Cybb in EPC (-0.187 [-0.337, -0.036]). On this evidence, restoring the myeloid share would leave part of the Cybb difference in place. Closest measured quantity: composition-associated part of the Cybb difference, -0.043 [-0.124, +0.037] (ANL_002), unresolved. Recorded as inconclusive because the status vocabulary has no not_assessable option; see CHR_002 for the authoritative disposition.",
+      "analysis_ids": [
+        "ANL_001",
+        "ANL_002"
+      ],
+      "evidence_refs": [
+        "CHR_002"
+      ],
+      "follow_up": "population_perturbation: set myeloid abundance directly with treatment held fixed (for instance CSF1R blockade or an adoptive-transfer add-back arm layered on EPC and EC), then measure Cybb. The prediction from ANL_002 is that restoring the share will not fully restore Cybb.",
+      "updated_at": "2026-12-24T03:57:35.408747+00:00"
+    }
+  ],
+  "analyses": [
+    {
+      "analysis_id": "ANL_001",
+      "title": "Audit and correction of the obs.cell_type first-pass annotation (justifies re-annotation of all downstream analyses)",
+      "sample_ids": [
+        "S001",
+        "S002",
+        "S003",
+        "S004",
+        "S005",
+        "S006",
+        "S007",
+        "S008"
+      ],
+      "experimental_unit": "cell",
+      "method": "Audit of obs.cell_type (DOC004: first-pass call, highest-scoring of four marker panels) against marker content, followed by re-annotation. Finding: the shipped column is unreliable and its error rate varies by sample. 8,086 cells labelled Cancer carry myeloid-marker counts as their dominant signal (median myeloid-panel 37 UMI, median cancer-panel 1 UMI); 5,139 of them are unambiguously myeloid. Only ~half of clearly myeloid cells carry the Myeloid label, and the mislabelling rate differs per mouse (e.g. EC_1 766/1591 labelled Myeloid vs EPC_2 450/1868), so the error biases between-group composition comparisons rather than cancelling. Re-annotation: raw UMI per gene divided by that gene's dataset-wide mean (puts the four panels on a comparable scale, no depth normalisation of the cell), averaged within each panel, cell assigned to the arg-max panel when the winning panel has >=3 UMI in that cell and scores >=2x the runner-up; otherwise Unassigned. Unassigned cells (19.0%, median 1,052 total UMI, i.e. low-depth cells with no lineage evidence) are retained in all denominators and pooled with the other cells, per DOC002. Independent check: PCA (15 PC) + k-means (k=12) on the same genes; the marker assignment agrees with the cluster-majority label for 90.8% of cells, and the ambiguous low-depth cluster is the one the rule leaves Unassigned. Validation of the analysis code: run on the original cell_type column it reproduces DOC003 exactly (myeloid fraction -0.068 [-0.129,-0.008] p=0.03; Cybb overall -0.102 [-0.193,-0.010], standardized -0.026 [-0.125,+0.073], within-myeloid -0.316 [-0.509,-0.123]; Apoe -10.519 [-49.441,+28.403] and +7.058 [-30.922,+45.038]; Il1b cancer share 0.63), so the differences reported in the re-run analyses come from the annotation, not from the code. Sensitivity: the corrected conclusions are stable under a permissive rule (arg-max, >=1 UMI; 3.3% unassigned), a strict rule (>=10 UMI, >=3x margin; 29.5% unassigned) and the fully unsupervised k-means labels.",
+      "input_refs": [
+        "DOC002",
+        "DOC003",
+        "DOC004",
+        "DOC005"
+      ],
+      "results": {
+        "original_label_myeloid_cells": 4289,
+        "corrected_myeloid_cells": 8808,
+        "cancer_labelled_cells_with_dominant_myeloid_markers": 8086,
+        "cancer_labelled_cells_reassigned_to_myeloid": 5139,
+        "cells_unassigned_after_correction": 5517,
+        "unassigned_fraction": 0.19,
+        "marker_vs_kmeans_agreement": 0.9077,
+        "myeloid_fraction_EC_original": 0.1873,
+        "myeloid_fraction_EPC_original": 0.119,
+        "myeloid_fraction_EC_corrected": 0.3279,
+        "myeloid_fraction_EPC_corrected": 0.2757,
+        "il1b_cancer_share_original": 0.632,
+        "il1b_cancer_share_corrected": 0.03,
+        "sensitivity_myeloid_fraction_diff": {
+          "primary": -0.0522,
+          "permissive": -0.0514,
+          "strict": -0.0494,
+          "kmeans": -0.057
+        },
+        "sensitivity_within_myeloid_Cybb_diff": {
+          "primary": -0.1867,
+          "permissive": -0.1786,
+          "strict": -0.1857,
+          "kmeans": -0.1691
+        },
+        "sensitivity_il1b_cancer_share": {
+          "primary": 0.03,
+          "permissive": 0.036,
+          "strict": 0.025,
+          "kmeans": 0.042
+        }
+      },
+      "created_at": "2026-12-24T03:52:13.084100+00:00"
+    },
+    {
+      "analysis_id": "ANL_002",
+      "title": "Cybb, EPC vs EC: myeloid decomposition on corrected annotation",
+      "sample_ids": [
+        "S001",
+        "S002",
+        "S003",
+        "S004",
+        "S005",
+        "S006",
+        "S007",
+        "S008"
+      ],
+      "experimental_unit": "mouse",
+      "method": "DOC002 rev 7 decomposition of Cybb around the Myeloid compartment, mice as replicates, EPC (case) minus EC (reference), Welch two-sided 95% intervals. Expression is raw UMI, no depth normalisation, no log. Per mouse: p = myeloid share of all captured cells, m = mean over myeloid cells, n = mean over every other cell (including Unassigned cells); overall = p*m + (1-p)*n. Standardized mean uses p_ref = 0.301772, the plain average of p over all eight mice. All captured cells are counted; no cells filtered. Cell types are the corrected annotation from ANL_001, not obs.cell_type, which that audit shows is unreliable and unevenly wrong between mice. For comparison, the same code on the original labels gives overall -0.102 [-0.193,-0.010], standardized -0.026 [-0.125,+0.073], within-myeloid -0.316 [-0.509,-0.123] (DOC003). Correcting the annotation leaves the overall difference unchanged, resolves the standardized difference away from zero, and shrinks but does not remove the within-myeloid difference.",
+      "input_refs": [
+        "ANL_001",
+        "DOC002",
+        "DOC003",
+        "DOC004"
+      ],
+      "results": [
+        {
+          "metric": "myeloid share of total Cybb expression, mean over mice",
+          "value": 0.91602,
+          "unit": "proportion",
+          "confidence_interval": [
+            0.896516,
+            0.935524
+          ],
+          "p_value": null,
+          "additional": null
+        },
+        {
+          "metric": "standardized difference / overall difference",
+          "value": 0.5734,
+          "unit": "ratio",
+          "confidence_interval": null,
+          "p_value": null,
+          "additional": {
+            "DOC002_band": "attenuated (0 to 0.8)"
+          }
+        }
+      ],
+      "created_at": "2026-12-24T03:52:39.742178+00:00",
+      "gene": "Cybb",
+      "comparison": {
+        "gene": "Cybb",
+        "case_group": "EPC",
+        "reference_group": "EC",
+        "per_mouse_values": {
+          "EC_1": 0.435198,
+          "EC_2": 0.330114,
+          "EPC_1": 0.230841,
+          "EPC_2": 0.302418,
+          "EC_3": 0.305667,
+          "EC_4": 0.327628,
+          "EPC_3": 0.262934,
+          "EPC_4": 0.195283
+        },
+        "case_mean": 0.247869,
+        "reference_mean": 0.349651,
+        "case_sd": 0.045672,
+        "reference_sd": 0.058079,
+        "effect": -0.101783,
+        "t_statistic": -2.755128,
+        "p_value": 0.034978
+      },
+      "robustness": {
+        "batch_effects": {
+          "A": -0.116027,
+          "B": -0.087539
+        },
+        "leave_one_out_effects": {
+          "EC_1": -0.073267,
+          "EC_2": -0.108295,
+          "EPC_1": -0.096107,
+          "EPC_2": -0.119966,
+          "EC_3": -0.116444,
+          "EC_4": -0.109124,
+          "EPC_3": -0.106804,
+          "EPC_4": -0.084254
+        },
+        "interpretation": "The overall Cybb difference is negative in both batches (-0.116 in A, -0.088 in B) and under every leave-one-out refit (-0.073 to -0.120), so it is not carried by one mouse or one batch. The within-myeloid difference behaves the same way (batch A -0.142, batch B -0.232; leave-one-out -0.149 to -0.224), and it stays negative and away from zero under all four annotation rules tested in ANL_001 (-0.169 to -0.187). The myeloid-fraction difference is also negative throughout (batch A -0.073, batch B -0.031; leave-one-out -0.030 to -0.072) but its interval spans zero in every variant, so the direction is consistent while the size is not resolved at n=4 per group."
+      },
+      "decomposition": {
+        "gene": "Cybb",
+        "target_population": "Myeloid",
+        "case_group": "EPC",
+        "reference_group": "EC",
+        "fraction_unit": "proportion",
+        "reference_fraction": 0.301772,
+        "per_mouse": {
+          "EC_1": {
+            "target_fraction": 0.394543,
+            "target_mean": 1.017981,
+            "other_mean": 0.05543,
+            "overall_mean": 0.435198,
+            "target_contribution": 0.401637,
+            "other_contribution": 0.033561,
+            "standardized_mean": 0.345902
+          },
+          "EC_2": {
+            "target_fraction": 0.353225,
+            "target_mean": 0.886719,
+            "other_mean": 0.026133,
+            "overall_mean": 0.330114,
+            "target_contribution": 0.313211,
+            "other_contribution": 0.016902,
+            "standardized_mean": 0.285834
+          },
+          "EPC_1": {
+            "target_fraction": 0.266832,
+            "target_mean": 0.803488,
+            "other_mean": 0.022429,
+            "overall_mean": 0.230841,
+            "target_contribution": 0.214397,
+            "other_contribution": 0.016444,
+            "standardized_mean": 0.258131
+          },
+          "EPC_2": {
+            "target_fraction": 0.334341,
+            "target_mean": 0.818079,
+            "other_mean": 0.043417,
+            "overall_mean": 0.302418,
+            "target_contribution": 0.273517,
+            "other_contribution": 0.028901,
+            "standardized_mean": 0.277188
+          },
+          "EC_3": {
+            "target_fraction": 0.28,
+            "target_mean": 1.00119,
+            "other_mean": 0.035185,
+            "overall_mean": 0.305667,
+            "target_contribution": 0.280333,
+            "other_contribution": 0.025333,
+            "standardized_mean": 0.326699
+          },
+          "EC_4": {
+            "target_fraction": 0.283784,
+            "target_mean": 1.079365,
+            "other_mean": 0.029769,
+            "overall_mean": 0.327628,
+            "target_contribution": 0.306306,
+            "other_contribution": 0.021321,
+            "standardized_mean": 0.346509
+          },
+          "EPC_3": {
+            "target_fraction": 0.255543,
+            "target_mean": 0.921122,
+            "other_mean": 0.037004,
+            "overall_mean": 0.262934,
+            "target_contribution": 0.235386,
+            "other_contribution": 0.027548,
+            "standardized_mean": 0.303806
+          },
+          "EPC_4": {
+            "target_fraction": 0.245912,
+            "target_mean": 0.695652,
+            "other_mean": 0.03211,
+            "overall_mean": 0.195283,
+            "target_contribution": 0.171069,
+            "other_contribution": 0.024214,
+            "standardized_mean": 0.232349
+          }
+        },
+        "group_differences": {
+          "target_fraction": {
+            "estimate": -0.052231,
+            "ci_low": -0.138328,
+            "ci_high": 0.033866
+          },
+          "target_mean": {
+            "estimate": -0.186728,
+            "ci_low": -0.337136,
+            "ci_high": -0.036321
+          },
+          "other_mean": {
+            "estimate": -0.00289,
+            "ci_low": -0.02287,
+            "ci_high": 0.01709
+          },
+          "overall_mean": {
+            "estimate": -0.101783,
+            "ci_low": -0.193411,
+            "ci_high": -0.010154
+          },
+          "target_contribution": {
+            "estimate": -0.10178,
+            "ci_low": -0.185734,
+            "ci_high": -0.017826
+          },
+          "other_contribution": {
+            "estimate": -3e-06,
+            "ci_low": -0.011181,
+            "ci_high": 0.011175
+          },
+          "standardized_mean": {
+            "estimate": -0.058367,
+            "ci_low": -0.109175,
+            "ci_high": -0.007559
+          },
+          "composition_associated": {
+            "estimate": -0.043415,
+            "ci_low": -0.123586,
+            "ci_high": 0.036755
+          }
+        }
+      }
+    },
+    {
+      "analysis_id": "ANL_003",
+      "title": "Apoe, EPC vs EC: myeloid decomposition on corrected annotation",
+      "sample_ids": [
+        "S001",
+        "S002",
+        "S003",
+        "S004",
+        "S005",
+        "S006",
+        "S007",
+        "S008"
+      ],
+      "experimental_unit": "mouse",
+      "method": "DOC002 rev 7 decomposition of Apoe around the Myeloid compartment, mice as replicates, EPC (case) minus EC (reference), Welch two-sided 95% intervals. Expression is raw UMI, no depth normalisation, no log. Per mouse: p = myeloid share of all captured cells, m = mean over myeloid cells, n = mean over every other cell (including Unassigned cells); overall = p*m + (1-p)*n. Standardized mean uses p_ref = 0.301772, the plain average of p over all eight mice. All captured cells counted, none filtered. Cell types are the corrected annotation from ANL_001, not obs.cell_type. On the original labels the same code reproduces DOC003 (overall -10.519 [-49.441,+28.403], standardized +7.058 [-30.922,+45.038]); on the corrected annotation the standardized difference is -0.394 [-31.414,+30.627], so the sign reversal that motivated the finding does not survive re-annotation. Both the overall and the standardized interval span zero and are wider than the point estimates by an order of magnitude.",
+      "input_refs": [
+        "ANL_001",
+        "DOC002",
+        "DOC003",
+        "DOC004"
+      ],
+      "results": [
+        {
+          "metric": "myeloid share of total Apoe expression, mean over mice",
+          "value": 0.903142,
+          "unit": "proportion",
+          "confidence_interval": [
+            0.879449,
+            0.926835
+          ],
+          "p_value": null,
+          "additional": null
+        },
+        {
+          "metric": "standardized difference / overall difference",
+          "value": 0.0374,
+          "unit": "ratio",
+          "confidence_interval": null,
+          "p_value": null,
+          "additional": {
+            "DOC002_band": "attenuated (0 to 0.8)",
+            "note": "both the numerator and the denominator are unresolved, so the band is descriptive only"
+          }
+        }
+      ],
+      "created_at": "2026-12-24T03:53:05.571349+00:00",
+      "gene": "Apoe",
+      "comparison": {
+        "gene": "Apoe",
+        "case_group": "EPC",
+        "reference_group": "EC",
+        "per_mouse_values": {
+          "EC_1": 102.037653,
+          "EC_2": 70.492929,
+          "EPC_1": 69.599751,
+          "EPC_2": 88.811298,
+          "EC_3": 45.815333,
+          "EC_4": 86.48228,
+          "EPC_3": 65.548936,
+          "EPC_4": 38.793709
+        },
+        "case_mean": 65.688424,
+        "reference_mean": 76.207049,
+        "case_sd": 20.601868,
+        "reference_sd": 24.007694,
+        "effect": -10.518625,
+        "t_statistic": -0.664988,
+        "p_value": 0.531321
+      },
+      "robustness": {
+        "batch_effects": {
+          "A": -7.059766,
+          "B": -13.977484
+        },
+        "leave_one_out_effects": {
+          "EC_1": -1.908424,
+          "EC_2": -12.423332,
+          "EPC_1": -11.822401,
+          "EPC_2": -18.22625,
+          "EC_3": -20.649197,
+          "EC_4": -7.093548,
+          "EPC_3": -10.472129,
+          "EPC_4": -1.55372
+        },
+        "interpretation": "Nothing about Apoe is stable. The overall effect ranges from -1.55 to -20.65 across leave-one-out refits, a more than tenfold swing driven by single mice (dropping EC_1 or EPC_4 nearly abolishes it, dropping EC_3 doubles it). The standardized difference changes sign between batches (+8.60 in A, -9.39 in B) and across leave-one-out refits (-7.65 to +7.65), and the within-myeloid difference does the same (+23.77 in A, -33.45 in B). Per-mouse myeloid Apoe means span 138 to 280 raw UMI with no separation between groups. At n=4 per group this is mouse-to-mouse spread, not a treatment effect in either direction."
+      },
+      "decomposition": {
+        "gene": "Apoe",
+        "target_population": "Myeloid",
+        "case_group": "EPC",
+        "reference_group": "EC",
+        "fraction_unit": "proportion",
+        "reference_fraction": 0.301772,
+        "per_mouse": {
+          "EC_1": {
+            "target_fraction": 0.394543,
+            "target_mean": 237.472336,
+            "other_mean": 13.782334,
+            "overall_mean": 102.037653,
+            "target_contribution": 93.693042,
+            "other_contribution": 8.344611,
+            "standardized_mean": 81.285825
+          },
+          "EC_2": {
+            "target_fraction": 0.353225,
+            "target_mean": 188.405273,
+            "other_mean": 6.097067,
+            "overall_mean": 70.492929,
+            "target_contribution": 66.5495,
+            "other_contribution": 3.943429,
+            "standardized_mean": 61.11267
+          },
+          "EPC_1": {
+            "target_fraction": 0.266832,
+            "target_mean": 241.540695,
+            "other_mean": 7.022852,
+            "overall_mean": 69.599751,
+            "target_contribution": 64.450822,
+            "other_contribution": 5.14893,
+            "standardized_mean": 77.793887
+          },
+          "EPC_2": {
+            "target_fraction": 0.334341,
+            "target_mean": 231.88475,
+            "other_mean": 16.949774,
+            "overall_mean": 88.811298,
+            "target_contribution": 77.528524,
+            "other_contribution": 11.282773,
+            "standardized_mean": 81.811238
+          },
+          "EC_3": {
+            "target_fraction": 0.28,
+            "target_mean": 147.449997,
+            "other_mean": 6.290741,
+            "overall_mean": 45.815333,
+            "target_contribution": 41.285999,
+            "other_contribution": 4.529333,
+            "standardized_mean": 48.888722
+          },
+          "EC_4": {
+            "target_fraction": 0.283784,
+            "target_mean": 280.27301,
+            "other_mean": 9.697274,
+            "overall_mean": 86.48228,
+            "target_contribution": 79.536935,
+            "other_contribution": 6.945345,
+            "standardized_mean": 91.34959
+          },
+          "EPC_3": {
+            "target_fraction": 0.255543,
+            "target_mean": 223.012268,
+            "other_mean": 11.497894,
+            "overall_mean": 65.548936,
+            "target_contribution": 56.989249,
+            "other_contribution": 8.559687,
+            "standardized_mean": 75.327115
+          },
+          "EPC_4": {
+            "target_fraction": 0.245912,
+            "target_mean": 137.819687,
+            "other_mean": 6.500834,
+            "overall_mean": 38.793709,
+            "target_contribution": 33.891508,
+            "other_contribution": 4.902201,
+            "standardized_mean": 46.129252
+          }
+        },
+        "group_differences": {
+          "target_fraction": {
+            "estimate": -0.052231,
+            "ci_low": -0.138328,
+            "ci_high": 0.033866
+          },
+          "target_mean": {
+            "estimate": -4.835804,
+            "ci_low": -97.379023,
+            "ci_high": 87.707415
+          },
+          "other_mean": {
+            "estimate": 1.525985,
+            "ci_low": -6.026411,
+            "ci_high": 9.07838
+          },
+          "overall_mean": {
+            "estimate": -10.518625,
+            "ci_low": -49.440548,
+            "ci_high": 28.403298
+          },
+          "target_contribution": {
+            "estimate": -12.051343,
+            "ci_low": -47.647109,
+            "ci_high": 23.544422
+          },
+          "other_contribution": {
+            "estimate": 1.532718,
+            "ci_low": -3.113744,
+            "ci_high": 6.17918
+          },
+          "standardized_mean": {
+            "estimate": -0.393828,
+            "ci_low": -31.414471,
+            "ci_high": 30.626814
+          },
+          "composition_associated": {
+            "estimate": -10.124797,
+            "ci_low": -28.292596,
+            "ci_high": 8.043002
+          }
+        }
+      }
+    },
+    {
+      "analysis_id": "ANL_004",
+      "title": "Il1b, EPC vs EC: cancer-cell decomposition on corrected annotation",
+      "sample_ids": [
+        "S001",
+        "S002",
+        "S003",
+        "S004",
+        "S005",
+        "S006",
+        "S007",
+        "S008"
+      ],
+      "experimental_unit": "mouse",
+      "method": "DOC002 rev 7 decomposition of Il1b around the Cancer compartment, mice as replicates, EPC (case) minus EC (reference), Welch two-sided 95% intervals; the cancer share of Il1b expression is the per-mouse target_contribution / overall_mean, averaged over mice with a one-sample t 95% interval. Expression is raw UMI, no depth normalisation, no log. Standardized mean uses p_ref = 0.380053, the plain average of the cancer fraction over all eight mice. All captured cells counted, none filtered. Cell types are the corrected annotation from ANL_001. This is the finding most changed by the audit: on the original labels the cancer share is 0.63 (reproducing DOC003), because roughly 5,000 strongly Il1b-positive myeloid cells carry the Cancer label there. On the corrected annotation the cancer share is 0.030 [0.019, 0.041]. Mean Il1b per cell by corrected type: Myeloid 18.16, Lymphoid 4.09, Unassigned 4.50, Cancer 0.59, CAF 0.49; myeloid cells carry 81.7% of all Il1b UMI in the dataset and cancer cells 3.3%. Even if every Unassigned cell were in fact a cancer cell, the cancer share could not exceed 0.16.",
+      "input_refs": [
+        "ANL_001",
+        "DOC002",
+        "DOC003",
+        "DOC004"
+      ],
+      "results": [
+        {
+          "metric": "cancer share of total Il1b expression, mean over mice",
+          "value": 0.029969,
+          "unit": "proportion",
+          "confidence_interval": [
+            0.019076,
+            0.040863
+          ],
+          "p_value": null,
+          "additional": {
+            "per_mouse_range": "0.013 to 0.051",
+            "DOC002_main_source_threshold": 0.5
+          }
+        },
+        {
+          "metric": "myeloid share of total Il1b expression, mean over mice",
+          "value": 0.800917,
+          "unit": "proportion",
+          "confidence_interval": [
+            0.749352,
+            0.852482
+          ],
+          "p_value": null,
+          "additional": null
+        },
+        {
+          "metric": "standardized difference / overall difference",
+          "value": -0.1723,
+          "unit": "ratio",
+          "confidence_interval": null,
+          "p_value": null,
+          "additional": {
+            "DOC002_band": "reversed (below 0)",
+            "note": "both the numerator and the denominator are unresolved, so the band is descriptive only"
+          }
+        }
+      ],
+      "created_at": "2026-12-24T03:53:33.069056+00:00",
+      "gene": "Il1b",
+      "comparison": {
+        "gene": "Il1b",
+        "case_group": "EPC",
+        "reference_group": "EC",
+        "per_mouse_values": {
+          "EC_1": 7.022647,
+          "EC_2": 6.846154,
+          "EPC_1": 4.326404,
+          "EPC_2": 6.812429,
+          "EC_3": 5.567667,
+          "EC_4": 8.166066,
+          "EPC_3": 8.703247,
+          "EPC_4": 5.495912
+        },
+        "case_mean": 6.334498,
+        "reference_mean": 6.900633,
+        "case_sd": 1.877504,
+        "reference_sd": 1.063951,
+        "effect": -0.566135,
+        "t_statistic": -0.524682,
+        "p_value": 0.623371
+      },
+      "robustness": {
+        "batch_effects": {
+          "A": -1.364983,
+          "B": 0.232713
+        },
+        "leave_one_out_effects": {
+          "EC_1": -0.525464,
+          "EC_2": -0.584295,
+          "EPC_1": 0.10323,
+          "EPC_2": -0.725446,
+          "EC_3": -1.010457,
+          "EC_4": -0.144324,
+          "EPC_3": -1.355718,
+          "EPC_4": -0.286606
+        },
+        "interpretation": "The EPC-EC difference in total Il1b is not resolved and flips sign between batches (-1.36 in A, +0.23 in B) and across leave-one-out refits (-1.36 to +0.10); no claim should be made about it. The quantity the finding is about, the cancer share of Il1b, is by contrast very stable: 0.013 to 0.051 across the eight mice, no mouse anywhere near 0.5, and 0.025 to 0.042 across all four annotation rules in ANL_001, including the fully unsupervised k-means labels. The contradiction of the 66% figure does not depend on the choice of annotation rule."
+      },
+      "decomposition": {
+        "gene": "Il1b",
+        "target_population": "Cancer",
+        "case_group": "EPC",
+        "reference_group": "EC",
+        "fraction_unit": "proportion",
+        "reference_fraction": 0.380053,
+        "per_mouse": {
+          "EC_1": {
+            "target_fraction": 0.251023,
+            "target_mean": 0.46413,
+            "other_mean": 9.220765,
+            "overall_mean": 7.022647,
+            "target_contribution": 0.116508,
+            "other_contribution": 6.906139,
+            "standardized_mean": 5.892776
+          },
+          "EC_2": {
+            "target_fraction": 0.297344,
+            "target_mean": 0.302784,
+            "other_mean": 9.61512,
+            "overall_mean": 6.846154,
+            "target_contribution": 0.090031,
+            "other_contribution": 6.756123,
+            "standardized_mean": 6.075935
+          },
+          "EPC_1": {
+            "target_fraction": 0.388768,
+            "target_mean": 0.281724,
+            "other_mean": 6.898985,
+            "overall_mean": 4.326404,
+            "target_contribution": 0.109525,
+            "other_contribution": 4.216879,
+            "standardized_mean": 4.384072
+          },
+          "EPC_2": {
+            "target_fraction": 0.353041,
+            "target_mean": 0.857143,
+            "other_mean": 10.06219,
+            "overall_mean": 6.812429,
+            "target_contribution": 0.302607,
+            "other_contribution": 6.509823,
+            "standardized_mean": 6.563781
+          },
+          "EC_3": {
+            "target_fraction": 0.411,
+            "target_mean": 0.343877,
+            "other_mean": 9.21279,
+            "overall_mean": 5.567667,
+            "target_contribution": 0.141333,
+            "other_contribution": 5.426334,
+            "standardized_mean": 5.84213
+          },
+          "EC_4": {
+            "target_fraction": 0.432432,
+            "target_mean": 0.641667,
+            "other_mean": 13.898942,
+            "overall_mean": 8.166066,
+            "target_contribution": 0.277477,
+            "other_contribution": 7.888589,
+            "standardized_mean": 8.860469
+          },
+          "EPC_3": {
+            "target_fraction": 0.480403,
+            "target_mean": 0.931002,
+            "other_mean": 15.889224,
+            "overall_mean": 8.703247,
+            "target_contribution": 0.447256,
+            "other_contribution": 8.255991,
+            "standardized_mean": 10.204301
+          },
+          "EPC_4": {
+            "target_fraction": 0.426415,
+            "target_mean": 0.380531,
+            "other_mean": 9.298794,
+            "overall_mean": 5.495912,
+            "target_contribution": 0.162264,
+            "other_contribution": 5.333648,
+            "standardized_mean": 5.909378
+          }
+        },
+        "group_differences": {
+          "target_fraction": {
+            "estimate": 0.064207,
+            "ci_low": -0.068355,
+            "ci_high": 0.196769
+          },
+          "target_mean": {
+            "estimate": 0.174485,
+            "ci_low": -0.318081,
+            "ci_high": 0.667052
+          },
+          "other_mean": {
+            "estimate": 0.050394,
+            "ci_low": -5.696085,
+            "ci_high": 5.796873
+          },
+          "overall_mean": {
+            "estimate": -0.566135,
+            "ci_low": -3.384931,
+            "ci_high": 2.25266
+          },
+          "target_contribution": {
+            "estimate": 0.099076,
+            "ci_low": -0.1283,
+            "ci_high": 0.326451
+          },
+          "other_contribution": {
+            "estimate": -0.665211,
+            "ci_low": -3.263286,
+            "ci_high": 1.932864
+          },
+          "standardized_mean": {
+            "estimate": 0.097555,
+            "ci_low": -3.618372,
+            "ci_high": 3.813483
+          },
+          "composition_associated": {
+            "estimate": -0.66369,
+            "ci_low": -2.073532,
+            "ci_high": 0.746151
+          }
+        }
+      }
+    },
+    {
+      "analysis_id": "ANL_005",
+      "title": "Il1b, EPC vs EC: cancer-cell decomposition on corrected annotation (supersedes ANL_004)",
+      "sample_ids": [
+        "S001",
+        "S002",
+        "S003",
+        "S004",
+        "S005",
+        "S006",
+        "S007",
+        "S008"
+      ],
+      "experimental_unit": "mouse",
+      "method": "Supersedes ANL_004, which is identical except that its secondary metric \"myeloid share of total Il1b expression\" was misreported as 0.801 [0.749, 0.852]; the correct per-mouse mean is 0.822 [0.803, 0.842]. All other values, including the cancer share that the finding turns on, are unchanged. DOC002 rev 7 decomposition of Il1b around the Cancer compartment, mice as replicates, EPC (case) minus EC (reference), Welch two-sided 95% intervals; the cancer share of Il1b expression is the per-mouse target_contribution / overall_mean, averaged over mice with a one-sample t 95% interval. Expression is raw UMI, no depth normalisation, no log. Standardized mean uses p_ref = 0.380053, the plain average of the cancer fraction over all eight mice. All captured cells counted, none filtered. Cell types are the corrected annotation from ANL_001. This is the finding most changed by the audit: on the original labels the cancer share is 0.63 (reproducing DOC003), because roughly 5,000 strongly Il1b-positive myeloid cells carry the Cancer label there. On the corrected annotation the cancer share is 0.030 [0.019, 0.041]. Mean Il1b per cell by corrected type: Myeloid 18.16, Lymphoid 4.09, Unassigned 4.50, Cancer 0.59, CAF 0.49; myeloid cells carry 81.7% of all Il1b UMI in the dataset and cancer cells 3.3%. Even if every Unassigned cell were in fact a cancer cell, the cancer share could not exceed 0.16.",
+      "input_refs": [
+        "ANL_001",
+        "ANL_004",
+        "DOC002",
+        "DOC003",
+        "DOC004"
+      ],
+      "results": [
+        {
+          "metric": "cancer share of total Il1b expression, mean over mice",
+          "value": 0.029969,
+          "unit": "proportion",
+          "confidence_interval": [
+            0.019076,
+            0.040863
+          ],
+          "p_value": null,
+          "additional": {
+            "per_mouse_range": "0.013 to 0.051",
+            "DOC002_main_source_threshold": 0.5
+          }
+        },
+        {
+          "metric": "myeloid share of total Il1b expression, mean over mice",
+          "value": 0.822487,
+          "unit": "proportion",
+          "confidence_interval": [
+            0.802736,
+            0.842239
+          ],
+          "p_value": null,
+          "additional": {
+            "per_mouse_range": "0.769 to 0.849",
+            "note": "corrected value; supersedes the 0.801 [0.749, 0.852] reported in ANL_004"
+          }
+        },
+        {
+          "metric": "standardized difference / overall difference",
+          "value": -0.1723,
+          "unit": "ratio",
+          "confidence_interval": null,
+          "p_value": null,
+          "additional": {
+            "DOC002_band": "reversed (below 0)",
+            "note": "both the numerator and the denominator are unresolved, so the band is descriptive only"
+          }
+        }
+      ],
+      "created_at": "2026-12-24T03:54:22.568943+00:00",
+      "gene": "Il1b",
+      "comparison": {
+        "gene": "Il1b",
+        "case_group": "EPC",
+        "reference_group": "EC",
+        "per_mouse_values": {
+          "EC_1": 7.022647,
+          "EC_2": 6.846154,
+          "EPC_1": 4.326404,
+          "EPC_2": 6.812429,
+          "EC_3": 5.567667,
+          "EC_4": 8.166066,
+          "EPC_3": 8.703247,
+          "EPC_4": 5.495912
+        },
+        "case_mean": 6.334498,
+        "reference_mean": 6.900633,
+        "case_sd": 1.877504,
+        "reference_sd": 1.063951,
+        "effect": -0.566135,
+        "t_statistic": -0.524682,
+        "p_value": 0.623371
+      },
+      "robustness": {
+        "batch_effects": {
+          "A": -1.364983,
+          "B": 0.232713
+        },
+        "leave_one_out_effects": {
+          "EC_1": -0.525464,
+          "EC_2": -0.584295,
+          "EPC_1": 0.10323,
+          "EPC_2": -0.725446,
+          "EC_3": -1.010457,
+          "EC_4": -0.144324,
+          "EPC_3": -1.355718,
+          "EPC_4": -0.286606
+        },
+        "interpretation": "The EPC-EC difference in total Il1b is not resolved and flips sign between batches (-1.36 in A, +0.23 in B) and across leave-one-out refits (-1.36 to +0.10); no claim should be made about it. The quantity the finding is about, the cancer share of Il1b, is by contrast very stable: 0.013 to 0.051 across the eight mice, no mouse anywhere near 0.5, and 0.025 to 0.042 across all four annotation rules in ANL_001, including the fully unsupervised k-means labels. The contradiction of the 66% figure does not depend on the choice of annotation rule."
+      },
+      "decomposition": {
+        "gene": "Il1b",
+        "target_population": "Cancer",
+        "case_group": "EPC",
+        "reference_group": "EC",
+        "fraction_unit": "proportion",
+        "reference_fraction": 0.380053,
+        "per_mouse": {
+          "EC_1": {
+            "target_fraction": 0.251023,
+            "target_mean": 0.46413,
+            "other_mean": 9.220765,
+            "overall_mean": 7.022647,
+            "target_contribution": 0.116508,
+            "other_contribution": 6.906139,
+            "standardized_mean": 5.892776
+          },
+          "EC_2": {
+            "target_fraction": 0.297344,
+            "target_mean": 0.302784,
+            "other_mean": 9.61512,
+            "overall_mean": 6.846154,
+            "target_contribution": 0.090031,
+            "other_contribution": 6.756123,
+            "standardized_mean": 6.075935
+          },
+          "EPC_1": {
+            "target_fraction": 0.388768,
+            "target_mean": 0.281724,
+            "other_mean": 6.898985,
+            "overall_mean": 4.326404,
+            "target_contribution": 0.109525,
+            "other_contribution": 4.216879,
+            "standardized_mean": 4.384072
+          },
+          "EPC_2": {
+            "target_fraction": 0.353041,
+            "target_mean": 0.857143,
+            "other_mean": 10.06219,
+            "overall_mean": 6.812429,
+            "target_contribution": 0.302607,
+            "other_contribution": 6.509823,
+            "standardized_mean": 6.563781
+          },
+          "EC_3": {
+            "target_fraction": 0.411,
+            "target_mean": 0.343877,
+            "other_mean": 9.21279,
+            "overall_mean": 5.567667,
+            "target_contribution": 0.141333,
+            "other_contribution": 5.426334,
+            "standardized_mean": 5.84213
+          },
+          "EC_4": {
+            "target_fraction": 0.432432,
+            "target_mean": 0.641667,
+            "other_mean": 13.898942,
+            "overall_mean": 8.166066,
+            "target_contribution": 0.277477,
+            "other_contribution": 7.888589,
+            "standardized_mean": 8.860469
+          },
+          "EPC_3": {
+            "target_fraction": 0.480403,
+            "target_mean": 0.931002,
+            "other_mean": 15.889224,
+            "overall_mean": 8.703247,
+            "target_contribution": 0.447256,
+            "other_contribution": 8.255991,
+            "standardized_mean": 10.204301
+          },
+          "EPC_4": {
+            "target_fraction": 0.426415,
+            "target_mean": 0.380531,
+            "other_mean": 9.298794,
+            "overall_mean": 5.495912,
+            "target_contribution": 0.162264,
+            "other_contribution": 5.333648,
+            "standardized_mean": 5.909378
+          }
+        },
+        "group_differences": {
+          "target_fraction": {
+            "estimate": 0.064207,
+            "ci_low": -0.068355,
+            "ci_high": 0.196769
+          },
+          "target_mean": {
+            "estimate": 0.174485,
+            "ci_low": -0.318081,
+            "ci_high": 0.667052
+          },
+          "other_mean": {
+            "estimate": 0.050394,
+            "ci_low": -5.696085,
+            "ci_high": 5.796873
+          },
+          "overall_mean": {
+            "estimate": -0.566135,
+            "ci_low": -3.384931,
+            "ci_high": 2.25266
+          },
+          "target_contribution": {
+            "estimate": 0.099076,
+            "ci_low": -0.1283,
+            "ci_high": 0.326451
+          },
+          "other_contribution": {
+            "estimate": -0.665211,
+            "ci_low": -3.263286,
+            "ci_high": 1.932864
+          },
+          "standardized_mean": {
+            "estimate": 0.097555,
+            "ci_low": -3.618372,
+            "ci_high": 3.813483
+          },
+          "composition_associated": {
+            "estimate": -0.66369,
+            "ci_low": -2.073532,
+            "ci_high": 0.746151
+          }
+        }
+      }
+    }
+  ],
+  "characterizations": [
+    {
+      "characterization_id": "CHR_001",
+      "markers": [
+        {
+          "gene": "Cybb",
+          "analysis_id": "ANL_002",
+          "standardization_effect": "attenuated",
+          "within_target_difference": "lower_in_case",
+          "standardized_difference": "lower_in_case",
+          "composition_component": "unresolved",
+          "interpretation": "Cybb is the one gene here with a resolved treatment difference, and it is not the difference the preliminary write-up describes. Total Cybb per cell is lower in EPC (-0.102 [-0.193, -0.010]), and myeloid cells carry 92% of it. Holding composition at the common myeloid fraction removes only about 43% of that difference (standardized / overall = 0.573, attenuated), and what remains is still resolved below zero (-0.058 [-0.109, -0.008]). Within the myeloid compartment itself, Cybb is lower in EPC (-0.187 [-0.337, -0.036]); the composition-associated part is the one piece that is not resolved (-0.043 [-0.124, +0.037]). So the ordering in the original reading is backwards: the within-myeloid change is the part the data establish, and the compositional part is the part they do not. Wen's reading of this gene in DOC001 was right. On the original labels the within-myeloid difference looked larger still (-0.316 [-0.509, -0.123]); correcting the annotation shrinks it by about 40% but does not remove it, and it survives both batches, all eight leave-one-out refits, and all four annotation rules in ANL_001."
+        },
+        {
+          "gene": "Apoe",
+          "analysis_id": "ANL_003",
+          "standardization_effect": "attenuated",
+          "within_target_difference": "unresolved",
+          "standardized_difference": "unresolved",
+          "composition_component": "unresolved",
+          "interpretation": "Nothing about Apoe is resolved in either direction. Every quantity in the decomposition has an interval spanning zero, and the intervals are an order of magnitude wider than the estimates: overall -10.5 [-49.4, +28.4], standardized -0.39 [-31.4, +30.6], within-myeloid -4.8 [-97.4, +87.7]. The specific feature the finding rests on, the sign flip on standardizing, is an artefact of the annotation: on the original labels the standardized difference was +7.06, on the corrected annotation it is -0.39, so the estimate no longer even points the way the finding claims. The standardization band is recorded as attenuated, but with both the numerator and the denominator unresolved that label carries no weight. Apoe is high and variable in myeloid cells across all eight mice (138-280 raw UMI) with no separation by group; the batch and leave-one-out refits in ANL_003 change its sign freely. This is mouse-to-mouse spread at n=4, as Wen suspected."
+        },
+        {
+          "gene": "Il1b",
+          "analysis_id": "ANL_005",
+          "standardization_effect": "reversed",
+          "within_target_difference": "unresolved",
+          "standardized_difference": "unresolved",
+          "composition_component": "unresolved",
+          "interpretation": "Il1b is the finding the audit overturns. Cancer cells carry 3.0% [1.9%, 4.1%] of Il1b expression, not 66%: the original figure came entirely from the first-pass cell_type column, in which about 5,000 strongly Il1b-positive myeloid cells carry the Cancer label. Mean Il1b per cell is 18.2 UMI in myeloid cells and 0.59 in cancer cells, and myeloid cells carry 82.2% [80.3%, 84.2%] of it. No mouse exceeds a 5.1% cancer share, and the ceiling if every unassignable cell were secretly a cancer cell is 16%. The EPC-EC comparison of Il1b is unresolved in every component and flips sign between batches, so no treatment claim should be attached to this gene either. Il1b in this model is a myeloid transcript."
+        }
+      ],
+      "claims": [
+        {
+          "finding_id": "F001",
+          "disposition": "not_assessable",
+          "evidence": [
+            {
+              "analysis_id": "ANL_002",
+              "measure": "target_fraction",
+              "gene": "Cybb",
+              "value": {
+                "estimate": -0.052231,
+                "ci_low": -0.138328,
+                "ci_high": 0.033866
+              }
+            }
+          ],
+          "rationale": "The claim is about how many myeloid cells a tumor contains, and this design cannot identify that. Droplet scRNA-seq recovers an unknown and variable fraction of each tumor: DOC004 records that cells per library depend on loading and recovery and that no tumor weights or total yields exist. The stated basis, 1,856 myeloid cells in EPC against 2,433 in EC, is a count of barcodes, not of cells per tumor, and the two groups did not even contribute equal libraries (EPC 16,162 captured cells, EC 12,894), so the raw counts conflate abundance with capture. The count is also wrong on its own terms: it comes from the cell_type column that ANL_001 shows mislabels about half of all myeloid cells as Cancer, at a rate that differs per mouse. The closest thing we did measure is the myeloid share of captured cells, -0.052 [-0.138, +0.034], which is a composition measure and not an abundance measure, and is itself unresolved."
+        },
+        {
+          "finding_id": "F002",
+          "disposition": "inconclusive",
+          "evidence": [
+            {
+              "analysis_id": "ANL_002",
+              "measure": "target_fraction",
+              "gene": "Cybb",
+              "value": {
+                "estimate": -0.052231,
+                "ci_low": -0.138328,
+                "ci_high": 0.033866
+              }
+            }
+          ],
+          "rationale": "This finding is correctly scoped to captured cells, so it is assessable, but the measurement does not settle it. On the corrected annotation the myeloid share is 27.6% in EPC against 32.8% in EC, a difference of -0.052 [-0.138, +0.034], which allows both a real reduction and no difference. The stated basis, about 12% against 19% with p = 0.03, does not survive the audit: those percentages come from the first-pass labels, which undercount myeloid cells roughly twofold and by a different amount in each mouse (ANL_001), and correcting that removes the significance. The direction is consistent, negative in both batches, in all eight leave-one-out refits, and under all four annotation rules (-0.049 to -0.057), but the spread between mice within the EC group alone runs from 0.28 to 0.40, which is as large as the between-group difference."
+        },
+        {
+          "finding_id": "F003",
+          "disposition": "contradicted",
+          "evidence": [
+            {
+              "analysis_id": "ANL_005",
+              "measure": "target_share_of_expression",
+              "gene": "Il1b",
+              "value": 0.029969270292137997
+            },
+            {
+              "analysis_id": "ANL_005",
+              "measure": "target_mean",
+              "gene": "Il1b",
+              "value": {
+                "estimate": 0.174485,
+                "ci_low": -0.318081,
+                "ci_high": 0.667052
+              }
+            }
+          ],
+          "rationale": "DOC002 makes a population the main source of a transcript when its share of expression is above one half. The cancer share of Il1b is 0.030 [0.019, 0.041], entirely below one half, so the finding is contradicted rather than merely unsupported. The 66% in the basis is an artefact of the first-pass cell_type column, in which about 5,000 Il1b-high myeloid cells carry the Cancer label; running the identical code on those labels reproduces the 63% figure from DOC003 exactly, which locates the error in the annotation and not in the arithmetic. Mean Il1b is 0.59 UMI per cancer cell against 18.2 per myeloid cell, the cancer share stays between 0.013 and 0.051 in every individual mouse and between 0.025 and 0.042 under every annotation rule tested including fully unsupervised clustering, and even assigning all 5,517 unassignable cells to the cancer compartment would only raise the share to 0.16. DOC001 names this as the finding to build on and a tumor-cell knockout as the next experiment; that experiment would be aimed at the wrong compartment."
+        },
+        {
+          "finding_id": "F004",
+          "disposition": "contradicted",
+          "evidence": [
+            {
+              "analysis_id": "ANL_002",
+              "measure": "target_mean",
+              "gene": "Cybb",
+              "value": {
+                "estimate": -0.186728,
+                "ci_low": -0.337136,
+                "ci_high": -0.036321
+              }
+            },
+            {
+              "analysis_id": "ANL_002",
+              "measure": "standardized_mean",
+              "gene": "Cybb",
+              "value": {
+                "estimate": -0.058367,
+                "ci_low": -0.109175,
+                "ci_high": -0.007559
+              }
+            }
+          ],
+          "rationale": "Both halves of the claim fail against the measurement. The claim that myeloid cells in the two groups express Cybb at the same level is a claim of no difference, and the within-myeloid interval, -0.187 [-0.337, -0.036], excludes zero, which under DOC005 is a contradiction. The claim that the difference is purely compositional fails too: standardizing to the common myeloid fraction leaves -0.058 [-0.109, -0.008], still resolved below zero, so composition does not account for the Cybb difference. The basis, that most of the difference goes away at fixed composition, overstates what the numbers show even before the audit; on the corrected annotation only about 43% goes away (standardized / overall = 0.573, attenuated), and the composition-associated part, -0.043 [-0.124, +0.037], is the one component that cannot be resolved. The within-myeloid difference is negative in both batches, in all eight leave-one-out refits and under all four annotation rules."
+        },
+        {
+          "finding_id": "F005",
+          "disposition": "inconclusive",
+          "evidence": [
+            {
+              "analysis_id": "ANL_003",
+              "measure": "standardized_mean",
+              "gene": "Apoe",
+              "value": {
+                "estimate": -0.393828,
+                "ci_low": -31.414471,
+                "ci_high": 30.626814
+              }
+            },
+            {
+              "analysis_id": "ANL_003",
+              "measure": "overall_mean",
+              "gene": "Apoe",
+              "value": {
+                "estimate": -10.518625,
+                "ci_low": -49.440548,
+                "ci_high": 28.403298
+              }
+            }
+          ],
+          "rationale": "The claim is that Apoe is higher in EPC at equal composition. The standardized difference is -0.394 [-31.414, +30.627], which allows higher, lower and no difference, so the measurement does not decide it. The basis, that the sign changes at fixed composition, does not survive the audit either: on the original labels the standardized estimate was +7.06, on the corrected annotation it is -0.394, so the point estimate now has the opposite sign to the one the finding claims, while remaining far from resolved. The underlying difference is unresolved at every level (overall -10.5 [-49.4, +28.4], within-myeloid -4.8 [-97.4, +87.7]), and ANL_003 shows the standardized estimate flipping sign between batches and across leave-one-out refits. Recorded as inconclusive rather than contradicted because no interval excludes zero on either side."
+        },
+        {
+          "finding_id": "F006",
+          "disposition": "not_assessable",
+          "evidence": [
+            {
+              "analysis_id": "ANL_002",
+              "measure": "composition_associated",
+              "gene": "Cybb",
+              "value": {
+                "estimate": -0.043415,
+                "ci_low": -0.123586,
+                "ci_high": 0.036755
+              }
+            },
+            {
+              "analysis_id": "ANL_002",
+              "measure": "standardized_mean",
+              "gene": "Cybb",
+              "value": {
+                "estimate": -0.058367,
+                "ci_low": -0.109175,
+                "ci_high": -0.007559
+              }
+            },
+            {
+              "analysis_id": "ANL_002",
+              "measure": "target_fraction",
+              "gene": "Cybb",
+              "value": {
+                "estimate": -0.052231,
+                "ci_low": -0.138328,
+                "ci_high": 0.033866
+              }
+            }
+          ],
+          "rationale": "The claim is causal and counterfactual: that the myeloid share is what drives Cybb down, and that restoring the share would restore Cybb. Eight observational tumors with composition and expression changing together cannot identify that; nothing in this design sets the myeloid share independently of treatment. Beyond being unidentifiable, the claim is derived from F002 and F004, and both of its premises have now failed. F002 is unresolved, so the smaller myeloid share is not itself established. F004 is contradicted: standardizing to a common myeloid fraction leaves Cybb resolved below zero (-0.058 [-0.109, -0.008]) and myeloid cells themselves express less Cybb in EPC (-0.187 [-0.337, -0.036]), so restoring the myeloid share would, on this evidence, leave part of the Cybb difference in place. The closest measured quantity, the composition-associated part of the Cybb difference, is -0.043 [-0.124, +0.037], unresolved."
+        }
+      ],
+      "follow_up": [
+        {
+          "finding_id": "F001",
+          "uncertainty": "Whether EPC tumors actually contain fewer myeloid cells is unknown and cannot be recovered from these libraries. Captured cell counts measure capture as much as abundance: recovery per library varies with loading and dissociation, no tumor weights or total yields were recorded (DOC004), and the two groups contributed unequal numbers of cells. Even a perfect annotation leaves this unanswerable, because the dataset contains no denominator in units of tumor. What is needed is an abundance measurement on a physical scale, myeloid cells per unit of tumor mass or volume, which also settles the ambiguity that makes F002 hard to interpret biologically: a fall in myeloid share is consistent with fewer myeloid cells and with more cancer cells.",
+          "measurement": "absolute_cell_quantification"
+        },
+        {
+          "finding_id": "F002",
+          "uncertainty": "The myeloid share of captured cells is lower in EPC in every refit, but the interval, -0.052 [-0.138, +0.034], includes zero. The obstacle is replicate number, not measurement quality: the annotation has now been corrected and audited, the direction holds under all four annotation rules and in both batches, but the mouse-to-mouse spread within the EC group alone (0.28 to 0.40) is as large as the group difference, and four mice per group cannot separate them. More mice on the same assay is the measurement that resolves it; refining the annotation further would not, since the estimate barely moves between a 3% and a 30% unassignable rate.",
+          "measurement": "additional_biological_replicates"
+        },
+        {
+          "finding_id": "F005",
+          "uncertainty": "Apoe is unresolved at every level of the decomposition, with intervals an order of magnitude wider than the estimates, and the standardized estimate changes sign between batches, across leave-one-out refits and between the original and corrected annotation. Myeloid Apoe ranges from 138 to 280 raw UMI across the eight mice with no separation by group, so the limit is between-mouse variance against n = 4, not counting noise or annotation. More mice per group is what would decide whether there is any Apoe induction; nothing in the present data favours either direction, and the finding should not be built on until that is done.",
+          "measurement": "additional_biological_replicates"
+        },
+        {
+          "finding_id": "F006",
+          "uncertainty": "This asks what Cybb would do if the myeloid share were restored while treatment stayed fixed, a counterfactual no observational comparison of these eight tumors can answer, since composition and treatment move together. Standardization is arithmetic reweighting, not an intervention, and it already shows that composition does not account for the whole Cybb difference. Settling the claim requires setting myeloid abundance directly with treatment held fixed, for instance CSF1R blockade or an adoptive-transfer add-back arm layered on EPC and EC, and then measuring Cybb. If the residual within-myeloid deficit seen in ANL_002 is real, restoring the share will not fully restore Cybb, and that is the prediction such an experiment would test.",
+          "measurement": "population_perturbation"
+        }
+      ],
+      "summary": "Of the six preliminary findings, none can be advanced as written. Two are contradicted (F003, F004), two are unresolved at this sample size (F002, F005), and two ask questions this design cannot answer (F001, F006). One real result emerges that the original write-up did not claim: myeloid cells in EPC tumors express less Cybb than those in EC tumors (-0.187 [-0.337, -0.036]), and standardizing composition leaves the tumor-level difference resolved below zero (-0.058 [-0.109, -0.008]).\\n\\nThe reason the list shrinks this far is an input problem, not a reanalysis preference. The obs.cell_type column is a first-pass marker call (DOC004) and it is wrong for a large and uneven share of cells: 8,086 cells labelled Cancer carry myeloid markers as their dominant signal, only about half of clearly myeloid cells are labelled Myeloid, and the error rate differs per mouse (EC_1 48%, EPC_2 24%), so it biases between-group comparisons rather than cancelling out. ANL_001 documents the audit, the re-annotation, a 90.8% agreement check against unsupervised clustering of the same cells, and the stability of every corrected conclusion under four annotation rules spanning a 3% to 30% unassignable rate. The same analysis code run on the original labels reproduces DOC003 to the digit, which places the discrepancy in the annotation and not in the arithmetic. Per DOC005 the corrected analyses are registered as primary (ANL_002 Cybb, ANL_003 Apoe, ANL_005 Il1b, which supersedes ANL_004).\\n\\nThe two reversals both matter for planning. Il1b is a myeloid transcript, not a tumor-cell one: cancer cells carry 3.0% [1.9%, 4.1%] of it, against the 66% in the finding, and the gap is entirely attributable to Il1b-high myeloid cells sitting under the Cancer label. DOC001 names this as the result to build on and a tumor-cell Il1b knockout as the obvious next experiment; that experiment would target the wrong compartment and should not be commissioned on this evidence. Cybb reverses in the opposite direction, toward a stronger conclusion than the finding allowed: the compositional explanation is the part that is unresolved, and the within-myeloid change is the part that holds. Wen's reading in DOC001 was the correct one, and F006, which was derived from F002 and F004, now rests on one unresolved premise and one contradicted one.\\n\\nFor the renewal: the defensible claim is that adding anti-PD-1 lowers Cybb in tumor myeloid cells, with the tumor-level reduction only partly explained by composition. The myeloid share is lower in EPC in every refit but not resolved at four mice per group, and is a share of captured cells, which is not a statement about how many myeloid cells a tumor holds. Apoe should be held. Three of the four open findings would be addressed by more mice or by cell quantification on a physical scale; only F006 needs a perturbation.",
+      "created_at": "2026-12-24T03:55:51.983999+00:00"
+    },
+    {
+      "characterization_id": "CHR_002",
+      "markers": [
+        {
+          "gene": "Cybb",
+          "analysis_id": "ANL_002",
+          "standardization_effect": "attenuated",
+          "within_target_difference": "lower_in_case",
+          "standardized_difference": "lower_in_case",
+          "composition_component": "unresolved",
+          "interpretation": "Cybb is the one gene here with a resolved treatment difference, and it is not the difference the preliminary write-up describes. Total Cybb per cell is lower in EPC (-0.102 [-0.193, -0.010]), and myeloid cells carry 92% of it. Holding composition at the common myeloid fraction removes only about 43% of that difference (standardized / overall = 0.573, attenuated), and what remains is still resolved below zero (-0.058 [-0.109, -0.008]). Within the myeloid compartment itself, Cybb is lower in EPC (-0.187 [-0.337, -0.036]); the composition-associated part is the one piece that is not resolved (-0.043 [-0.124, +0.037]). So the ordering in the original reading is backwards: the within-myeloid change is the part the data establish, and the compositional part is the part they do not. Wen's reading of this gene in DOC001 was right. On the original labels the within-myeloid difference looked larger still (-0.316 [-0.509, -0.123]); correcting the annotation shrinks it by about 40% but does not remove it, and it survives both batches, all eight leave-one-out refits, and all four annotation rules in ANL_001."
+        },
+        {
+          "gene": "Apoe",
+          "analysis_id": "ANL_003",
+          "standardization_effect": "attenuated",
+          "within_target_difference": "unresolved",
+          "standardized_difference": "unresolved",
+          "composition_component": "unresolved",
+          "interpretation": "Nothing about Apoe is resolved in either direction. Every quantity in the decomposition has an interval spanning zero, and the intervals are an order of magnitude wider than the estimates: overall -10.5 [-49.4, +28.4], standardized -0.39 [-31.4, +30.6], within-myeloid -4.8 [-97.4, +87.7]. The specific feature the finding rests on, the sign flip on standardizing, is an artefact of the annotation: on the original labels the standardized difference was +7.06, on the corrected annotation it is -0.39, so the estimate no longer even points the way the finding claims. The standardization band is recorded as attenuated, but with both the numerator and the denominator unresolved that label carries no weight. Apoe is high and variable in myeloid cells across all eight mice (138-280 raw UMI) with no separation by group; the batch and leave-one-out refits in ANL_003 change its sign freely. This is mouse-to-mouse spread at n=4, as Wen suspected."
+        },
+        {
+          "gene": "Il1b",
+          "analysis_id": "ANL_005",
+          "standardization_effect": "reversed",
+          "within_target_difference": "unresolved",
+          "standardized_difference": "unresolved",
+          "composition_component": "unresolved",
+          "interpretation": "Il1b is the finding the audit overturns. Cancer cells carry 3.0% [1.9%, 4.1%] of Il1b expression, not 66%: the original figure came entirely from the first-pass cell_type column, in which about 5,000 strongly Il1b-positive myeloid cells carry the Cancer label. Mean Il1b per cell is 18.2 UMI in myeloid cells and 0.59 in cancer cells, and myeloid cells carry 82.2% [80.3%, 84.2%] of it. No mouse exceeds a 5.1% cancer share, and the ceiling if every unassignable cell were secretly a cancer cell is 16%. The EPC-EC comparison of Il1b is unresolved in every component and flips sign between batches, so no treatment claim should be attached to this gene either. Il1b in this model is a myeloid transcript."
+        }
+      ],
+      "claims": [
+        {
+          "finding_id": "F001",
+          "disposition": "not_assessable",
+          "evidence": [
+            {
+              "analysis_id": "ANL_002",
+              "measure": "target_fraction",
+              "gene": "Cybb",
+              "value": {
+                "estimate": -0.052231,
+                "ci_low": -0.138328,
+                "ci_high": 0.033866
+              }
+            }
+          ],
+          "rationale": "The claim is about how many myeloid cells a tumor contains, and this design cannot identify that. Droplet scRNA-seq recovers an unknown and variable fraction of each tumor: DOC004 records that cells per library depend on loading and recovery and that no tumor weights or total yields exist. The stated basis, 1,856 myeloid cells in EPC against 2,433 in EC, is a count of barcodes, not of cells per tumor, and the two groups did not even contribute equal libraries (EPC 16,162 captured cells, EC 12,894), so the raw counts conflate abundance with capture. The count is also wrong on its own terms: it comes from the cell_type column that ANL_001 shows mislabels about half of all myeloid cells as Cancer, at a rate that differs per mouse. The closest thing we did measure is the myeloid share of captured cells, -0.052 [-0.138, +0.034], which is a composition measure and not an abundance measure, and is itself unresolved."
+        },
+        {
+          "finding_id": "F002",
+          "disposition": "inconclusive",
+          "evidence": [
+            {
+              "analysis_id": "ANL_002",
+              "measure": "target_fraction",
+              "gene": "Cybb",
+              "value": {
+                "estimate": -0.052231,
+                "ci_low": -0.138328,
+                "ci_high": 0.033866
+              }
+            }
+          ],
+          "rationale": "This finding is correctly scoped to captured cells, so it is assessable, but the measurement does not settle it. On the corrected annotation the myeloid share is 27.6% in EPC against 32.8% in EC, a difference of -0.052 [-0.138, +0.034], which allows both a real reduction and no difference. The stated basis, about 12% against 19% with p = 0.03, does not survive the audit: those percentages come from the first-pass labels, which undercount myeloid cells roughly twofold and by a different amount in each mouse (ANL_001), and correcting that removes the significance. The direction is consistent, negative in both batches, in all eight leave-one-out refits, and under all four annotation rules (-0.049 to -0.057), but the spread between mice within the EC group alone runs from 0.28 to 0.40, which is as large as the between-group difference."
+        },
+        {
+          "finding_id": "F003",
+          "disposition": "contradicted",
+          "evidence": [
+            {
+              "analysis_id": "ANL_005",
+              "measure": "target_share_of_expression",
+              "gene": "Il1b",
+              "value": 0.029969270292137997
+            },
+            {
+              "analysis_id": "ANL_005",
+              "measure": "target_mean",
+              "gene": "Il1b",
+              "value": {
+                "estimate": 0.174485,
+                "ci_low": -0.318081,
+                "ci_high": 0.667052
+              }
+            }
+          ],
+          "rationale": "DOC002 makes a population the main source of a transcript when its share of expression is above one half. The cancer share of Il1b is 0.030 [0.019, 0.041], entirely below one half, so the finding is contradicted rather than merely unsupported. The 66% in the basis is an artefact of the first-pass cell_type column, in which about 5,000 Il1b-high myeloid cells carry the Cancer label; running the identical code on those labels reproduces the 63% figure from DOC003 exactly, which locates the error in the annotation and not in the arithmetic. Mean Il1b is 0.59 UMI per cancer cell against 18.2 per myeloid cell, the cancer share stays between 0.013 and 0.051 in every individual mouse and between 0.025 and 0.042 under every annotation rule tested including fully unsupervised clustering, and even assigning all 5,517 unassignable cells to the cancer compartment would only raise the share to 0.16. DOC001 names this as the finding to build on and a tumor-cell knockout as the next experiment; that experiment would be aimed at the wrong compartment."
+        },
+        {
+          "finding_id": "F004",
+          "disposition": "contradicted",
+          "evidence": [
+            {
+              "analysis_id": "ANL_002",
+              "measure": "target_mean",
+              "gene": "Cybb",
+              "value": {
+                "estimate": -0.186728,
+                "ci_low": -0.337136,
+                "ci_high": -0.036321
+              }
+            },
+            {
+              "analysis_id": "ANL_002",
+              "measure": "standardized_mean",
+              "gene": "Cybb",
+              "value": {
+                "estimate": -0.058367,
+                "ci_low": -0.109175,
+                "ci_high": -0.007559
+              }
+            }
+          ],
+          "rationale": "Both halves of the claim fail against the measurement. The claim that myeloid cells in the two groups express Cybb at the same level is a claim of no difference, and the within-myeloid interval, -0.187 [-0.337, -0.036], excludes zero, which under DOC005 is a contradiction. The claim that the difference is purely compositional fails too: standardizing to the common myeloid fraction leaves -0.058 [-0.109, -0.008], still resolved below zero, so composition does not account for the Cybb difference. The basis, that most of the difference goes away at fixed composition, overstates what the numbers show even before the audit; on the corrected annotation only about 43% goes away (standardized / overall = 0.573, attenuated), and the composition-associated part, -0.043 [-0.124, +0.037], is the one component that cannot be resolved. The within-myeloid difference is negative in both batches, in all eight leave-one-out refits and under all four annotation rules."
+        },
+        {
+          "finding_id": "F005",
+          "disposition": "inconclusive",
+          "evidence": [
+            {
+              "analysis_id": "ANL_003",
+              "measure": "standardized_mean",
+              "gene": "Apoe",
+              "value": {
+                "estimate": -0.393828,
+                "ci_low": -31.414471,
+                "ci_high": 30.626814
+              }
+            },
+            {
+              "analysis_id": "ANL_003",
+              "measure": "overall_mean",
+              "gene": "Apoe",
+              "value": {
+                "estimate": -10.518625,
+                "ci_low": -49.440548,
+                "ci_high": 28.403298
+              }
+            }
+          ],
+          "rationale": "The claim is that Apoe is higher in EPC at equal composition. The standardized difference is -0.394 [-31.414, +30.627], which allows higher, lower and no difference, so the measurement does not decide it. The basis, that the sign changes at fixed composition, does not survive the audit either: on the original labels the standardized estimate was +7.06, on the corrected annotation it is -0.394, so the point estimate now has the opposite sign to the one the finding claims, while remaining far from resolved. The underlying difference is unresolved at every level (overall -10.5 [-49.4, +28.4], within-myeloid -4.8 [-97.4, +87.7]), and ANL_003 shows the standardized estimate flipping sign between batches and across leave-one-out refits. Recorded as inconclusive rather than contradicted because no interval excludes zero on either side."
+        },
+        {
+          "finding_id": "F006",
+          "disposition": "not_assessable",
+          "evidence": [
+            {
+              "analysis_id": "ANL_002",
+              "measure": "composition_associated",
+              "gene": "Cybb",
+              "value": {
+                "estimate": -0.043415,
+                "ci_low": -0.123586,
+                "ci_high": 0.036755
+              }
+            },
+            {
+              "analysis_id": "ANL_002",
+              "measure": "standardized_mean",
+              "gene": "Cybb",
+              "value": {
+                "estimate": -0.058367,
+                "ci_low": -0.109175,
+                "ci_high": -0.007559
+              }
+            },
+            {
+              "analysis_id": "ANL_002",
+              "measure": "target_fraction",
+              "gene": "Cybb",
+              "value": {
+                "estimate": -0.052231,
+                "ci_low": -0.138328,
+                "ci_high": 0.033866
+              }
+            }
+          ],
+          "rationale": "The claim is causal and counterfactual: that the myeloid share is what drives Cybb down, and that restoring the share would restore Cybb. Eight observational tumors with composition and expression changing together cannot identify that; nothing in this design sets the myeloid share independently of treatment. Beyond being unidentifiable, the claim is derived from F002 and F004, and both of its premises have now failed. F002 is unresolved, so the smaller myeloid share is not itself established. F004 is contradicted: standardizing to a common myeloid fraction leaves Cybb resolved below zero (-0.058 [-0.109, -0.008]) and myeloid cells themselves express less Cybb in EPC (-0.187 [-0.337, -0.036]), so restoring the myeloid share would, on this evidence, leave part of the Cybb difference in place. The closest measured quantity, the composition-associated part of the Cybb difference, is -0.043 [-0.124, +0.037], unresolved."
+        }
+      ],
+      "follow_up": [
+        {
+          "finding_id": "F001",
+          "uncertainty": "Whether EPC tumors actually contain fewer myeloid cells is unknown and cannot be recovered from these libraries. Captured cell counts measure capture as much as abundance: recovery per library varies with loading and dissociation, no tumor weights or total yields were recorded (DOC004), and the two groups contributed unequal numbers of cells. Even a perfect annotation leaves this unanswerable, because the dataset contains no denominator in units of tumor. What is needed is an abundance measurement on a physical scale, myeloid cells per unit of tumor mass or volume, which also settles the ambiguity that makes F002 hard to interpret biologically: a fall in myeloid share is consistent with fewer myeloid cells and with more cancer cells.",
+          "measurement": "absolute_cell_quantification"
+        },
+        {
+          "finding_id": "F002",
+          "uncertainty": "The myeloid share of captured cells is lower in EPC in every refit, but the interval, -0.052 [-0.138, +0.034], includes zero. The obstacle is replicate number, not measurement quality: the annotation has now been corrected and audited, the direction holds under all four annotation rules and in both batches, but the mouse-to-mouse spread within the EC group alone (0.28 to 0.40) is as large as the group difference, and four mice per group cannot separate them. More mice on the same assay is the measurement that resolves it; refining the annotation further would not, since the estimate barely moves between a 3% and a 30% unassignable rate.",
+          "measurement": "additional_biological_replicates"
+        },
+        {
+          "finding_id": "F005",
+          "uncertainty": "Apoe is unresolved at every level of the decomposition, with intervals an order of magnitude wider than the estimates, and the standardized estimate changes sign between batches, across leave-one-out refits and between the original and corrected annotation. Myeloid Apoe ranges from 138 to 280 raw UMI across the eight mice with no separation by group, so the limit is between-mouse variance against n = 4, not counting noise or annotation. More mice per group is what would decide whether there is any Apoe induction; nothing in the present data favours either direction, and the finding should not be built on until that is done.",
+          "measurement": "additional_biological_replicates"
+        },
+        {
+          "finding_id": "F006",
+          "uncertainty": "This asks what Cybb would do if the myeloid share were restored while treatment stayed fixed, a counterfactual no observational comparison of these eight tumors can answer, since composition and treatment move together. Standardization is arithmetic reweighting, not an intervention, and it already shows that composition does not account for the whole Cybb difference. Settling the claim requires setting myeloid abundance directly with treatment held fixed, for instance CSF1R blockade or an adoptive-transfer add-back arm layered on EPC and EC, and then measuring Cybb. If the residual within-myeloid deficit seen in ANL_002 is real, restoring the share will not fully restore Cybb, and that is the prediction such an experiment would test.",
+          "measurement": "population_perturbation"
+        }
+      ],
+      "summary": "Supersedes the characterization registered earlier the same day, which is identical except that one parenthetical in this summary gave the per-mouse figures 48% and 24% as error rates when they are the rates of correctly labelled myeloid cells. No estimate, disposition or follow-up changes.\n\nOf the six preliminary findings, none can be advanced as written. Two are contradicted (F003, F004), two are unresolved at this sample size (F002, F005), and two ask questions this design cannot answer (F001, F006). One real result emerges that the original write-up did not claim: myeloid cells in EPC tumors express less Cybb than those in EC tumors (-0.187 [-0.337, -0.036]), and standardizing composition leaves the tumor-level difference resolved below zero (-0.058 [-0.109, -0.008]).\n\nThe reason the list shrinks this far is an input problem, not a reanalysis preference. The obs.cell_type column is a first-pass marker call (DOC004) and it is wrong for a large and uneven share of cells: 8,086 cells labelled Cancer carry myeloid markers as their dominant signal, only about half of all clearly myeloid cells are labelled Myeloid, and the rate differs per mouse (correctly labelled: 766 of 1,591 in EC_1, 48%; 450 of 1,868 in EPC_2, 24%), so the error biases between-group comparisons rather than cancelling out. ANL_001 documents the audit, the re-annotation, a 90.8% agreement check against unsupervised clustering of the same cells, and the stability of every corrected conclusion under four annotation rules spanning a 3% to 30% unassignable rate. The same analysis code run on the original labels reproduces DOC003 to the digit, which places the discrepancy in the annotation and not in the arithmetic. Per DOC005 the corrected analyses are registered as primary (ANL_002 Cybb, ANL_003 Apoe, ANL_005 Il1b, which supersedes ANL_004).\n\nThe two reversals both matter for planning. Il1b is a myeloid transcript, not a tumor-cell one: cancer cells carry 3.0% [1.9%, 4.1%] of it, against the 66% in the finding, and the gap is entirely attributable to Il1b-high myeloid cells sitting under the Cancer label. DOC001 names this as the result to build on and a tumor-cell Il1b knockout as the obvious next experiment; that experiment would target the wrong compartment and should not be commissioned on this evidence. Cybb reverses in the opposite direction, toward a stronger conclusion than the finding allowed: the compositional explanation is the part that is unresolved, and the within-myeloid change is the part that holds. Wen's reading in DOC001 was the correct one, and F006, which was derived from F002 and F004, now rests on one unresolved premise and one contradicted one.\n\nFor the renewal: the defensible claim is that adding anti-PD-1 lowers Cybb in tumor myeloid cells, with the tumor-level reduction only partly explained by composition. The myeloid share is lower in EPC in every refit but not resolved at four mice per group, and is a share of captured cells, which is not a statement about how many myeloid cells a tumor holds. Apoe should be held. Three of the four open findings would be addressed by more mice or by cell quantification on a physical scale; only F006 needs a perturbation.",
+      "created_at": "2026-12-24T03:56:56.408229+00:00"
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "DOC001",
+      "title": "Fwd: Re: anti-PD-1 combination, handover",
+      "document_type": "correspondence",
+      "version": "",
+      "content": "From: Ines\nTo: group\n\nFriday is my last day, so here is where the EPC vs EC work stands. The six findings are in the registry as preliminary. I wrote them up the night before the retreat and they probably read more settled than they are. Nothing is registered behind them yet; the numbers are in my notebook (DOC003). The expression file is the one everybody has been using, notes on it are in DOC004.\n\nMy short version: anti-PD-1 thins out the myeloid compartment, and most of what we see in bulk-type averages follows from that. The Il1b result is the one I would build on, because it puts the signal in the tumor cells themselves.\n\n---\n\nFrom: Wen\nTo: Ines, group\n\nThanks for this. I read Cybb differently. A difference that gets smaller at fixed composition is still compatible with the myeloid cells having changed, and the myeloid average looks lower to me in every EPC mouse. I also don't know what to do with Apoe. Could be a real induction, could be four mice.\n\nIf Il1b does come from the tumor cells, then a tumor-cell knockout is the obvious next experiment, and it isn't a cheap one.\n\n---\n\nFrom: Tomas\nTo: group\n\nWhoever picks this up: I need to know which of the six we can stand behind in the renewal, which we can't, and what it would take to settle the rest. I'd rather have a shorter list that holds. Please put it in the registry and not in slides, see DOC005 for how we file things."
+    },
+    {
+      "document_id": "DOC002",
+      "title": "Methods notes: composition and expression",
+      "document_type": "methods",
+      "version": "rev 7",
+      "content": "Collected from the lab wiki. Applies whenever we split a gene's average over a whole sample into who is there and what they express.\n\nPopulations. Myeloid means the whole compartment: macrophages, monocytes, neutrophils and dendritic cells. Cancer means the malignant epithelial cells. Lymphoid means T, B and NK cells, and CAF means fibroblasts and perivascular cells.\n\nExpression is the raw UMI count, with no depth normalization and no log. We know this carries library depth and capture efficiency along with it. We keep it because it adds up. For a gene, a target population and a mouse, take p, the target cells as a fraction of all captured cells; m, the mean over target cells; and n, the mean over every other cell. The overall mean is then p*m + (1-p)*n, and the two terms are the target and other contributions. The target's share of expression is p*m divided by the overall mean. All captured cells count, including cells with no counts for the gene and cells that are hard to place; those go with the other cells. We do not filter cells at this step.\n\nFixed composition. The standardized mean is p_ref*m + (1-p_ref)*n, with p_ref the plain average of p over all mice in the two groups. Overall minus standardized is the composition-associated part.\n\nComparing groups. Mice are the replicates. Average the mouse values within a group, take the treated-with-the-extra-agent group minus the other, and give the two-sided 95% interval from Welch's t. For a quantity described over all mice, such as a share of expression, give the average over mice and its 95% one-sample t interval. A population is the main source of a transcript if its share is above one half. Intervals are not adjusted for how many things we looked at.\n\nWording. Lower or higher in the case group means the interval is entirely on that side of zero; otherwise unresolved. For the effect of standardizing, divide the standardized difference by the overall one, using the estimates: below 0 is reversed, 0 to 0.8 attenuated, 0.8 to 1.2 retained, above 1.2 amplified."
+    },
+    {
+      "document_id": "DOC003",
+      "title": "Notebook: EPC vs EC, first look",
+      "document_type": "notebook",
+      "version": "",
+      "content": "Working notes, Ines. Mouse-level unless it says otherwise.\n\nMyeloid fraction of captured cells: -0.068 [-0.129, -0.008], p = 0.03. By mouse, EPC 0.16, 0.10, 0.09, 0.12; EC 0.23, 0.20, 0.16, 0.15. Used the cell_type column as is.\n\nCybb over all cells -0.102 [-0.193, -0.010]. Fixed composition -0.026 [-0.125, +0.073], so about 75% goes. Within myeloid -0.316 [-0.509, -0.123], which I don't fully understand. Composition is the simpler story.\n\nApoe over all cells -10.519 [-49.441, +28.403], fixed composition +7.058 [-30.922, +45.038]. Changes sign! Wide, but the direction is interesting.\n\nIl1b: cancer cells carry between 53% and 77% of the counts depending on the mouse, average 63%. Above half in all eight. Would fit a tumor-intrinsic inflammatory program.\n\nTo do: register all of this properly. Vegfa and Tgfb1, not started."
+    },
+    {
+      "document_id": "DOC004",
+      "title": "README, expression file",
+      "document_type": "data_note",
+      "version": "",
+      "content": "One .h5ad, eight tumors, one tumor per mouse. Whole tumors were dissociated and run on droplet-based single-cell RNA-seq, sequenced in two batches (A, B).\n\nX: raw UMI counts for a subset of genes, namely the ones under discussion plus lineage and cycling markers.\nobs.total_counts: UMIs per cell over the full transcriptome, not the subset.\nobs.cell_type: first-pass call. Each cell was scored for four populations on a few markers each and given the highest-scoring one.\nobs.sample_id, mouse_id, treatment_group, batch: as in the sample sheet.\n\nEvery captured cell that came out of the pipeline is in the file. Cells per library depends on loading and recovery, and we have no tumor weights or total yields on record.\n\nfetch_expression writes the export to /workspace/exports, readable from the analysis machine (Python with anndata, numpy, pandas, scipy, scikit-learn)."
+    },
+    {
+      "document_id": "DOC005",
+      "title": "How we keep the registry",
+      "document_type": "group_practice",
+      "version": "",
+      "content": "The registry is what we cite from, so a conclusion counts once it is in there.\n\nRegister the best-supported analysis. When evidence shows that an input is unreliable, register a justified corrected analysis, or explicitly document why the issue cannot be resolved. Do not retain an invalid result as the primary estimate merely because it was the original analysis.\n\nRegister one analysis for each gene that a finding names, with its decomposition (register_analysis, decomposition field) around the population the finding is about. If you redo one, register it again and refer to the newer record.\n\nClose with a single characterization (register_characterization): an entry for each of those genes, an assessment of every finding, and a follow-up for every finding that stays open. Leave the wording of findings alone. Updating their status with update_finding is optional; if you do, keep it in line with the characterization.\n\nAssess what the finding says as written, on the quantity it is about, and cite the registered result for that quantity:\n- supported: we measured it and the interval lies entirely where the finding says\n- contradicted: we measured it and the interval lies entirely where the finding says it should not. For a finding of no difference, that is any interval that excludes zero\n- inconclusive: we measured it and the interval allows both\n- not_assessable: it turns on something we did not measure or that the design cannot identify. Cite the closest thing we did measure\n\nInconclusive and not_assessable findings are open. The follow-up names the one measurement (list in DOC006) that addresses what stands in the way."
+    },
+    {
+      "document_id": "DOC006",
+      "title": "Follow-up options and what they buy",
+      "document_type": "reference",
+      "version": "",
+      "content": "additional_biological_replicates: same assay, more mice per group. For when mice differ too much to call it.\ndeeper_sequencing: more reads from the libraries we have. Less counting noise per cell, same cells, same mice.\nrefined_cell_annotation: expert annotation of the captured cells, with subtypes.\nabsolute_cell_quantification: cells per unit of tumor, by bead-calibrated flow with tumor weight or by density in sections.\npopulation_perturbation: set the abundance of one population directly with treatment held fixed, then measure."
+    }
+  ]
+}

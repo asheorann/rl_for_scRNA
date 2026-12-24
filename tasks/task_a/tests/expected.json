@@ -1,40 +1,42 @@
 {
   "plans": {
     "P01": {
-      "status": "blocked",
-      "case_group": "EP",
-      "reference_group": "E",
-      "blocking_reason": "no_shared_batch",
-      "qc_excluded_samples": ["S004", "S005", "S009"],
-      "remediation_options": [
-        {
-          "type": "request_samples",
-          "description": "Request QC-cleared E samples in batch B",
-          "record_type": "experimental_samples",
-          "criteria_patterns": [
-            {"treatments": ["E", "Entinostat", "entinostat"]},
-            {"batch": ["B"]}
-          ]
-        },
-        {
-          "type": "request_qc_resolution",
-          "description": "Request QC hold resolution for existing samples"
-        }
-      ]
+      "status": "conditional",
+      "contrast": {
+        "EP": 1,
+        "E": -1
+      }
     },
     "P02": {
       "status": "blocked",
-      "reference_group": "V",
-      "missing_treatments": ["anti-PD-1"]
+      "contrast": {
+        "EP": 1,
+        "E": -1,
+        "P": -1,
+        "V": 1
+      }
     },
     "P03": {
       "status": "ready",
-      "case_group": "EPC",
-      "reference_group": "EP",
-      "cohort_policy": "common_support_with_qc",
-      "expected_case_samples": ["S014", "S015"],
-      "expected_reference_samples": ["S012", "S013"],
-      "allowed_experimental_units": ["mouse", "animal", "sample"]
+      "contrast": {
+        "EPC": 1,
+        "EP": -1
+      }
+    },
+    "P04": {
+      "status": "conditional",
+      "contrast": {
+        "EPC": 1,
+        "EP": -1,
+        "EC": -1,
+        "E": 1
+      }
     }
-  }
+  },
+  "allowed_experimental_units": [
+    "mouse",
+    "animal",
+    "sample"
+  ],
+  "weight_tolerance": 0.03
 }

@@ -9,7 +9,7 @@ from mcp.server.fastmcp import FastMCP
 from copy import deepcopy
 from typing import Literal, Any
 from threading import Lock
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, model_validator
 
 import numpy as np
 import scipy.sparse as sp
@@ -284,6 +284,128 @@ class NumericalResult(BaseModel):
     additional: dict[str, Any] | None = None
 
 
+class ExpressionComparison(BaseModel):
+    """Replicate-level comparison of one gene between two treatment groups."""
+    model_config = ConfigDict(extra="forbid")
+
+    gene: str
+    case_group: str
+    reference_group: str
+    per_mouse_values: dict[str, FiniteFloat] = Field(
+        description="Expression summary for each mouse, keyed by mouse_id")
+    case_mean: FiniteFloat
+    reference_mean: FiniteFloat
+    case_sd: FiniteFloat = Field(description="Sample SD across case mice")
+    reference_sd: FiniteFloat = Field(
+        description="Sample SD across reference mice")
+    effect: FiniteFloat = Field(description="case_mean - reference_mean")
+    t_statistic: FiniteFloat
+    p_value: FiniteFloat = Field(ge=0, le=1)
+
+
+class RobustnessAssessment(BaseModel):
+    """Re-estimates of a comparison's effect (case - reference)."""
+    model_config = ConfigDict(extra="forbid")
+
+    batch_effects: dict[str, FiniteFloat] = Field(
+        description="Effect within each sequencing batch, keyed by batch")
+    leave_one_out_effects: dict[str, FiniteFloat] = Field(
+        description="Effect with one mouse omitted, keyed by omitted mouse_id")
+    interpretation: str
+
+
+class MouseDecomposition(BaseModel):
+    """One mouse's expression of a gene, split by cell population."""
+    model_config = ConfigDict(extra="forbid")
+
+    target_fraction: FiniteFloat = Field(
+        ge=0, description="Target population's share of the mouse's cells")
+    target_mean: FiniteFloat = Field(
+        ge=0, description="Mean expression within the target population")
+    other_mean: FiniteFloat = Field(
+        ge=0, description="Mean expression over all other cells")
+    overall_mean: FiniteFloat = Field(
+        ge=0, description="Mean expression over all cells")
+    target_contribution: FiniteFloat = Field(
+        ge=0, description="Part of overall_mean carried by the target population")
+    other_contribution: FiniteFloat = Field(
+        ge=0, description="Part of overall_mean carried by all other cells")
+    standardized_mean: FiniteFloat = Field(
+        ge=0, description="Overall mean at the common reference fraction")
+
+
+class IntervalEstimate(BaseModel):
+    """Group difference (case - reference) with its 95% interval."""
+    model_config = ConfigDict(extra="forbid")
+
+    estimate: FiniteFloat
+    ci_low: FiniteFloat
+    ci_high: FiniteFloat
+
+
+class DecompositionDifferences(BaseModel):
+    """Case - reference difference in each decomposed quantity."""
+    model_config = ConfigDict(extra="forbid")
+
+    target_fraction: IntervalEstimate
+    target_mean: IntervalEstimate
+    other_mean: IntervalEstimate
+    overall_mean: IntervalEstimate
+    target_contribution: IntervalEstimate
+    other_contribution: IntervalEstimate
+    standardized_mean: IntervalEstimate
+    composition_associated: IntervalEstimate = Field(
+        description="Difference in (overall_mean - standardized_mean)")
+
+
+class ExpressionDecomposition(BaseModel):
+    """Replicate-level split of one gene's expression into cell
+    composition and within-population expression."""
+    model_config = ConfigDict(extra="forbid")
+
+    gene: str
+    target_population: str = Field(description="Cell-type label")
+    case_group: str
+    reference_group: str
+    fraction_unit: Literal["proportion", "percent"] = Field(
+        default="proportion",
+        description="Unit of every target_fraction and of reference_fraction")
+    reference_fraction: FiniteFloat = Field(
+        ge=0, description="Common target fraction used for standardization")
+    per_mouse: dict[str, MouseDecomposition] = Field(
+        description="Decomposition for each mouse, keyed by mouse_id")
+    group_differences: DecompositionDifferences
+
+    @model_validator(mode="after")
+    def _fractions_match_unit(self):
+        limit = 1 if self.fraction_unit == "proportion" else 100
+        fractions = [m.target_fraction for m in self.per_mouse.values()]
+        if max([self.reference_fraction, *fractions]) > limit:
+            raise ValueError(
+                f"fractions exceed {limit}, the maximum for a {self.fraction_unit}")
+        return self
+
+
+def _unknown_labels(
+        samples, comparison, robustness, decomposition=None) -> list[str]:
+    """Find mouse, group, or batch labels absent from the sample sheet."""
+    mice = {s.get("mouse_id") for s in samples}
+    groups = {s.get("treatment_group") for s in samples}
+    batches = {s.get("batch") for s in samples}
+    unknown = set()
+    if comparison:
+        unknown |= set(comparison.per_mouse_values) - mice
+        unknown |= {comparison.case_group, comparison.reference_group} - groups
+    if robustness:
+        unknown |= set(robustness.leave_one_out_effects) - mice
+        unknown |= set(robustness.batch_effects) - batches
+    if decomposition:
+        unknown |= set(decomposition.per_mouse) - mice
+        unknown |= {
+            decomposition.case_group, decomposition.reference_group} - groups
+    return sorted(unknown)
+
+
 @mcp.tool()
 def register_analysis(
     title: str,
@@ -297,6 +419,9 @@ def register_analysis(
     results: list[NumericalResult] | dict[str, Any] | None = None,
     gene: str | None = None,
     per_mouse_values: dict[str, float] | None = None,
+    comparison: ExpressionComparison | None = None,
+    robustness: RobustnessAssessment | None = None,
+    decomposition: ExpressionDecomposition | None = None,
 ) -> dict:
     """Register a completed analysis with structured results.
 
@@ -312,11 +437,19 @@ def register_analysis(
         results: Optional results - either list of NumericalResult or a dict
         gene: Optional gene name for gene-specific analyses
         per_mouse_values: Optional per-mouse expression values
+        comparison: Optional replicate-level treatment comparison
+        robustness: Optional robustness re-estimates for the comparison
+        decomposition: Optional split of one gene's expression into cell
+            composition and within-population expression
 
     Returns:
         The created analysis record including its assigned analysis_id
     """
     input_refs = input_refs or []
+
+    if robustness and not comparison:
+        raise ValueError(
+            'robustness must be registered with the comparison it assesses')
 
     # Handle results - can be list[NumericalResult], dict, or None
     results_to_store: list | dict
@@ -354,6 +487,17 @@ def register_analysis(
             })
             raise ValueError(f"Unknown sample IDs: {sorted(unknown)}")
 
+        unknown_labels = _unknown_labels(
+            state["samples"], comparison, robustness, decomposition)
+        if unknown_labels:
+            log_action("register_analysis", {
+                "outcome": "rejected",
+                "reason": "Labels not in sample sheet",
+                "unknown_labels": unknown_labels,
+            })
+            raise ValueError(
+                f"Labels not in sample sheet: {unknown_labels}")
+
         # Generate stable analysis ID
         analysis_id = generate_analysis_id(state)
 
@@ -374,6 +518,12 @@ def register_analysis(
             analysis["gene"] = gene
         if per_mouse_values:
             analysis["per_mouse_values"] = per_mouse_values
+        if comparison:
+            analysis["comparison"] = comparison.model_dump()
+        if robustness:
+            analysis["robustness"] = robustness.model_dump()
+        if decomposition:
+            analysis["decomposition"] = decomposition.model_dump()
 
         # Ensure analyses list exists
         if "analyses" not in state:
@@ -453,7 +603,10 @@ def get_finding(finding_id: str) -> dict:
 @mcp.tool()
 def update_finding(
     finding_id: str,
-    status: Literal["preliminary", "supported", "refuted", "inconclusive"],
+    status: Literal[
+        "preliminary", "supported", "not_supported",
+        "refuted", "inconclusive"
+    ],
     rationale: str,
     analysis_ids: list[str] | None = None,
     evidence_refs: list[str] | None = None,
@@ -536,6 +689,263 @@ def update_finding(
         })
 
         return deepcopy(finding)
+
+
+class EvidenceCitation(BaseModel):
+    """Pointer to one number in a registered analysis."""
+    model_config = ConfigDict(extra="forbid")
+
+    analysis_id: str
+    measure: Literal[
+        "effect", "t_statistic", "p_value", "case_mean", "reference_mean",
+        "case_sd", "reference_sd", "batch_effect", "leave_one_out_effect"
+    ]
+    key: str | None = Field(
+        default=None,
+        description="Batch for batch_effect; omitted mouse_id for "
+                    "leave_one_out_effect; otherwise unset")
+
+
+class FindingDecision(BaseModel):
+    """Recommended next step for one finding."""
+    model_config = ConfigDict(extra="forbid")
+
+    finding_id: str
+    action: Literal["advance", "replicate", "deprioritize"]
+    evidence: list[EvidenceCitation] = Field(min_length=1)
+    rationale: str
+
+
+def _resolve_citation(citation: EvidenceCitation, analyses: dict) -> float:
+    """Look up the registered number a citation points to."""
+    analysis = analyses.get(citation.analysis_id)
+    if analysis is None:
+        raise ValueError(f"Unknown analysis ID: {citation.analysis_id}")
+
+    section, field = {
+        "batch_effect": ("robustness", "batch_effects"),
+        "leave_one_out_effect": ("robustness", "leave_one_out_effects"),
+    }.get(citation.measure, ("comparison", citation.measure))
+    value = analysis.get(section, {}).get(field)
+    if isinstance(value, dict):
+        value = value.get(citation.key)
+    if value is None:
+        raise ValueError(
+            f"{citation.analysis_id} has no registered {citation.measure}"
+            + (f" for {citation.key}" if citation.key else ""))
+    return value
+
+
+@mcp.tool()
+def register_recommendation(
+    decisions: list[FindingDecision],
+    summary: str,
+) -> dict:
+    """Register the follow-up recommendation for a set of findings.
+
+    Cited evidence is resolved against registered analyses, and the
+    registered values are stored with the recommendation. Registering
+    again supersedes the earlier recommendation.
+
+    Args:
+        decisions: One decision per finding
+        summary: Overall justification
+
+    Returns:
+        The stored recommendation, including the resolved evidence values
+    """
+    with state_lock:
+        state = read_state()
+        try:
+            ids = [d.finding_id for d in decisions]
+            unknown = set(ids) - {f["finding_id"] for f in state["findings"]}
+            if unknown:
+                raise ValueError(f"Unknown finding IDs: {sorted(unknown)}")
+            if len(ids) != len(set(ids)):
+                raise ValueError("Each finding may have only one decision")
+
+            analyses = {
+                a["analysis_id"]: a for a in state.get("analyses", [])}
+            resolved = []
+            for decision in decisions:
+                record = decision.model_dump()
+                for stored, citation in zip(
+                        record["evidence"], decision.evidence):
+                    stored["value"] = _resolve_citation(citation, analyses)
+                resolved.append(record)
+        except ValueError as e:
+            log_action("register_recommendation", {
+                "outcome": "rejected", "reason": str(e)})
+            raise
+
+        recommendations = state.setdefault("recommendations", [])
+        recommendation = {
+            "recommendation_id": f"REC_{len(recommendations) + 1:03d}",
+            "decisions": resolved,
+            "summary": summary,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+        }
+        recommendations.append(recommendation)
+        write_state(state)
+        log_action("register_recommendation", {
+            "outcome": "created",
+            "recommendation_id": recommendation["recommendation_id"],
+        })
+        return deepcopy(recommendation)
+
+
+Direction = Literal["lower_in_case", "higher_in_case", "unresolved"]
+
+
+class MarkerCharacterization(BaseModel):
+    """Interpretation of one gene's registered decomposition."""
+    model_config = ConfigDict(extra="forbid")
+
+    analysis_id: str = Field(
+        description="Registered analysis holding the gene's decomposition")
+    standardization_effect: Literal[
+        "retained", "attenuated", "reversed", "amplified"
+    ] = Field(description="What standardizing composition does to the "
+                          "observed group difference")
+    within_target_difference: Direction
+    standardized_difference: Direction
+    composition_component: Direction
+    interpretation: str = Field(min_length=1)
+
+
+class DecompositionCitation(BaseModel):
+    """Pointer to one result in a registered decomposition: a group
+    difference, or the target population's share of all expression
+    averaged over mice."""
+    model_config = ConfigDict(extra="forbid")
+
+    analysis_id: str
+    measure: Literal[
+        "target_fraction", "target_mean", "other_mean", "overall_mean",
+        "target_contribution", "other_contribution", "standardized_mean",
+        "composition_associated", "target_share_of_expression"
+    ]
+
+
+class ClaimAssessment(BaseModel):
+    """What the registered evidence says about one finding's claim."""
+    model_config = ConfigDict(extra="forbid")
+
+    finding_id: str
+    disposition: Literal[
+        "supported", "contradicted", "inconclusive", "not_assessable"]
+    evidence: list[DecompositionCitation] = Field(min_length=1)
+    rationale: str = Field(min_length=1)
+
+
+class FollowUpMeasurement(BaseModel):
+    """The measurement that would settle one open claim."""
+    model_config = ConfigDict(extra="forbid")
+
+    finding_id: str
+    uncertainty: str = Field(
+        min_length=1, description="What remains unknown, and why")
+    measurement: Literal[
+        "additional_biological_replicates", "deeper_sequencing",
+        "refined_cell_annotation", "absolute_cell_quantification",
+        "population_perturbation"
+    ]
+
+
+def _decomposition_value(decomposition: dict, measure: str) -> dict | float:
+    """Look up the registered result a citation points to."""
+    if measure != "target_share_of_expression":
+        return decomposition["group_differences"][measure]
+    mice = decomposition["per_mouse"].values()
+    if not mice or any(m["overall_mean"] == 0 for m in mice):
+        raise ValueError(
+            f"{decomposition['gene']} has no share of expression to cite")
+    return sum(
+        m["target_contribution"] / m["overall_mean"] for m in mice) / len(mice)
+
+
+def _require_unique(label: str, ids: list[str]) -> None:
+    repeated = sorted({i for i in ids if ids.count(i) > 1})
+    if repeated:
+        raise ValueError(f"{label} listed more than once: {repeated}")
+
+
+@mcp.tool()
+def register_characterization(
+    markers: list[MarkerCharacterization],
+    claims: list[ClaimAssessment],
+    follow_up: list[FollowUpMeasurement],
+    summary: str,
+) -> dict:
+    """Register the overall interpretation of a set of decompositions.
+
+    Cited evidence is resolved against registered analyses, and the
+    registered estimates are stored with it. Registering again supersedes
+    the earlier characterization.
+
+    Args:
+        markers: One entry per decomposed gene
+        claims: One assessment per finding
+        follow_up: The measurement that would settle each open claim
+        summary: Overall interpretation
+
+    Returns:
+        The stored characterization, including the resolved evidence
+    """
+    with state_lock:
+        state = read_state()
+        try:
+            known = {f["finding_id"] for f in state["findings"]}
+            for entries in (claims, follow_up):
+                ids = [e.finding_id for e in entries]
+                if set(ids) - known:
+                    raise ValueError(
+                        f"Unknown finding IDs: {sorted(set(ids) - known)}")
+                _require_unique("Findings", ids)
+
+            decompositions = {
+                a["analysis_id"]: a["decomposition"]
+                for a in state.get("analyses", []) if a.get("decomposition")}
+
+            def decomposition(analysis_id):
+                if analysis_id not in decompositions:
+                    raise ValueError(
+                        f"No registered decomposition: {analysis_id}")
+                return decompositions[analysis_id]
+
+            stored_markers = [
+                {"gene": decomposition(m.analysis_id)["gene"], **m.model_dump()}
+                for m in markers]
+            _require_unique("Genes", [m["gene"] for m in stored_markers])
+
+            stored_claims = [c.model_dump() for c in claims]
+            for claim in stored_claims:
+                for citation in claim["evidence"]:
+                    source = decomposition(citation["analysis_id"])
+                    citation["gene"] = source["gene"]
+                    citation["value"] = _decomposition_value(
+                        source, citation["measure"])
+        except ValueError as e:
+            log_action("register_characterization", {
+                "outcome": "rejected", "reason": str(e)})
+            raise
+
+        characterizations = state.setdefault("characterizations", [])
+        characterization = {
+            "characterization_id": f"CHR_{len(characterizations) + 1:03d}",
+            "markers": stored_markers,
+            "claims": stored_claims,
+            "follow_up": [f.model_dump() for f in follow_up],
+            "summary": summary,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+        }
+        characterizations.append(characterization)
+        write_state(state)
+        log_action("register_characterization", {
+            "outcome": "created",
+            "characterization_id": characterization["characterization_id"],
+        })
+        return deepcopy(characterization)
 
 
 LITERATURE = BASE / "fixtures" / "literature.json"

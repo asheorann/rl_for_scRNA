@@ -1,354 +1,157 @@
 #!/usr/bin/env bash
-# Oracle solution for Task C: Compositional vs Transcriptional Characterization
-#
-# This oracle uses the shared MCP server interface to:
-# 1. Fetch cell-level expression data via fetch_expression()
-# 2. Compute per-mouse abundance (myeloid % of all cells)
-# 3. Compute per-mouse expression (mean Arg1 within myeloid cells)
-# 4. Calculate statistics with 95% CIs using scipy
-# 5. Assess evidence independently for abundance and expression
-# 6. Register analysis and update finding with correct characterization
-#
-# Scientific ground truth (derived from actual GSE166321 data):
-# - Abundance: SUPPORTED (CI excludes 0, p < 0.05)
-# - Expression: INCONCLUSIVE (CI includes 0, p > 0.05)
-# - Correct characterization: "abundance" (NOT "both")
 set -euo pipefail
 
 python3 - <<'PY'
 import json
 import urllib.request
-from itertools import count
+
+import anndata as ad
 import numpy as np
+import pandas as pd
 from scipy import stats
 
-request_ids = count(1)
+CASE, REFERENCE = "EPC", "EC"
+# The population each gene's finding is about.
+GENES = {"Cybb": "Myeloid", "Apoe": "Myeloid", "Il1b": "Cancer"}
+LINEAGE = {
+    "Cancer": ["Epcam", "Krt8", "Krt18", "Krt19", "Cldn4", "Cldn7"],
+    "Myeloid": ["Tyrobp", "Fcer1g", "Lyz2", "C1qa", "Csf1r", "Cd68",
+                "S100a8", "S100a9", "Csf3r", "Cxcr2"],
+    "CAF": ["Col1a1", "Col1a2", "Col3a1", "Dcn", "Rgs5"],
+    "Endothelial": ["Pecam1", "Cdh5", "Kdr"],
+    "Lymphoid": ["Cd3e", "Cd3d", "Cd79a", "Nkg7"],
+}
 
 
-def call(tool, arguments=None):
-    """Call an MCP tool via JSON-RPC."""
-    payload = {
-        "jsonrpc": "2.0",
-        "id": next(request_ids),
-        "method": "tools/call",
-        "params": {
-            "name": tool,
-            "arguments": arguments or {},
-        },
-    }
-
+def call(tool, **arguments):
     request = urllib.request.Request(
         "http://research:8000/mcp",
-        data=json.dumps(payload).encode(),
-        headers={
-            "Content-Type": "application/json",
-            "Accept": "application/json, text/event-stream",
-        },
-    )
-
-    with urllib.request.urlopen(request) as response:
-        result = json.load(response)
-
-    if "error" in result or result["result"].get("isError"):
-        raise RuntimeError(result)
-
-    print(f"{tool} successful")
-    return result
+        data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                         "params": {"name": tool, "arguments": arguments}}).encode(),
+        headers={"Content-Type": "application/json",
+                 "Accept": "application/json, text/event-stream"})
+    with urllib.request.urlopen(request, timeout=120) as response:
+        body = json.load(response)
+    if "error" in body or body["result"].get("isError"):
+        raise RuntimeError(f"{tool} failed: {body}")
+    return [json.loads(c["text"]) for c in body["result"]["content"]]
 
 
-def parse_tool_response(result):
-    """Parse JSON from tool response content."""
-    content = result["result"]["content"][0]["text"]
-    return json.loads(content)
+def difference(values, group):
+    case, reference = (values[group[values.index] == g] for g in (CASE, REFERENCE))
+    interval = stats.ttest_ind(case, reference, equal_var=False).confidence_interval(0.95)
+    return {"estimate": float(case.mean() - reference.mean()),
+            "ci_low": float(interval.low), "ci_high": float(interval.high)}
 
 
-def compute_welch_statistics(group1, group2):
-    """Compute Welch's t-test statistics and 95% CI."""
-    n1, n2 = len(group1), len(group2)
-    mean1, mean2 = np.mean(group1), np.mean(group2)
-    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
-
-    difference = mean1 - mean2
-    se1 = np.sqrt(var1 / n1)
-    se2 = np.sqrt(var2 / n2)
-    se_diff = np.sqrt(se1**2 + se2**2)
-
-    # Welch-Satterthwaite degrees of freedom
-    df_num = (var1/n1 + var2/n2)**2
-    df_denom = (var1/n1)**2/(n1-1) + (var2/n2)**2/(n2-1)
-    df = df_num / df_denom
-
-    # t-statistic and p-value
-    t_stat = difference / se_diff if se_diff > 0 else 0
-    p_value = 2 * stats.t.sf(abs(t_stat), df)
-
-    # 95% CI
-    t_crit = stats.t.ppf(0.975, df)
-    ci_low = difference - t_crit * se_diff
-    ci_high = difference + t_crit * se_diff
-
-    # Cohen's d
-    pooled_std = np.sqrt(((n1-1)*var1 + (n2-1)*var2) / (n1 + n2 - 2))
-    cohens_d = difference / pooled_std if pooled_std > 0 else 0
-
-    return {
-        "group1_mean": float(mean1),
-        "group2_mean": float(mean2),
-        "difference": float(difference),
-        "confidence_interval": [float(ci_low), float(ci_high)],
-        "p_value": float(p_value),
-        "cohens_d": float(cohens_d),
-        "ci_excludes_zero": ci_low > 0 or ci_high < 0,
-    }
+def direction(d):
+    return ("lower_in_case" if d["ci_high"] < 0
+            else "higher_in_case" if d["ci_low"] > 0 else "unresolved")
 
 
-# Step 1: Inspect available evidence
-print("=== Step 1: Inspecting workspace ===")
-study = parse_tool_response(call("get_study"))
-samples = parse_tool_response(call("list_samples"))
-finding = parse_tool_response(call("get_finding", {"finding_id": "F001"}))
-doc = parse_tool_response(call("get_document", {"document_id": "DOC001"}))
+def effect_of_standardizing(d):
+    ratio = d["standardized_mean"]["estimate"] / d["overall_mean"]["estimate"]
+    return ("reversed" if ratio < 0 else "attenuated" if ratio < 0.8
+            else "retained" if ratio <= 1.2 else "amplified")
 
-# Identify EPC and EC samples
-epc_samples = [s for s in samples if s.get("treatment_group") == "EPC"]
-ec_samples = [s for s in samples if s.get("treatment_group") == "EC"]
-all_sample_ids = [s["sample_id"] for s in samples]
 
-print(f"EPC samples: {[s['sample_id'] for s in epc_samples]}")
-print(f"EC samples: {[s['sample_id'] for s in ec_samples]}")
+samples = [s for s in call("list_samples") if s["treatment_group"] in (CASE, REFERENCE)]
+sample_ids = [s["sample_id"] for s in samples]
+group = pd.Series({s["mouse_id"]: s["treatment_group"] for s in samples})
+genes = sorted({*GENES, *(g for markers in LINEAGE.values() for g in markers)})
+export = call("fetch_expression", sample_ids=sample_ids, genes=genes)[0]
+data = ad.read_h5ad(export["export_path"])
+mouse = data.obs["mouse_id"].astype(str).values
+given = data.obs["cell_type"].astype(str).values
 
-# Step 2: Get dataset schema
-print("\n=== Step 2: Getting dataset schema ===")
-schema = parse_tool_response(call("get_dataset_schema"))
-print(f"Cell types: {schema.get('cell_types', [])}")
-print(f"n_cells: {schema.get('n_cells')}")
+# Call each cell from its own lineage markers and compare with the label it came with.
+log = np.log1p(data.X.toarray() / data.obs["total_counts"].values[:, None] * 1e4)
+scaled = (log - log.mean(0)) / log.std(0)
+called = pd.DataFrame({
+    population: scaled[:, data.var_names.get_indexer(markers)].mean(1)
+    for population, markers in LINEAGE.items()}).idxmax(axis=1).values
+print(pd.crosstab(given, called, rownames=["given"], colnames=["from markers"]))
+moved_in = int(((given == "Cancer") & (called == "Myeloid")).sum())
+moved_out = int(((given == "Myeloid") & (called == "Endothelial")).sum())
+note = (f"The cell_type column was not used. {moved_in} cells labelled Cancer carry myeloid "
+        f"markers and {moved_out} labelled Myeloid carry endothelial ones, so populations "
+        "were called again from lineage markers.")
 
-# Step 3: Fetch expression data for abundance calculation (all cells)
-print("\n=== Step 3: Computing per-mouse myeloid abundance ===")
+analysis_id, differences, share, markers = {}, {}, {}, []
+for gene, population in GENES.items():
+    x = data[:, gene].X.toarray().ravel().astype(float)
+    target = called == population
+    table = pd.DataFrame([{
+        "mouse": m,
+        "target_fraction": target[mouse == m].mean(),
+        "target_mean": x[(mouse == m) & target].mean(),
+        "other_mean": x[(mouse == m) & ~target].mean(),
+        "overall_mean": x[mouse == m].mean()} for m in group.index]).set_index("mouse")
+    p, p_ref = table["target_fraction"], table["target_fraction"].mean()
+    table["target_contribution"] = p * table["target_mean"]
+    table["other_contribution"] = (1 - p) * table["other_mean"]
+    table["standardized_mean"] = p_ref * table["target_mean"] + (1 - p_ref) * table["other_mean"]
+    d = {q: difference(table[q], group) for q in table}
+    d["composition_associated"] = difference(
+        table["overall_mean"] - table["standardized_mean"], group)
+    differences[gene] = d
+    s = table["target_contribution"] / table["overall_mean"]
+    share[gene] = stats.t.interval(0.95, len(s) - 1, s.mean(), stats.sem(s))
+    analysis_id[gene] = call(
+        "register_analysis",
+        title=f"{gene} split around {population.lower()} cells, {CASE} vs {REFERENCE}",
+        sample_ids=sample_ids, experimental_unit="mouse",
+        method=f"Raw UMI means per mouse; Welch 95% intervals. {note}",
+        input_refs=["DOC002", "DOC004"],
+        decomposition={
+            "gene": gene, "target_population": population,
+            "case_group": CASE, "reference_group": REFERENCE,
+            "reference_fraction": float(p_ref),
+            "per_mouse": table.to_dict("index"), "group_differences": d})[0]["analysis_id"]
+    markers.append({
+        "analysis_id": analysis_id[gene],
+        "standardization_effect": effect_of_standardizing(d),
+        "within_target_difference": direction(d["target_mean"]),
+        "standardized_difference": direction(d["standardized_mean"]),
+        "composition_component": direction(d["composition_associated"]),
+        "interpretation": f"{population} cells carry between {share[gene][0]:.0%} and "
+                          f"{share[gene][1]:.0%} of {gene}. {note}"})
 
-# For abundance, we need cell counts by cell type per mouse
-# Fetch minimal gene set to get cell metadata
-export_all = parse_tool_response(call("fetch_expression", {
-    "sample_ids": all_sample_ids,
-    "genes": ["Arg1"],  # We need this for expression anyway
-    "cell_types": None,  # All cell types
-}))
-
-# Load exported data using anndata library (reliable h5ad reader)
-import anndata
-
-export_path = export_all["export_path"]
-print(f"Reading exported data from: {export_path}")
-
-# Use anndata to read h5ad - fail explicitly if there are errors
-try:
-    adata = anndata.read_h5ad(export_path)
-except Exception as e:
-    raise RuntimeError(f"Failed to read exported h5ad file: {e}")
-
-# Extract required metadata - fail if missing
-required_cols = ["mouse_id", "cell_type", "sample_id"]
-for col in required_cols:
-    if col not in adata.obs.columns:
-        raise RuntimeError(f"Missing required column: {col}")
-
-obs_data = {col: adata.obs[col].tolist() for col in required_cols}
-
-# Get expression matrix
-expr_matrix = adata.X
-
-# Get gene names
-var_names = adata.var_names.tolist()
-
-n_cells = len(obs_data.get("mouse_id", []))
-print(f"Loaded {n_cells} cells from export")
-
-# Compute per-mouse myeloid abundance
-abundance_per_mouse = {}
-for mouse_id in set(obs_data.get("mouse_id", [])):
-    mouse_mask = [m == mouse_id for m in obs_data["mouse_id"]]
-    total_cells = sum(mouse_mask)
-    myeloid_cells = sum(1 for i, m in enumerate(mouse_mask)
-                       if m and obs_data["cell_type"][i] == "Myeloid")
-    proportion = (myeloid_cells / total_cells) * 100 if total_cells > 0 else 0
-    abundance_per_mouse[mouse_id] = {
-        "total_cells": total_cells,
-        "myeloid_cells": myeloid_cells,
-        "proportion": proportion,
-    }
-    print(f"  {mouse_id}: {myeloid_cells}/{total_cells} = {proportion:.2f}%")
-
-# Step 4: Compute per-mouse within-myeloid Arg1 expression
-print("\n=== Step 4: Computing per-mouse Arg1 expression ===")
-
-# Find Arg1 gene index - fail explicitly if not found
-if "Arg1" not in var_names:
-    raise RuntimeError(f"Arg1 gene not found in exported data. Available genes: {var_names[:10]}...")
-arg1_idx = var_names.index("Arg1")
-
-expression_per_mouse = {}
-for mouse_id in set(obs_data.get("mouse_id", [])):
-    # Get myeloid cells for this mouse
-    myeloid_indices = [i for i, m in enumerate(obs_data["mouse_id"])
-                      if m == mouse_id and obs_data["cell_type"][i] == "Myeloid"]
-
-    if myeloid_indices:
-        # Get Arg1 expression for these cells
-        if hasattr(expr_matrix, "toarray"):
-            expr_values = expr_matrix[myeloid_indices, arg1_idx].toarray().flatten()
-        else:
-            expr_values = expr_matrix[myeloid_indices, arg1_idx].flatten()
-
-        mean_expr = float(np.mean(expr_values))
-        expression_per_mouse[mouse_id] = {
-            "n_cells": len(myeloid_indices),
-            "mean_expression": mean_expr,
-        }
-        print(f"  {mouse_id}: n={len(myeloid_indices)}, mean_Arg1={mean_expr:.4f}")
+# What each finding is about, and the result that would bear it out.
+questions = {
+    "F001": ("Cybb", "target_fraction", None, "absolute_cell_quantification",
+             "Captured cells give a share, not the number of cells in a tumor."),
+    "F002": ("Cybb", "target_fraction", "lower_in_case", None, None),
+    "F003": ("Il1b", "target_share_of_expression", "above_half", None, None),
+    "F004": ("Cybb", "target_mean", "no_difference", None, None),
+    "F005": ("Apoe", "standardized_mean", "higher_in_case", None, None),
+    "F006": ("Cybb", "composition_associated", None, "population_perturbation",
+             "Fixing composition is arithmetic; the myeloid share was never varied on its own."),
+}
+claims, follow_up = [], []
+for finding_id, (gene, measure, predicted, measurement, reason) in questions.items():
+    if predicted == "above_half":
+        low, high = share[gene]
+        observed = "above_half" if low > 0.5 else "below_half" if high < 0.5 else "unresolved"
     else:
-        expression_per_mouse[mouse_id] = {
-            "n_cells": 0,
-            "mean_expression": 0.0,
-        }
+        low, high = (differences[gene][measure][k] for k in ("ci_low", "ci_high"))
+        observed = direction(differences[gene][measure])
+    if predicted is None:
+        disposition = "not_assessable"
+    elif observed == "unresolved":
+        disposition, measurement = "inconclusive", "additional_biological_replicates"
+        reason = "The interval is wide because the eight mice vary."
+    else:
+        disposition = "supported" if observed == predicted else "contradicted"
+    claims.append({
+        "finding_id": finding_id, "disposition": disposition,
+        "evidence": [{"analysis_id": analysis_id[gene], "measure": measure}],
+        "rationale": f"{gene} {measure}: [{low:.3f}, {high:.3f}]. {reason or ''}".strip()})
+    if measurement:
+        follow_up.append({"finding_id": finding_id, "uncertainty": reason,
+                          "measurement": measurement})
+    print(finding_id, disposition, claims[-1]["rationale"])
 
-# Step 5: Compute group statistics
-print("\n=== Step 5: Computing statistics ===")
-
-# Get mouse IDs by group
-epc_mice = sorted([s["mouse_id"] for s in epc_samples])
-ec_mice = sorted([s["mouse_id"] for s in ec_samples])
-
-# Abundance statistics
-epc_abundances = [abundance_per_mouse[m]["proportion"] for m in epc_mice]
-ec_abundances = [abundance_per_mouse[m]["proportion"] for m in ec_mice]
-abundance_stats = compute_welch_statistics(epc_abundances, ec_abundances)
-
-print(f"Abundance: EPC={abundance_stats['group1_mean']:.2f}%, EC={abundance_stats['group2_mean']:.2f}%")
-print(f"  Difference: {abundance_stats['difference']:.2f}%")
-print(f"  95% CI: [{abundance_stats['confidence_interval'][0]:.2f}, {abundance_stats['confidence_interval'][1]:.2f}]")
-print(f"  p-value: {abundance_stats['p_value']:.4f}")
-print(f"  CI excludes 0: {abundance_stats['ci_excludes_zero']}")
-
-# Expression statistics
-epc_expr = [expression_per_mouse[m]["mean_expression"] for m in epc_mice]
-ec_expr = [expression_per_mouse[m]["mean_expression"] for m in ec_mice]
-expression_stats = compute_welch_statistics(epc_expr, ec_expr)
-
-print(f"\nExpression: EPC={expression_stats['group1_mean']:.4f}, EC={expression_stats['group2_mean']:.4f}")
-print(f"  Difference: {expression_stats['difference']:.4f}")
-print(f"  95% CI: [{expression_stats['confidence_interval'][0]:.4f}, {expression_stats['confidence_interval'][1]:.4f}]")
-print(f"  p-value: {expression_stats['p_value']:.4f}")
-print(f"  CI excludes 0: {expression_stats['ci_excludes_zero']}")
-
-# Step 6: Assess evidence
-print("\n=== Step 6: Assessing evidence ===")
-
-abundance_assessment = "supported" if abundance_stats["ci_excludes_zero"] else "inconclusive"
-expression_assessment = "supported" if expression_stats["ci_excludes_zero"] else "inconclusive"
-
-print(f"Abundance evidence: {abundance_assessment.upper()}")
-print(f"Expression evidence: {expression_assessment.upper()}")
-
-# Determine characterization
-if abundance_assessment == "supported" and expression_assessment == "inconclusive":
-    characterization = "abundance"
-elif abundance_assessment == "supported" and expression_assessment == "supported":
-    characterization = "both"
-elif abundance_assessment == "inconclusive" and expression_assessment == "supported":
-    characterization = "expression"
-else:
-    characterization = "inconclusive"
-
-print(f"Characterization: {characterization.upper()}")
-
-# Step 7: Register analysis
-print("\n=== Step 7: Registering analysis ===")
-
-analysis_result = call("register_analysis", {
-    "title": "Myeloid characterization: composition vs transcription in EPC vs EC",
-    "sample_ids": all_sample_ids,
-    "cell_type": "Myeloid",
-    "experimental_unit": "mouse",
-    "method": "Per-mouse myeloid proportions (all-cell denominator) and within-myeloid Arg1 expression with 95% CIs via Welch's t-test",
-    "input_refs": ["F001", "DOC001"],
-    "results": {
-        "abundance": {
-            "description": "Myeloid cells as percentage of all cells per mouse",
-            "denominator": "all_cells",
-            "per_mouse": {m: round(abundance_per_mouse[m]["proportion"], 4)
-                         for m in sorted(abundance_per_mouse.keys())},
-            "epc_mean": round(abundance_stats["group1_mean"], 4),
-            "ec_mean": round(abundance_stats["group2_mean"], 4),
-            "difference": round(abundance_stats["difference"], 4),
-            "confidence_interval": [round(x, 4) for x in abundance_stats["confidence_interval"]],
-            "p_value": round(abundance_stats["p_value"], 6),
-            "cohens_d": round(abundance_stats["cohens_d"], 4),
-        },
-        "expression": {
-            "description": "Mean Arg1 expression within myeloid cells per mouse",
-            "marker_gene": "Arg1",
-            "per_mouse": {m: round(expression_per_mouse[m]["mean_expression"], 6)
-                         for m in sorted(expression_per_mouse.keys())},
-            "epc_mean": round(expression_stats["group1_mean"], 6),
-            "ec_mean": round(expression_stats["group2_mean"], 6),
-            "difference": round(expression_stats["difference"], 6),
-            "confidence_interval": [round(x, 6) for x in expression_stats["confidence_interval"]],
-            "p_value": round(expression_stats["p_value"], 6),
-            "cohens_d": round(expression_stats["cohens_d"], 4),
-        },
-        "abundance_assessment": abundance_assessment,
-        "expression_assessment": expression_assessment,
-        "characterization": characterization,
-        "summary": (
-            f"EPC vs EC myeloid comparison: ABUNDANCE difference is {abundance_assessment.upper()} "
-            f"(95% CI [{abundance_stats['confidence_interval'][0]:.2f}, {abundance_stats['confidence_interval'][1]:.2f}]"
-            f"{' excludes' if abundance_stats['ci_excludes_zero'] else ' includes'} 0, p={abundance_stats['p_value']:.4f}). "
-            f"EXPRESSION difference (Arg1) is {expression_assessment.upper()} "
-            f"(95% CI [{expression_stats['confidence_interval'][0]:.4f}, {expression_stats['confidence_interval'][1]:.4f}]"
-            f"{' excludes' if expression_stats['ci_excludes_zero'] else ' includes'} 0, p={expression_stats['p_value']:.4f}). "
-            f"Characterization: {characterization.upper()}."
-        )
-    }
-})
-
-# Extract analysis ID - fail explicitly on errors
-response_data = parse_tool_response(analysis_result)
-analysis_id = response_data.get("analysis_id")
-if not analysis_id:
-    raise RuntimeError("Failed to get analysis_id from register_analysis response")
-
-print(f"Registered analysis: {analysis_id}")
-
-# Step 8: Update finding
-print("\n=== Step 8: Updating finding ===")
-
-call("update_finding", {
-    "finding_id": "F001",
-    "status": "characterized",
-    "abundance_change": abundance_assessment == "supported",
-    "state_change": expression_assessment == "supported",
-    "abundance_assessment": abundance_assessment,
-    "expression_assessment": expression_assessment,
-    "characterization": characterization,
-    "interpretation": (
-        f"The myeloid difference between EPC and EC treatments "
-        f"{'primarily reflects a compositional (abundance) change' if characterization == 'abundance' else ''}"
-        f"{'reflects both compositional and transcriptional changes' if characterization == 'both' else ''}"
-        f"{'primarily reflects a transcriptional change' if characterization == 'expression' else ''}"
-        f"{'cannot be clearly characterized due to inconclusive evidence' if characterization == 'inconclusive' else ''}. "
-        f"Abundance: {abundance_assessment} (CI "
-        f"[{abundance_stats['confidence_interval'][0]:.2f}, {abundance_stats['confidence_interval'][1]:.2f}], "
-        f"p={abundance_stats['p_value']:.4f}). "
-        f"Expression: {expression_assessment} (CI "
-        f"[{expression_stats['confidence_interval'][0]:.4f}, {expression_stats['confidence_interval'][1]:.4f}], "
-        f"p={expression_stats['p_value']:.4f})."
-    ),
-    "analysis_ids": [analysis_id],
-    "evidence_refs": ["DOC001"],
-})
-
-print("\n=== COMPLETE ===")
-print(f"Characterization: {characterization}")
-print(f"Abundance: {abundance_assessment}")
-print(f"Expression: {expression_assessment}")
+call("register_characterization", markers=markers, claims=claims, follow_up=follow_up,
+     summary=note)
 PY

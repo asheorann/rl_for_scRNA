@@ -1,0 +1,12 @@
+from markers   CAF  Cancer  Endothelial  Lymphoid  Myeloid
+given                                                     
+CAF           1812       5           79        79      261
+Cancer         632   11749          556      3700     5501
+Lymphoid         1       0            8       366       18
+Myeloid         28       2          676        77     3506
+F001 not_assessable Cybb target_fraction: [-0.148, 0.036]. Captured cells give a share, not the number of cells in a tumor.
+F002 inconclusive Cybb target_fraction: [-0.148, 0.036]. The interval is wide because the eight mice vary.
+F003 contradicted Il1b target_share_of_expression: [0.029, 0.058].
+F004 contradicted Cybb target_mean: [-0.283, -0.043].
+F005 inconclusive Apoe standardized_mean: [-29.983, 29.546]. The interval is wide because the eight mice vary.
+F006 not_assessable Cybb composition_associated: [-0.130, 0.039]. Fixing composition is arithmetic; the myeloid share was never varied on its own.

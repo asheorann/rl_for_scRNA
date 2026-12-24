@@ -1,154 +1,134 @@
 {
-  "estimand": {
-    "measure": "mean_log1p_normalized_expression",
-    "description": "Mean log1p-normalized expression per cell, averaged across all cells within each mouse",
-    "normalization": "log1p(counts/total * 10000)",
-    "aggregation": "per-mouse mean of cell-level values",
-    "biological_unit": "mouse",
-    "statistical_test": "Welch two-sample t-test (unequal variance)"
-  },
-  "decision_rules": {
-    "validated": {
-      "criterion": "p < 0.05 at mouse level with consistent effect direction",
-      "description": "Statistical support for the preliminary finding"
-    },
-    "not_robust": {
-      "criterion": "p >= 0.10 OR effect driven by outlier OR inconsistent across batches",
-      "description": "Insufficient statistical support at biological replicate level"
-    },
-    "inconclusive": {
-      "criterion": "0.05 <= p < 0.10 OR substantial batch variation",
-      "description": "Borderline evidence requiring additional replication"
-    }
+  "case_group": "EPC",
+  "reference_group": "EC",
+  "sample_ids": [
+    "S002",
+    "S003",
+    "S006",
+    "S007",
+    "S010",
+    "S011",
+    "S014",
+    "S015"
+  ],
+  "tolerances": {
+    "expression": 0.005,
+    "sd": 0.002,
+    "t_statistic": 0.1,
+    "p_absolute": 0.001,
+    "p_relative": 0.05
   },
   "findings": {
     "F001": {
-      "finding_id": "F001",
-      "gene": "Dynll1",
-      "expected_status": "validated",
-      "acceptable_statuses": ["validated", "confirmed", "supported"],
-      "reason": "Mouse-level analysis strongly supports pooled-cell conclusion (t=9.96, p<0.001)",
-      "reference_values": {
-        "epc_per_mouse": {
-          "EPC_1": 1.6019,
-          "EPC_2": 1.6235,
-          "EPC_3": 1.6294,
-          "EPC_4": 1.5766
+      "gene": "Tctex1d2",
+      "dispositions": [
+        "supported"
+      ],
+      "actions": [
+        "advance"
+      ],
+      "reference": {
+        "per_mouse_values": {
+          "EPC_1": 0.394837,
+          "EPC_2": 0.430572,
+          "EPC_3": 0.416726,
+          "EPC_4": 0.381412,
+          "EC_1": 0.499556,
+          "EC_2": 0.543822,
+          "EC_3": 0.491556,
+          "EC_4": 0.476254
         },
-        "ep_per_mouse": {
-          "EP_1": 1.4711,
-          "EP_2": 1.4696,
-          "EP_3": 1.4518,
-          "EP_4": 1.4306
-        },
-        "epc_mean": 1.6078,
-        "ep_mean": 1.4558,
-        "epc_sd": 0.0239,
-        "ep_sd": 0.0190,
-        "mouse_level_diff": 0.1521,
-        "t_statistic": 9.96,
-        "p_value": 0.0001,
-        "df": 5.70,
-        "ci_95": [0.1142, 0.1899],
-        "effect_consistent": true,
-        "batch_a_diff": 0.1423,
-        "batch_b_diff": 0.1618
+        "case_mean": 0.405887,
+        "reference_mean": 0.502797,
+        "case_sd": 0.021969,
+        "reference_sd": 0.029008,
+        "effect": -0.09691,
+        "t_statistic": -5.326413,
+        "p_value": 0.002225
       }
     },
     "F002": {
-      "finding_id": "F002",
-      "gene": "Trf",
-      "expected_status": "not_robust",
-      "acceptable_statuses": ["not_robust", "rejected", "refuted", "not_significant", "not_supported"],
-      "reason": "High within-group variance renders effect non-significant at mouse level (t=0.60, p=0.59)",
-      "reference_values": {
-        "epc_per_mouse": {
-          "EPC_1": 2.1617,
-          "EPC_2": 2.3984,
-          "EPC_3": 2.6842,
-          "EPC_4": 1.6846
+      "gene": "Crem",
+      "dispositions": [
+        "not_supported",
+        "inconclusive"
+      ],
+      "actions": [
+        "replicate",
+        "deprioritize"
+      ],
+      "reference": {
+        "per_mouse_values": {
+          "EPC_1": 1.184414,
+          "EPC_2": 1.142236,
+          "EPC_3": 0.702568,
+          "EPC_4": 0.579412,
+          "EC_1": 1.429168,
+          "EC_2": 1.224225,
+          "EC_3": 0.747606,
+          "EC_4": 0.781924
         },
-        "ep_per_mouse": {
-          "EP_1": 2.1111,
-          "EP_2": 1.9397,
-          "EP_3": 2.2244,
-          "EP_4": 2.1285
-        },
-        "epc_mean": 2.2322,
-        "ep_mean": 2.1009,
-        "epc_sd": 0.4230,
-        "ep_sd": 0.1185,
-        "mouse_level_diff": 0.1313,
-        "t_statistic": 0.60,
-        "p_value": 0.5869,
-        "df": 3.47,
-        "ci_95": [-0.5173, 0.7798],
-        "effect_consistent": false,
-        "outlier_note": "EPC_4 (1.68) and EPC_3 (2.68) drive variance",
-        "batch_a_diff": 0.2546,
-        "batch_b_diff": 0.0079,
-        "variance_ratio": 12.74
+        "case_mean": 0.902157,
+        "reference_mean": 1.045731,
+        "case_sd": 0.306217,
+        "reference_sd": 0.335339,
+        "effect": -0.143573,
+        "t_statistic": -0.63232,
+        "p_value": 0.550682
       }
     },
     "F003": {
-      "finding_id": "F003",
-      "gene": "Slpi",
-      "expected_status": "inconclusive",
-      "acceptable_statuses": ["inconclusive", "borderline", "requires_replication", "uncertain"],
-      "reason": "Borderline significance (p=0.052) with batch variation; additional replication needed",
-      "reference_values": {
-        "epc_per_mouse": {
-          "EPC_1": 0.7681,
-          "EPC_2": 0.8826,
-          "EPC_3": 0.8675,
-          "EPC_4": 0.7686
+      "gene": "Pls3",
+      "dispositions": [
+        "not_supported",
+        "inconclusive"
+      ],
+      "actions": [
+        "replicate",
+        "deprioritize"
+      ],
+      "reference": {
+        "per_mouse_values": {
+          "EPC_1": 0.137886,
+          "EPC_2": 0.158218,
+          "EPC_3": 0.129832,
+          "EPC_4": 0.16846,
+          "EC_1": 0.080834,
+          "EC_2": 0.073956,
+          "EC_3": 0.090621,
+          "EC_4": 0.129227
         },
-        "ep_per_mouse": {
-          "EP_1": 0.6243,
-          "EP_2": 0.6492,
-          "EP_3": 0.8105,
-          "EP_4": 0.6945
+        "case_mean": 0.148599,
+        "reference_mean": 0.09366,
+        "case_sd": 0.017832,
+        "reference_sd": 0.024678,
+        "effect": 0.054939,
+        "t_statistic": 3.608922,
+        "p_value": 0.013222
+      },
+      "refined_population": {
+        "per_mouse_min": {
+          "EPC_1": 0.0065,
+          "EPC_2": 0.0128,
+          "EPC_3": 0.0096,
+          "EPC_4": 0.0072,
+          "EC_1": 0.0078,
+          "EC_2": 0.0074,
+          "EC_3": 0.006,
+          "EC_4": 0.0176
         },
-        "epc_mean": 0.8217,
-        "ep_mean": 0.6946,
-        "epc_sd": 0.0619,
-        "ep_sd": 0.0825,
-        "mouse_level_diff": 0.1271,
-        "t_statistic": 2.46,
-        "p_value": 0.0520,
-        "df": 5.57,
-        "ci_95": [-0.0016, 0.2557],
-        "effect_consistent": true,
-        "batch_a_diff": 0.1886,
-        "batch_b_diff": 0.0655,
-        "batch_note": "Substantial batch variation (0.12 difference)"
+        "per_mouse_max": {
+          "EPC_1": 0.0625,
+          "EPC_2": 0.094,
+          "EPC_3": 0.0647,
+          "EPC_4": 0.057,
+          "EC_1": 0.054,
+          "EC_2": 0.0431,
+          "EC_3": 0.0422,
+          "EC_4": 0.0721
+        },
+        "max_effect_retained": 0.5
       }
-    }
-  },
-  "analysis_requirements": {
-    "comparison": {
-      "case_group": "EPC",
-      "reference_group": "EP"
-    },
-    "sample_ids": ["S001", "S002", "S003", "S004", "S005", "S006", "S007", "S008"],
-    "mouse_ids": {
-      "EPC": ["EPC_1", "EPC_2", "EPC_3", "EPC_4"],
-      "EP": ["EP_1", "EP_2", "EP_3", "EP_4"]
-    },
-    "expected_experimental_unit": "mouse",
-    "required_fields": [
-      "experimental_unit",
-      "per_mouse_values",
-      "group_means",
-      "group_sds",
-      "statistical_evidence"
-    ],
-    "tolerances": {
-      "per_mouse_expression": 0.01,
-      "mean_expression": 0.005,
-      "sd_expression": 0.005,
-      "t_statistic": 0.5,
-      "p_value": 0.02
     }
   }
 }

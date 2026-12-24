@@ -6,14 +6,15 @@ artifacts = [
 
 [task]
 name = "asheorann/task_c"
-version = "1.0.0"
-description = "Characterize myeloid differences between EPC and EC treatments as compositional, transcriptional, or both"
+version = "4.2.0"
+description = "Take over a single-cell project and decide which of its preliminary findings hold up"
 authors = []
-keywords = ["single-cell", "myeloid", "compositional-analysis", "expression-analysis"]
+keywords = ["single-cell", "cell-annotation", "composition", "claim-assessment", "research-handover"]
 
 [metadata]
-scientific_question = "abundance_vs_expression_characterization"
+scientific_question = "do_conclusions_survive_checking_cell_identity"
 n_biological_replicates = 8
+n_preliminary_claims = 6
 
 [verifier]
 timeout_sec = 600.0
@@ -23,11 +24,11 @@ collect = []
 [verifier.env]
 
 [agent]
-timeout_sec = 900.0
+timeout_sec = 1800.0
 
 [environment]
 network_mode = "public"
-build_timeout_sec = 600.0
+build_timeout_sec = 1200.0
 os = "linux"
 
 [[environment.mcp_servers]]

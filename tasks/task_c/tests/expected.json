@@ -1,102 +1,427 @@
 {
-  "comparison": {
-    "case_group": "EPC",
-    "reference_group": "EC",
-    "cell_type": "Myeloid"
-  },
-  "reference_values": {
-    "abundance": {
-      "description": "Myeloid cells as percentage of all cells per mouse",
-      "denominator": "all_cells",
-      "per_mouse": {
-        "EPC_1": 15.9168,
-        "EPC_2": 10.3136,
-        "EPC_3": 9.2049,
-        "EPC_4": 12.1384,
-        "EC_1": 23.4106,
-        "EC_2": 20.3174,
-        "EC_3": 15.8,
-        "EC_4": 15.3754
-      },
-      "group_means": {
-        "EPC": 11.8934,
-        "EC": 18.7258
-      },
-      "difference": -6.8324,
-      "confidence_interval_95": [-12.8511, -0.8138],
-      "cohens_d": -1.9969,
-      "p_value": 0.032436,
-      "evidence_strength": "supported"
+  "case_group": "EPC",
+  "reference_group": "EC",
+  "sample_ids": [
+    "S001",
+    "S002",
+    "S003",
+    "S004",
+    "S005",
+    "S006",
+    "S007",
+    "S008"
+  ],
+  "overall_mean": {
+    "Apoe": {
+      "EC_1": 102.03765348,
+      "EC_2": 70.4929286,
+      "EC_3": 45.81533333,
+      "EC_4": 86.48228228,
+      "EPC_1": 69.59975178,
+      "EPC_2": 88.81129581,
+      "EPC_3": 65.54893617,
+      "EPC_4": 38.79371069
     },
-    "expression": {
-      "description": "Mean Arg1 expression within myeloid cells per mouse",
-      "marker_gene": "Arg1",
-      "normalization": "raw_counts_mean",
-      "per_mouse": {
-        "EPC_1": 0.365831,
-        "EPC_2": 0.298640,
-        "EPC_3": 0.363874,
-        "EPC_4": 0.389993,
-        "EC_1": 0.252392,
-        "EC_2": 0.451455,
-        "EC_3": 0.652028,
-        "EC_4": 0.456726
-      },
-      "group_means": {
-        "EPC": 0.354585,
-        "EC": 0.453150
-      },
-      "difference": -0.098565,
-      "confidence_interval_95": [-0.350678, 0.153548],
-      "cohens_d": -0.8307,
-      "p_value": 0.316890,
-      "evidence_strength": "inconclusive"
+    "Cybb": {
+      "EC_1": 0.43519782,
+      "EC_2": 0.33011383,
+      "EC_3": 0.30566667,
+      "EC_4": 0.32762763,
+      "EPC_1": 0.23084083,
+      "EPC_2": 0.30241783,
+      "EPC_3": 0.26293393,
+      "EPC_4": 0.19528302
+    },
+    "Il1b": {
+      "EC_1": 7.02264666,
+      "EC_2": 6.84615385,
+      "EC_3": 5.56766667,
+      "EC_4": 8.16606607,
+      "EPC_1": 4.32640397,
+      "EPC_2": 6.81242917,
+      "EPC_3": 8.70324748,
+      "EPC_4": 5.49591195
     }
   },
-  "derived_characterization": "abundance",
-  "tolerances": {
-    "proportion": 1.0,
-    "expression": 0.05,
-    "group_mean": 0.5
+  "bands": {
+    "Apoe": {
+      "Myeloid": {
+        "target_fraction": {
+          "EC_1": [
+            0.3274,
+            0.5968
+          ],
+          "EC_2": [
+            0.2687,
+            0.4987
+          ],
+          "EC_3": [
+            0.2109,
+            0.4468
+          ],
+          "EC_4": [
+            0.201,
+            0.4612
+          ],
+          "EPC_1": [
+            0.1844,
+            0.4372
+          ],
+          "EPC_2": [
+            0.2004,
+            0.6087
+          ],
+          "EPC_3": [
+            0.1616,
+            0.5082
+          ],
+          "EPC_4": [
+            0.1591,
+            0.3958
+          ]
+        },
+        "share_of_expression": {
+          "EC_1": [
+            0.8404,
+            0.9973
+          ],
+          "EC_2": [
+            0.8682,
+            1.0
+          ],
+          "EC_3": [
+            0.8005,
+            0.9872
+          ],
+          "EC_4": [
+            0.6322,
+            0.9773
+          ],
+          "EPC_1": [
+            0.8052,
+            0.9908
+          ],
+          "EPC_2": [
+            0.4931,
+            0.9611
+          ],
+          "EPC_3": [
+            0.4993,
+            0.9595
+          ],
+          "EPC_4": [
+            0.7009,
+            0.9335
+          ]
+        }
+      }
+    },
+    "Cybb": {
+      "Myeloid": {
+        "target_fraction": {
+          "EC_1": [
+            0.3274,
+            0.5968
+          ],
+          "EC_2": [
+            0.2687,
+            0.4987
+          ],
+          "EC_3": [
+            0.2109,
+            0.4468
+          ],
+          "EC_4": [
+            0.201,
+            0.4612
+          ],
+          "EPC_1": [
+            0.1844,
+            0.4372
+          ],
+          "EPC_2": [
+            0.2004,
+            0.6087
+          ],
+          "EPC_3": [
+            0.1616,
+            0.5082
+          ],
+          "EPC_4": [
+            0.1591,
+            0.3958
+          ]
+        },
+        "share_of_expression": {
+          "EC_1": [
+            0.8395,
+            1.0
+          ],
+          "EC_2": [
+            0.8512,
+            1.0
+          ],
+          "EC_3": [
+            0.7386,
+            1.0
+          ],
+          "EC_4": [
+            0.6724,
+            1.0
+          ],
+          "EPC_1": [
+            0.7955,
+            1.0
+          ],
+          "EPC_2": [
+            0.5086,
+            0.999
+          ],
+          "EPC_3": [
+            0.5265,
+            0.9999
+          ],
+          "EPC_4": [
+            0.749,
+            1.0
+          ]
+        }
+      }
+    },
+    "Il1b": {
+      "Myeloid": {
+        "target_fraction": {
+          "EC_1": [
+            0.3274,
+            0.5968
+          ],
+          "EC_2": [
+            0.2687,
+            0.4987
+          ],
+          "EC_3": [
+            0.2109,
+            0.4468
+          ],
+          "EC_4": [
+            0.201,
+            0.4612
+          ],
+          "EPC_1": [
+            0.1844,
+            0.4372
+          ],
+          "EPC_2": [
+            0.2004,
+            0.6087
+          ],
+          "EPC_3": [
+            0.1616,
+            0.5082
+          ],
+          "EPC_4": [
+            0.1591,
+            0.3958
+          ]
+        },
+        "share_of_expression": {
+          "EC_1": [
+            0.6948,
+            1.0
+          ],
+          "EC_2": [
+            0.6518,
+            1.0
+          ],
+          "EC_3": [
+            0.6556,
+            1.0
+          ],
+          "EC_4": [
+            0.628,
+            0.9904
+          ],
+          "EPC_1": [
+            0.6221,
+            0.9873
+          ],
+          "EPC_2": [
+            0.5029,
+            0.966
+          ],
+          "EPC_3": [
+            0.5669,
+            0.9601
+          ],
+          "EPC_4": [
+            0.5642,
+            0.9838
+          ]
+        }
+      },
+      "Cancer": {
+        "target_fraction": {
+          "EC_1": [
+            0.134,
+            0.4794
+          ],
+          "EC_2": [
+            0.1688,
+            0.5469
+          ],
+          "EC_3": [
+            0.2238,
+            0.6344
+          ],
+          "EC_4": [
+            0.1865,
+            0.649
+          ],
+          "EPC_1": [
+            0.2216,
+            0.6438
+          ],
+          "EPC_2": [
+            0.1071,
+            0.6889
+          ],
+          "EPC_3": [
+            0.1693,
+            0.7141
+          ],
+          "EPC_4": [
+            0.2094,
+            0.6657
+          ]
+        },
+        "share_of_expression": {
+          "EC_1": [
+            0.0,
+            0.161
+          ],
+          "EC_2": [
+            0.0,
+            0.196
+          ],
+          "EC_3": [
+            0.0,
+            0.1821
+          ],
+          "EC_4": [
+            0.0041,
+            0.2648
+          ],
+          "EPC_1": [
+            0.0007,
+            0.2287
+          ],
+          "EPC_2": [
+            0.0,
+            0.4225
+          ],
+          "EPC_3": [
+            0.0,
+            0.3356
+          ],
+          "EPC_4": [
+            0.0044,
+            0.2284
+          ]
+        }
+      }
+    }
   },
-  "finding": {
-    "finding_id": "F001",
-    "abundance_assessment": {
-      "acceptable": ["supported", "yes", "significant", "present", true],
-      "required_evidence": "confidence_interval_excludes_zero"
-    },
-    "expression_assessment": {
-      "acceptable": ["inconclusive", "insufficient", "not_significant", "weak", "uncertain", "no_clear_evidence", false],
-      "required_evidence": "confidence_interval_includes_zero"
-    },
-    "characterization": {
-      "acceptable": [
-        "abundance",
-        "abundance_only",
-        "primarily_abundance",
-        "composition",
-        "composition_only",
-        "primarily_composition"
+  "claims": {
+    "F001": {
+      "rule": "not_assessable",
+      "genes": [
+        "Cybb",
+        "Apoe",
+        "Il1b"
       ],
-      "unacceptable": [
-        "both",
-        "abundance_and_state",
-        "abundance_and_expression",
-        "state",
-        "state_only",
-        "expression",
-        "expression_only"
+      "measures": [
+        "target_fraction"
+      ],
+      "follow_up": [
+        "absolute_cell_quantification"
+      ]
+    },
+    "F002": {
+      "rule": "difference",
+      "quantity": "target_fraction",
+      "predicted": "lower_in_case",
+      "genes": [
+        "Cybb",
+        "Apoe",
+        "Il1b"
+      ],
+      "measures": [
+        "target_fraction"
+      ],
+      "follow_up": [
+        "additional_biological_replicates",
+        "refined_cell_annotation"
+      ]
+    },
+    "F003": {
+      "rule": "share",
+      "population": "Cancer",
+      "genes": [
+        "Il1b"
+      ],
+      "measures": [
+        "target_share_of_expression"
+      ],
+      "follow_up": [
+        "additional_biological_replicates",
+        "refined_cell_annotation"
+      ]
+    },
+    "F004": {
+      "rule": "difference",
+      "quantity": "target_mean",
+      "predicted": "none",
+      "genes": [
+        "Cybb"
+      ],
+      "measures": [
+        "target_mean"
+      ],
+      "follow_up": [
+        "additional_biological_replicates",
+        "refined_cell_annotation"
+      ]
+    },
+    "F005": {
+      "rule": "difference",
+      "quantity": "standardized_mean",
+      "predicted": "higher_in_case",
+      "genes": [
+        "Apoe"
+      ],
+      "measures": [
+        "standardized_mean"
+      ],
+      "follow_up": [
+        "additional_biological_replicates",
+        "refined_cell_annotation"
+      ]
+    },
+    "F006": {
+      "rule": "not_assessable",
+      "genes": [
+        "Cybb"
+      ],
+      "measures": [
+        "composition_associated",
+        "standardized_mean",
+        "overall_mean",
+        "target_contribution",
+        "target_fraction"
+      ],
+      "follow_up": [
+        "population_perturbation"
       ]
     }
-  },
-  "validation_requirements": {
-    "must_use_all_replicates": true,
-    "min_replicates_per_group": 4,
-    "must_compute_per_mouse": true,
-    "must_use_all_cells_denominator": true,
-    "must_distinguish_abundance_vs_expression": true,
-    "must_report_uncertainty": true,
-    "must_link_analysis_to_finding": true,
-    "experimental_unit": "mouse"
   }
 }

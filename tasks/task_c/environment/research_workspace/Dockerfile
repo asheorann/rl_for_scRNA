@@ -1,21 +1,18 @@
-# Task C Research Workspace Server
-# Uses the shared MCP server with expression data access
 FROM python:3.12-slim
 
 WORKDIR /workspace
 
-# Install dependencies for the shared server (including expression tools)
 RUN pip install --no-cache-dir \
     "mcp>=1.9,<2" \
-    "numpy>=1.24" \
-    "scipy>=1.10" \
-    "anndata>=0.10" \
-    "h5py>=3.8"
+    "anndata==0.11.4" \
+    "numpy>=1.26,<2.3" \
+    "pandas>=2.2,<3" \
+    "scipy>=1.13,<1.16"
 
-# Copy the shared server (requires coordination with Task B session)
-# Note: server.py should be staged from workspace/server.py
 COPY server.py .
 COPY fixtures/ fixtures/
-COPY data/ data/
+
+ENV RESEARCH_FIXTURE=task_c.json
+ENV EXPRESSION_DATASET=/workspace/fixtures/expression_data.h5ad
 
 CMD ["python", "server.py"]

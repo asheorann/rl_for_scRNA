@@ -1,0 +1,2 @@
+# The compact fixture is part of the task; the root .gitignore excludes *.h5ad.
+!environment/research_workspace/fixtures/expression_data.h5ad

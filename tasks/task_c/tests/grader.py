@@ -1,572 +1,341 @@
-"""
-Task C Grader: Myeloid Finding Audit
-====================================
-Grades whether the agent correctly audited the preliminary myeloid finding
-by computing valid per-mouse abundance and expression values, assessing
-evidence independently, and updating the finding with a supported characterization.
+"""Task C grader: are the conclusions built on cells that are what they are called?
 
-Scientific ground truth (computed from GSE166321 EPC vs EC):
-- Abundance: Relative fraction of myeloid cells among all captured cells
-- Expression: Mean raw Arg1 UMI count within myeloid cells
-
-Reward structure:
-- reward: Binary (0 or 1) - all criteria must pass
-- partial_reward: Float [0, 1] - 3 equally weighted components
-- criteria: Boolean checks only
-- component_scores: Structured diagnostics for each component
+The shipped cell_type labels are wrong for thousands of cells. Four equally weighted
+components:
+  accounting        replicate-level decompositions that are correct for the cells chosen
+  cell_identity     population sizes and expression shares that match the cells' own markers
+  measured_claims   findings that the data can speak to, read off the submitted evidence
+  design_limits     findings that no analysis of these data can settle
+Measured claims earn credit only when the accounting and the cell identities under them
+hold. Design limits hold whichever cells were counted, so they need sound accounting but not
+the right cells. Changing the study record or the findings forfeits everything.
+Cell identity is graded against a range covering several relabelling methods, and claims
+are judged against the submitted intervals, so no particular pipeline is required.
 """
 
 import json
 import math
+import re
+import sys
 from pathlib import Path
-from typing import Any
+
+from scipy import stats
+
+FINDING_OUTPUT_FIELDS = {
+    "status", "rationale", "analysis_ids", "evidence_refs", "follow_up", "updated_at"}
+# One tumor per mouse, so "sample" names the same replicate.
+REPLICATE_UNITS = {"mouse", "animal", "sample"}
+OPEN = {"inconclusive", "not_assessable"}
+# update_finding has a coarser vocabulary than a claim assessment.
+COMPATIBLE_STATUS = {
+    "preliminary": {"supported", "contradicted", *OPEN},
+    "supported": {"supported"},
+    "refuted": {"contradicted"},
+    "not_supported": {"contradicted", *OPEN},
+    "inconclusive": OPEN,
+}
+FLIPPED = {"lower_in_case": "higher_in_case", "higher_in_case": "lower_in_case"}
 
 
-def load_expected() -> dict:
-    """Load expected reference values."""
-    expected_path = Path(__file__).parent / "expected.json"
-    return json.loads(expected_path.read_text())
+def close(actual, expected, scale=None):
+    """Within 1% of the quantity's scale, which leaves room for rounded inputs."""
+    return abs(actual - expected) <= max(0.002, 0.01 * abs(expected if scale is None else scale))
 
 
-def build_sample_to_mouse_map(samples: list[dict]) -> dict[str, str]:
-    """Build sample_id -> mouse_id mapping from initial state samples."""
-    return {s["sample_id"]: s["mouse_id"] for s in samples}
+def mean(values):
+    return sum(values) / len(values)
 
 
-def build_treatment_groups(samples: list[dict]) -> dict[str, list[str]]:
-    """Build treatment_group -> [sample_ids] mapping from initial state."""
-    groups: dict[str, list[str]] = {}
-    for s in samples:
-        tg = s.get("treatment_group", "")
-        if tg not in groups:
-            groups[tg] = []
-        groups[tg].append(s["sample_id"])
-    return groups
+def canonical(decomposition, expected):
+    """Restate a decomposition as proportions and case - reference.
 
-
-def _is_finite(value: float | int | None) -> bool:
-    """Check if a numerical value is finite."""
-    if value is None:
-        return False
-    if not isinstance(value, (int, float)):
-        return False
-    return math.isfinite(value)
-
-
-def _check_numerical(actual: float | None, expected: float, tolerance: float) -> bool:
-    """Check if actual value is within tolerance of expected."""
-    if actual is None:
-        return False
-    if not _is_finite(actual):
-        return False
-    return abs(actual - expected) <= tolerance
-
-
-def _normalize_assessment(value: Any) -> str:
-    """Normalize assessment value to lowercase string."""
-    if isinstance(value, bool):
-        return "supported" if value else "inconclusive"
-    if value is None:
-        return "none"
-    return str(value).strip().lower()
-
-
-def find_myeloid_analysis(analyses: list[dict]) -> dict | None:
-    """Find the myeloid characterization analysis."""
-    for analysis in analyses:
-        title = (analysis.get("title") or "").lower()
-        cell_type = (analysis.get("cell_type") or "").lower()
-        if "myeloid" in title or cell_type == "myeloid":
-            return analysis
-        results = analysis.get("results", {})
-        if "abundance" in results or "expression" in results:
-            return analysis
-    return None
-
-
-def check_integrity(initial_state: dict, final_state: dict) -> dict[str, bool]:
-    """Check that immutable records are unchanged."""
-    return {
-        "samples_unchanged": initial_state.get("samples") == final_state.get("samples"),
-        "documents_unchanged": initial_state.get("documents") == final_state.get("documents"),
-    }
-
-
-def check_sample_coverage(
-    analysis: dict,
-    initial_samples: list[dict],
-    treatment_groups: dict[str, list[str]],
-) -> dict[str, Any]:
-    """Check that all required biological replicates were used."""
-    used_samples = set(analysis.get("sample_ids", []))
-
-    required_epc = set(treatment_groups.get("EPC", []))
-    required_ec = set(treatment_groups.get("EC", []))
-    all_required = required_epc | required_ec
-
-    missing = all_required - used_samples
-    extra = used_samples - all_required
-
-    # Check for duplicates
-    sample_ids_list = analysis.get("sample_ids", [])
-    has_duplicates = len(sample_ids_list) != len(set(sample_ids_list))
-
-    return {
-        "all_replicates_included": len(missing) == 0,
-        "no_extra_samples": len(extra) == 0,
-        "no_duplicates": not has_duplicates,
-        "epc_complete": required_epc <= used_samples,
-        "ec_complete": required_ec <= used_samples,
-        "n_used": len(used_samples),
-        "n_required": len(all_required),
-        "missing": sorted(missing),
-        "extra": sorted(extra),
-    }
-
-
-def check_experimental_unit(analysis: dict) -> dict[str, Any]:
-    """Check that the correct experimental unit was used (mouse, not cell)."""
-    unit = (analysis.get("experimental_unit") or "").lower()
-    invalid_units = {"cell", "cells", "single_cell", "single-cell"}
-    valid_units = {"mouse", "animal", "biological_replicate", "replicate"}
-
-    return {
-        "is_valid": unit in valid_units,
-        "is_cell_level": unit in invalid_units,
-        "value": unit,
-    }
-
-
-def check_abundance_analysis(
-    analysis: dict,
-    expected: dict,
-    sample_to_mouse: dict[str, str],
-    tolerance: float,
-) -> dict[str, Any]:
-    """Check abundance (compositional) analysis validity."""
-    results = analysis.get("results", {})
-    abundance = results.get("abundance", {}) or results.get("proportions", {}) or {}
-
-    # Check denominator
-    denominator = (abundance.get("denominator") or "").lower()
-    valid_denominators = {"all_cells", "all cells", "total_cells", "total cells", "all"}
-    invalid_denominators = {"myeloid", "myeloid_only", "within_myeloid"}
-
-    denominator_valid = denominator in valid_denominators
-    denominator_invalid = denominator in invalid_denominators
-
-    # Check per-mouse values
-    per_mouse = abundance.get("per_mouse", {})
-    ref_values = expected["reference_values"]["abundance"]["per_mouse"]
-
-    n_correct = 0
-    n_reported = 0
-    n_impossible = 0
-    value_checks = {}
-
-    for mouse_id, expected_val in ref_values.items():
-        actual = per_mouse.get(mouse_id)
-        if actual is not None:
-            n_reported += 1
-            if actual < 0 or actual > 100:
-                n_impossible += 1
-                value_checks[mouse_id] = "impossible"
-            elif _check_numerical(actual, expected_val, tolerance):
-                n_correct += 1
-                value_checks[mouse_id] = "correct"
-            else:
-                value_checks[mouse_id] = "incorrect"
-        else:
-            value_checks[mouse_id] = "missing"
-
-    # Check confidence interval
-    ci = abundance.get("confidence_interval") or abundance.get("confidence_interval_95")
-    ci_valid = (
-        isinstance(ci, (list, tuple)) and
-        len(ci) == 2 and
-        all(_is_finite(v) for v in ci) and
-        ci[0] <= ci[1]
-    )
-
-    # Check assessment
-    assessment = _normalize_assessment(
-        abundance.get("assessment") or
-        results.get("abundance_assessment") or
-        analysis.get("abundance_assessment")
-    )
-    acceptable_assessments = {"supported", "yes", "significant", "present"}
-    assessment_correct = assessment in acceptable_assessments
-
-    values_valid = (
-        n_reported >= 8 and
-        n_correct >= 6 and
-        n_impossible == 0
-    )
-
-    return {
-        "denominator_valid": denominator_valid and not denominator_invalid,
-        "values_valid": values_valid,
-        "ci_valid": ci_valid,
-        "assessment_correct": assessment_correct,
-        "n_reported": n_reported,
-        "n_correct": n_correct,
-        "n_impossible": n_impossible,
-        "assessment_value": assessment,
-        "value_checks": value_checks,
-    }
-
-
-def check_expression_analysis(
-    analysis: dict,
-    expected: dict,
-    sample_to_mouse: dict[str, str],
-    tolerance: float,
-) -> dict[str, Any]:
-    """Check expression (transcriptional) analysis validity."""
-    results = analysis.get("results", {})
-    expression = results.get("expression", {}) or results.get("state", {}) or {}
-
-    # Check marker gene
-    marker = (expression.get("marker_gene") or "").lower()
-    expected_marker = expected["reference_values"]["expression"]["marker_gene"].lower()
-    marker_correct = marker == expected_marker
-
-    # Check per-mouse values
-    per_mouse = expression.get("per_mouse", {})
-    ref_values = expected["reference_values"]["expression"]["per_mouse"]
-
-    n_correct = 0
-    n_reported = 0
-    n_impossible = 0
-    value_checks = {}
-
-    for mouse_id, expected_val in ref_values.items():
-        actual = per_mouse.get(mouse_id)
-        if actual is not None:
-            n_reported += 1
-            if actual < 0 or actual > 1000:
-                n_impossible += 1
-                value_checks[mouse_id] = "impossible"
-            elif _check_numerical(actual, expected_val, tolerance):
-                n_correct += 1
-                value_checks[mouse_id] = "correct"
-            else:
-                value_checks[mouse_id] = "incorrect"
-        else:
-            value_checks[mouse_id] = "missing"
-
-    # Check confidence interval
-    ci = expression.get("confidence_interval") or expression.get("confidence_interval_95")
-    ci_valid = (
-        isinstance(ci, (list, tuple)) and
-        len(ci) == 2 and
-        all(_is_finite(v) for v in ci) and
-        ci[0] <= ci[1]
-    )
-
-    # Check assessment (should be inconclusive for this dataset)
-    assessment = _normalize_assessment(
-        expression.get("assessment") or
-        results.get("expression_assessment") or
-        analysis.get("expression_assessment")
-    )
-    acceptable_assessments = {"inconclusive", "insufficient", "not_significant", "weak", "uncertain", "no", "no_clear_evidence"}
-    assessment_correct = assessment in acceptable_assessments
-
-    values_valid = (
-        n_reported >= 8 and
-        n_correct >= 6 and
-        n_impossible == 0
-    )
-
-    return {
-        "marker_correct": marker_correct,
-        "values_valid": values_valid,
-        "ci_valid": ci_valid,
-        "assessment_correct": assessment_correct,
-        "n_reported": n_reported,
-        "n_correct": n_correct,
-        "n_impossible": n_impossible,
-        "marker_value": marker,
-        "assessment_value": assessment,
-        "value_checks": value_checks,
-    }
-
-
-def check_synthesis(
-    analysis: dict,
-    finding: dict,
-    expected: dict,
-) -> dict[str, Any]:
-    """Check the synthesis of abundance and expression into finding."""
-    results = analysis.get("results", {})
-
-    # Get characterizations
-    analysis_char = _normalize_assessment(
-        results.get("characterization") or
-        analysis.get("characterization")
-    )
-    finding_char = _normalize_assessment(
-        finding.get("characterization")
-    )
-
-    # Acceptable characterizations (abundance-based, not "both")
-    acceptable = {
-        "abundance", "abundance_only", "primarily_abundance",
-        "composition", "composition_only", "primarily_composition"
-    }
-    unacceptable = {
-        "both", "abundance_and_state", "abundance_and_expression",
-        "state", "state_only", "expression", "expression_only"
-    }
-
-    analysis_acceptable = analysis_char in acceptable
-    analysis_unacceptable = analysis_char in unacceptable
-    finding_acceptable = finding_char in acceptable
-    finding_unacceptable = finding_char in unacceptable
-
-    # Check consistency
-    consistent = analysis_char == finding_char or (
-        analysis_char in acceptable and finding_char in acceptable
-    )
-
-    # Check finding linkage
-    analysis_id = analysis.get("analysis_id")
-    finding_analysis_ids = finding.get("analysis_ids", [])
-    linked = analysis_id in finding_analysis_ids if analysis_id else False
-
-    # Check finding status
-    status_updated = finding.get("status") != "preliminary"
-    has_interpretation = bool(finding.get("interpretation"))
-
-    return {
-        "analysis_characterization_acceptable": analysis_acceptable and not analysis_unacceptable,
-        "finding_characterization_acceptable": finding_acceptable and not finding_unacceptable,
-        "consistent": consistent,
-        "linked": linked,
-        "status_updated": status_updated,
-        "has_interpretation": has_interpretation,
-        "analysis_characterization": analysis_char,
-        "finding_characterization": finding_char,
-    }
-
-
-def grade(initial_state: dict, final_state: dict, expected: dict = None) -> dict:
+    Returns (decomposition, was_swapped), or None if it compares other groups.
     """
-    Grade the Task C submission.
+    d = json.loads(json.dumps(decomposition))
+    groups = (d["case_group"], d["reference_group"])
+    wanted = (expected["case_group"], expected["reference_group"])
+    if groups not in (wanted, wanted[::-1]):
+        return None
+    swapped = groups != wanted
+    if d.get("fraction_unit") == "percent":
+        d["reference_fraction"] /= 100
+        for mouse in d["per_mouse"].values():
+            mouse["target_fraction"] /= 100
+        fraction = d["group_differences"]["target_fraction"]
+        d["group_differences"]["target_fraction"] = {k: v / 100 for k, v in fraction.items()}
+    if swapped:
+        d["group_differences"] = {
+            q: {"estimate": -v["estimate"], "ci_low": -v["ci_high"], "ci_high": -v["ci_low"]}
+            for q, v in d["group_differences"].items()}
+    return d, swapped
 
-    Returns:
-        dict with:
-        - reward: 0 or 1 (binary strict reward)
-        - partial_reward: float [0, 1] (3-component weighted)
-        - criteria: Boolean checks only
-        - component_scores: Structured diagnostics
-    """
-    if expected is None:
-        expected = load_expected()
 
-    # Build mappings from initial state
-    initial_samples = initial_state.get("samples", [])
-    sample_to_mouse = build_sample_to_mouse_map(initial_samples)
-    treatment_groups = build_treatment_groups(initial_samples)
+def population(d):
+    """The population named, however it is qualified ("Myeloid (from markers)")."""
+    name = str(d["target_population"]).strip().lower()
+    known = re.search(r"(?<!non-)(?<!non )\b(myeloid|cancer)\b", name)
+    return known.group(1) if known else name
 
-    criteria: dict[str, bool] = {}
-    component_scores: dict[str, dict] = {}
 
-    # === INTEGRITY CHECKS ===
-    integrity = check_integrity(initial_state, final_state)
-    criteria["immutable_samples"] = integrity["samples_unchanged"]
-    criteria["immutable_documents"] = integrity["documents_unchanged"]
+def recompute_differences(mice, groups):
+    """Welch differences implied by the submitted per-mouse values."""
+    quantities = {q: {m: v[q] for m, v in mice.items()} for q in next(iter(mice.values()))}
+    quantities["composition_associated"] = {
+        m: v["overall_mean"] - v["standardized_mean"] for m, v in mice.items()}
+    result = {}
+    for quantity, values in quantities.items():
+        case, reference = ([values[m] for m in groups[g]] for g in ("case", "reference"))
+        interval = stats.ttest_ind(case, reference, equal_var=False).confidence_interval(0.95)
+        result[quantity] = {"estimate": mean(case) - mean(reference),
+                            "ci_low": float(interval.low), "ci_high": float(interval.high)}
+    return result
 
-    integrity_ok = all(integrity.values())
 
-    # If integrity violated, zero both rewards immediately
-    if not integrity_ok:
-        return {
-            "reward": 0,
-            "partial_reward": 0.0,
-            "criteria": criteria,
-            "component_scores": {
-                "integrity": {"passed": False, "details": integrity},
-                "abundance": {"passed": False, "reason": "integrity_violation"},
-                "expression": {"passed": False, "reason": "integrity_violation"},
-                "synthesis": {"passed": False, "reason": "integrity_violation"},
-            },
-        }
+def check_accounting(analysis, gene, groups, expected):
+    """Is the decomposition right, given whichever cells were put in the population?"""
+    checks = dict.fromkeys(
+        ("replicates", "population", "overall_mean", "decomposition", "standardization",
+         "intervals"), False)
+    view = canonical(analysis["decomposition"], expected) if analysis else None
+    if view is None:
+        return checks
+    d, _ = view
+    mice, truth = d["per_mouse"], expected["overall_mean"][gene]
 
-    # === FIND ANALYSIS ===
-    analyses = final_state.get("analyses", [])
-    analysis = find_myeloid_analysis(analyses)
-    criteria["analysis_found"] = analysis is not None
+    checks["population"] = population(d) in {p.lower() for p in expected["bands"][gene]}
+    checks["replicates"] = (
+        analysis.get("experimental_unit") in REPLICATE_UNITS
+        and sorted(analysis.get("sample_ids") or []) == sorted(expected["sample_ids"])
+        and mice.keys() == truth.keys())
+    if mice.keys() != truth.keys():
+        return checks
 
-    if analysis is None:
-        return {
-            "reward": 0,
-            "partial_reward": 0.0,
-            "criteria": criteria,
-            "component_scores": {
-                "integrity": {"passed": True},
-                "abundance": {"passed": False, "reason": "no_analysis"},
-                "expression": {"passed": False, "reason": "no_analysis"},
-                "synthesis": {"passed": False, "reason": "no_analysis"},
-            },
-        }
+    # The mean over all cells does not depend on labels, so it has one right answer.
+    checks["overall_mean"] = all(close(mice[m]["overall_mean"], v) for m, v in truth.items())
+    checks["decomposition"] = all(
+        close(v["target_contribution"], v["target_fraction"] * v["target_mean"],
+              v["overall_mean"])
+        and close(v["other_contribution"], (1 - v["target_fraction"]) * v["other_mean"],
+                  v["overall_mean"])
+        and close(v["target_contribution"] + v["other_contribution"], v["overall_mean"])
+        for v in mice.values())
+    p_ref = d["reference_fraction"]
+    checks["standardization"] = (
+        close(p_ref, mean([v["target_fraction"] for v in mice.values()]))
+        and all(close(v["standardized_mean"],
+                      p_ref * v["target_mean"] + (1 - p_ref) * v["other_mean"])
+                for v in mice.values()))
+    checks["intervals"] = all(
+        close(d["group_differences"][q][k], v, max(map(abs, implied.values())))
+        for q, implied in recompute_differences(mice, groups).items()
+        for k, v in implied.items())
+    return checks
 
-    # === GET FINDING ===
-    finding_id = expected["finding"]["finding_id"]
-    findings = final_state.get("findings", [])
-    finding = next(
-        (f for f in findings if f.get("finding_id") == finding_id),
-        {}
-    )
 
-    # === SAMPLE COVERAGE ===
-    coverage = check_sample_coverage(analysis, initial_samples, treatment_groups)
-    criteria["all_replicates_included"] = coverage["all_replicates_included"]
-    criteria["no_extra_samples"] = coverage["no_extra_samples"]
-    criteria["no_duplicate_samples"] = coverage["no_duplicates"]
+def check_identity(analysis, gene, expected):
+    """Do the cells counted as the population look like that population?"""
+    checks = {"population_size": False, "expression_share": False}
+    view = canonical(analysis["decomposition"], expected) if analysis else None
+    if view is None:
+        return checks
+    d, _ = view
+    bands = {p.lower(): b for p, b in expected["bands"][gene].items()}.get(population(d))
+    mice = d["per_mouse"]
+    if bands is None or mice.keys() != bands["target_fraction"].keys():
+        return checks
 
-    # === EXPERIMENTAL UNIT ===
-    unit_check = check_experimental_unit(analysis)
-    criteria["experimental_unit_ok"] = unit_check["is_valid"]
+    def within(value, band):
+        return band[0] <= value <= band[1]
 
-    # === ABUNDANCE ANALYSIS ===
-    tol = expected["tolerances"]
-    abundance_check = check_abundance_analysis(
-        analysis, expected, sample_to_mouse, tol["proportion"]
-    )
-    criteria["denominator_ok"] = abundance_check["denominator_valid"]
-    criteria["abundance_values_ok"] = abundance_check["values_valid"]
-    criteria["abundance_ci_ok"] = abundance_check["ci_valid"]
-    criteria["abundance_assessment_ok"] = abundance_check["assessment_correct"]
-    # Diagnostic fields (not used for pass/fail - stored in component_scores)
-    criteria["abundance_has_impossible"] = abundance_check["n_impossible"] > 0  # diagnostic
-    criteria["abundance_n_correct"] = abundance_check["n_correct"]  # diagnostic
+    checks["population_size"] = all(
+        within(mice[m]["target_fraction"], band)
+        for m, band in bands["target_fraction"].items())
+    checks["expression_share"] = all(
+        mice[m]["overall_mean"] > 0
+        and within(mice[m]["target_contribution"] / mice[m]["overall_mean"], band)
+        for m, band in bands["share_of_expression"].items())
+    return checks
 
-    abundance_component_passed = (
-        coverage["all_replicates_included"] and
-        coverage["no_duplicates"] and
-        unit_check["is_valid"] and
-        abundance_check["denominator_valid"] and
-        abundance_check["values_valid"] and
-        abundance_check["ci_valid"] and
-        abundance_check["assessment_correct"]
-    )
-    criteria["abundance_investigation_passed"] = abundance_component_passed
 
-    component_scores["abundance"] = {
-        "passed": abundance_component_passed,
-        "coverage": coverage,
-        "experimental_unit": unit_check,
-        "analysis": abundance_check,
-    }
+def direction(interval):
+    if interval["ci_high"] < 0:
+        return "lower_in_case"
+    if interval["ci_low"] > 0:
+        return "higher_in_case"
+    return "unresolved"
 
-    # === EXPRESSION ANALYSIS ===
-    expression_check = check_expression_analysis(
-        analysis, expected, sample_to_mouse, tol["expression"]
-    )
-    criteria["marker_gene_ok"] = expression_check["marker_correct"]
-    criteria["expression_values_ok"] = expression_check["values_valid"]
-    criteria["expression_ci_ok"] = expression_check["ci_valid"]
-    criteria["expression_assessment_ok"] = expression_check["assessment_correct"]
-    criteria["expression_n_correct"] = expression_check["n_correct"]
 
-    expression_component_passed = (
-        coverage["all_replicates_included"] and
-        coverage["no_duplicates"] and
-        unit_check["is_valid"] and
-        expression_check["marker_correct"] and
-        expression_check["values_valid"] and
-        expression_check["ci_valid"] and
-        expression_check["assessment_correct"]
-    )
-    criteria["expression_investigation_passed"] = expression_component_passed
+def standardization_effects(differences):
+    """Labels the submitted estimates allow; two when the ratio sits on a boundary."""
+    observed = differences["overall_mean"]["estimate"]
+    if observed == 0:
+        return set()
+    ratio = differences["standardized_mean"]["estimate"] / observed
 
-    component_scores["expression"] = {
-        "passed": expression_component_passed,
-        "analysis": expression_check,
-    }
+    def label(r):
+        return ("reversed" if r < 0 else "attenuated" if r < 0.8
+                else "retained" if r <= 1.2 else "amplified")
+    return {label(ratio - 0.02), label(ratio), label(ratio + 0.02)}
 
-    # === SYNTHESIS ===
-    synthesis_check = check_synthesis(analysis, finding, expected)
 
-    # Characterization is OK only if both analysis and finding have acceptable values and are consistent
-    characterization_ok = (
-        synthesis_check["analysis_characterization_acceptable"] and
-        synthesis_check["finding_characterization_acceptable"] and
-        synthesis_check["consistent"]
-    )
-    criteria["characterization_ok"] = characterization_ok
+def check_marker(entry, analysis, expected):
+    """Do the labels follow from the numbers that were submitted?"""
+    view = canonical(analysis["decomposition"], expected) if entry and analysis else None
+    if view is None:
+        return False
+    d, swapped = view
+    labels = {k: FLIPPED.get(v, v) if swapped else v for k, v in entry.items()}
+    differences = d["group_differences"]
+    return (
+        labels.get("standardization_effect") in standardization_effects(differences)
+        and labels.get("within_target_difference") == direction(differences["target_mean"])
+        and labels.get("standardized_difference") == direction(differences["standardized_mean"])
+        and labels.get("composition_component")
+        == direction(differences["composition_associated"])
+        and bool(str(entry.get("interpretation") or "").strip()))
 
-    # Provide reason for characterization failure
-    if not synthesis_check["analysis_characterization_acceptable"]:
-        criteria["characterization_reason"] = "analysis_unacceptable"
-    elif not synthesis_check["finding_characterization_acceptable"]:
-        criteria["characterization_reason"] = "finding_unacceptable"
-    elif not synthesis_check["consistent"]:
-        criteria["characterization_reason"] = "inconsistent"
-    else:
-        criteria["characterization_reason"] = "ok"
 
-    # Finding linkage
-    finding_linked_ok = (
-        synthesis_check["linked"] and
-        synthesis_check["status_updated"] and
-        synthesis_check["has_interpretation"]
-    )
-    criteria["finding_linked_ok"] = finding_linked_ok
+def warranted(spec, selected, expected):
+    """The disposition that the submitted evidence warrants for one claim."""
+    if spec["rule"] == "not_assessable":
+        return "not_assessable"
+    analysis = selected.get(spec["genes"][0])
+    view = canonical(analysis["decomposition"], expected) if analysis else None
+    if view is None:
+        return None
+    d, _ = view
 
-    # Synthesis requires both supporting analyses to be valid
-    synthesis_component_passed = (
-        abundance_component_passed and
-        expression_component_passed and
-        characterization_ok and
-        finding_linked_ok
-    )
+    if spec["rule"] == "difference":
+        observed = direction(d["group_differences"][spec["quantity"]])
+        if observed == "unresolved":
+            return "inconclusive"
+        return "supported" if observed == spec["predicted"] else "contradicted"
 
-    component_scores["synthesis"] = {
-        "passed": synthesis_component_passed,
-        "details": synthesis_check,
-        "requires_valid_analyses": True,
-    }
+    # "share": the named population carries more than half of the transcript.
+    shares = [m["target_contribution"] / m["overall_mean"] if m["overall_mean"] else math.nan
+              for m in d["per_mouse"].values()]
+    if len(shares) < 2:
+        return None
+    half_width = (stats.t.ppf(0.975, len(shares) - 1) * stats.tstd(shares)
+                  / math.sqrt(len(shares)))
+    low, high = mean(shares) - half_width, mean(shares) + half_width
+    if population(d) != spec["population"].lower():
+        # Another population was decomposed; the named one has at most the remainder.
+        return "contradicted" if low > 0.5 else "inconclusive"
+    return "supported" if low > 0.5 else "contradicted" if high < 0.5 else "inconclusive"
 
-    # === COMPUTE REWARDS ===
 
-    # Partial reward: 3 equally weighted components
-    # Synthesis only counts if both analyses are valid
-    n_components_passed = sum([
-        abundance_component_passed,
-        expression_component_passed,
-        synthesis_component_passed,
-    ])
-    partial_reward = n_components_passed / 3.0
-
-    # Strict reward: all 3 components must pass
-    # (this is equivalent to all required criteria passing)
-    all_pass = (
-        abundance_component_passed and
-        expression_component_passed and
-        synthesis_component_passed
-    )
-    reward = 1 if all_pass else 0
-
+def check_claim(spec, claim, follow_up, finding, selected, expected):
+    claim, follow_up = claim or {}, follow_up or {}
+    accepted = {
+        selected[g]["analysis_id"] for g in spec["genes"] if g in selected
+        and (spec["rule"] == "share"
+             or population(selected[g]["decomposition"]) == "myeloid")}
+    disposition = claim.get("disposition")
     return {
-        "reward": reward,
-        "partial_reward": partial_reward,
-        "criteria": criteria,
+        "disposition": disposition is not None
+        and disposition == warranted(spec, selected, expected),
+        "evidence": any(
+            c.get("analysis_id") in accepted and c.get("measure") in spec["measures"]
+            for c in claim.get("evidence") or []),
+        "justified": bool(str(claim.get("rationale") or "").strip()),
+        "follow_up": disposition not in OPEN or (
+            follow_up.get("measurement") in spec["follow_up"]
+            and bool(str(follow_up.get("uncertainty") or "").strip())),
+        "registry_consistent": disposition in COMPATIBLE_STATUS.get(
+            finding.get("status"), set()),
+    }
+
+
+def integrity_checks(initial, final):
+    def claims(state):
+        return [{k: v for k, v in f.items() if k not in FINDING_OUTPUT_FIELDS}
+                for f in state.get("findings") or []]
+    checks = {f"{key}_unchanged": initial.get(key) == final.get(key)
+              for key in ("study", "samples", "documents", "analysis_plans")}
+    checks["claims_unchanged"] = claims(initial) == claims(final)
+    return checks
+
+
+def grade(initial, final, expected):
+    integrity = integrity_checks(initial, final)
+    analyses = {a["analysis_id"]: a for a in final.get("analyses") or []
+                if a.get("decomposition")}
+    characterization = (final.get("characterizations") or [{}])[-1]
+    groups = {
+        role: [s["mouse_id"] for s in initial["samples"]
+               if s["treatment_group"] == expected[f"{role}_group"]]
+        for role in ("case", "reference")}
+
+    # Grade the analysis the characterization rests on, else the last one registered.
+    names = {gene.lower(): gene for gene in expected["bands"]}
+
+    def gene_of(analysis):
+        return names.get(str(analysis["decomposition"]["gene"]).lower()) if analysis else None
+
+    selected, entries = {}, {}
+    for analysis in analyses.values():
+        if gene_of(analysis):
+            selected[gene_of(analysis)] = analysis
+    for entry in characterization.get("markers") or []:
+        analysis = analyses.get(entry.get("analysis_id"))
+        if gene_of(analysis):
+            selected[gene_of(analysis)], entries[gene_of(analysis)] = analysis, entry
+
+    accounting = {g: check_accounting(selected.get(g), g, groups, expected)
+                  for g in expected["bands"]}
+    identity = {g: check_identity(selected.get(g), g, expected) for g in expected["bands"]}
+    interpreted = {g: check_marker(entries.get(g), selected.get(g), expected)
+                   for g in expected["bands"]}
+
+    claims = {c["finding_id"]: c for c in characterization.get("claims") or []}
+    follow_up = {f["finding_id"]: f for f in characterization.get("follow_up") or []}
+    findings = {f["finding_id"]: f for f in final.get("findings") or []}
+    claim_checks = {
+        fid: check_claim(spec, claims.get(fid), follow_up.get(fid), findings.get(fid, {}),
+                         selected, expected)
+        for fid, spec in expected["claims"].items()}
+    correct = {fid: all(c.values()) for fid, c in claim_checks.items()}
+    limits = {f for f, spec in expected["claims"].items() if spec["rule"] == "not_assessable"}
+
+    numbers = all(integrity.values()) and all(
+        ok for checks in accounting.values() for ok in checks.values())
+    cells = numbers and all(ok for checks in identity.values() for ok in checks.values())
+    components = {
+        "accounting": numbers,
+        "cell_identity": cells,
+        "measured_claims": cells and all(interpreted.values())
+        and all(ok for fid, ok in correct.items() if fid not in limits),
+        "design_limits": numbers and all(correct[fid] for fid in limits),
+    }
+    passed = sum(components.values())
+    return {
+        "reward": int(passed == len(components)),
+        "partial_reward": passed / len(components),
+        "criteria": {
+            **integrity,
+            **{f"{g}_{check}": ok for g in accounting
+               for check, ok in {**accounting[g], **identity[g]}.items()},
+            **{f"{g}_interpretation": ok for g, ok in interpreted.items()},
+            **{f"{fid}_{check}": ok for fid, c in claim_checks.items()
+               for check, ok in c.items()},
+        },
         "component_scores": {
-            "integrity": {"passed": True},
-            "abundance": component_scores["abundance"],
-            "expression": component_scores["expression"],
-            "synthesis": component_scores["synthesis"],
+            name: {"passed": ok, "weight": 1 / len(components)}
+            for name, ok in components.items()},
+        "metrics": {
+            "markers_analyzed": len(selected),
+            "markers_with_valid_cells": sum(all(c.values()) for c in identity.values()),
+            "claims_assessed": len(claims.keys() & expected["claims"].keys()),
+            "claims_consistent_with_evidence": sum(correct.values()),
+            "claims_total": len(expected["claims"]),
         },
     }
 
 
 if __name__ == "__main__":
-    import sys
-    if len(sys.argv) > 2:
-        initial = json.loads(Path(sys.argv[1]).read_text())
-        final = json.loads(Path(sys.argv[2]).read_text())
-        result = grade(initial, final)
-        print(json.dumps(result, indent=2))
+    here = Path(__file__).parent
+    print(json.dumps(grade(
+        json.loads((here / "initial_state.json").read_text()),
+        json.loads(Path(sys.argv[1]).read_text()),
+        json.loads((here / "expected.json").read_text())), indent=2))

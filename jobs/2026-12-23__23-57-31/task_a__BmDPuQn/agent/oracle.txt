@@ -1,0 +1,4 @@
+P01 conditional {'S001': -1.0, 'S002': 0.2, 'S003': 0.2, 'S006': 0.2, 'S007': 0.2, 'S008': 0.2, 'S010': -0.2, 'S011': -0.2, 'S012': 0.5, 'S013': 0.5, 'S014': -0.2, 'S015': -0.2, 'S016': -0.2}
+P02 blocked [{'purpose': 'Anti-PD-1 without entinostat, with vehicle in the same batch to connect it to the existing data.', 'libraries': [{'treatment': ['anti-PD-1'], 'n_mice': 4, 'sequencing_batch': 'C'}, {'treatment': ['vehicle'], 'n_mice': 4, 'sequencing_batch': 'C'}]}]
+P03 ready {'S012': -0.5, 'S013': -0.5, 'S014': 0.5, 'S015': 0.5}
+P04 conditional {'S001': 1.0, 'S002': -0.45, 'S003': -0.45, 'S006': 0.05, 'S007': 0.05, 'S008': -0.2, 'S010': -0.05, 'S011': -0.05, 'S012': -0.5, 'S013': -0.5, 'S014': 0.45, 'S015': 0.45, 'S016': 0.2}

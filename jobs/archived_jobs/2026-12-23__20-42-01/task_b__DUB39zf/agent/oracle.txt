@@ -1,0 +1,3 @@
+Dynll1 supported advance Mouse-level effect 0.152, Welch p=8.109e-05. Weakest batch (A) effect 0.142; weakest leave-one-out effect 0.144 (without EP_4).
+Trf not_supported deprioritize Mouse-level effect 0.131, Welch p=0.5869. Weakest batch (B) effect 0.008; weakest leave-one-out effect -0.019 (without EPC_3).
+Serpinh1 inconclusive replicate Mouse-level effect 0.107, Welch p=0.03475. Weakest batch (B) effect 0.014; weakest leave-one-out effect 0.085 (without EPC_2).

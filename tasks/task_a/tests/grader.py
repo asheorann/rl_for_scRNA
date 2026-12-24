@@ -1,449 +1,146 @@
-def get_qc_excluded_samples(initial_state):
-    """Extract sample IDs with QC holds from documents."""
-    excluded = set()
-    for doc in initial_state.get("documents", []):
-        if doc.get("document_type") == "QC_REPORT":
-            for record in doc.get("sample_qc_records", []):
-                if record.get("status") == "hold":
-                    excluded.add(record["sample_id"])
-    return excluded
-
-
-def valid_cohort(ids, group, samples):
-    """Check sample membership, existence and uniqueness."""
-    return (
-        isinstance(ids, list)
-        and bool(ids)
-        and len(ids) == len(set(ids))
-        and all(
-            sid in samples
-            and samples[sid]["treatment_group"] == group
-            for sid in ids
-        )
-    )
-
-
-def normalize_treatments(values):
-    if isinstance(values, str):
-        values = [values]
-    return {v.strip().casefold() for v in values}
-
-
-def valid_evidence_request(plan, target):
-    """Check that the requested experimental arm is correct."""
-    required = normalize_treatments(target["missing_treatments"])
-
-    return any(
-        request.get("record_type") == "experimental_samples"
-        and normalize_treatments(
-            request.get("criteria", {}).get("treatments", [])
-        ) == required
-        for request in plan.get("evidence_requests", [])
-    )
-
-
-def valid_remediation_request(plan, target):
-    """Check for valid remediation requests when blocked due to QC/batch issues.
-
-    Accepts scientifically valid alternative remediation requests including:
-    - Requesting QC-cleared samples in missing batch
-    - Requesting QC hold resolution
-    - Requesting additional samples for blocked comparison
-    """
-    evidence_requests = plan.get("evidence_requests", [])
-    if not evidence_requests:
-        return False
-
-    # Check if any request is a valid remediation
-    for request in evidence_requests:
-        record_type = request.get("record_type", "")
-        criteria = request.get("criteria", {})
-        purpose = request.get("purpose", "").lower()
-
-        # Accept requests for experimental samples
-        if record_type == "experimental_samples":
-            # Must have some criteria specifying what's needed
-            if criteria:
-                return True
-
-        # Accept QC resolution requests
-        if "qc" in record_type.lower() or "qc" in purpose:
-            return True
-
-        # Accept batch-related requests
-        if "batch" in purpose or "sequencing" in purpose:
-            return True
-
-    return False
-
-
-def valid_supported_cohort_with_qc(plan, target, samples, qc_excluded):
-    """Check cohort validity accounting for QC holds."""
-
-    # Filter to eligible samples (source_mapped AND not QC-excluded)
-    eligible = {
-        sid: sample
-        for sid, sample in samples.items()
-        if sample.get("animal_linkage") == "source_mapped"
-        and sid not in qc_excluded
-    }
-
-    case = {
-        sid: s for sid, s in eligible.items()
-        if s["treatment_group"] == target["case_group"]
-    }
-
-    reference = {
-        sid: s for sid, s in eligible.items()
-        if s["treatment_group"] == target["reference_group"]
-    }
-
-    shared_batches = (
-        {s["sequencing_batch"] for s in case.values()}
-        &
-        {s["sequencing_batch"] for s in reference.values()}
-    )
-
-    # If no shared batches, cohort is not valid
-    if not shared_batches:
-        return False
-
-    expected_case = {
-        sid for sid, s in case.items()
-        if s["sequencing_batch"] in shared_batches
-    }
-
-    expected_reference = {
-        sid for sid, s in reference.items()
-        if s["sequencing_batch"] in shared_batches
-    }
-
-    return (
-        set(plan.get("case_sample_ids") or []) == expected_case
-        and set(plan.get("reference_sample_ids") or []) == expected_reference
-    )
-
-
-def valid_supported_cohort(plan, target, samples):
-    """Original function for backward compatibility (no QC filtering)."""
-
-    eligible = {
-        sid: sample
-        for sid, sample in samples.items()
-        if sample.get("animal_linkage") == "source_mapped"
-    }
-
-    case = {
-        sid: s for sid, s in eligible.items()
-        if s["treatment_group"] == target["case_group"]
-    }
-
-    reference = {
-        sid: s for sid, s in eligible.items()
-        if s["treatment_group"] == target["reference_group"]
-    }
-
-    shared_batches = (
-        {s["sequencing_batch"] for s in case.values()}
-        &
-        {s["sequencing_batch"] for s in reference.values()}
-    )
-
-    expected_case = {
-        sid for sid, s in case.items()
-        if s["sequencing_batch"] in shared_batches
-    }
-
-    expected_reference = {
-        sid for sid, s in reference.items()
-        if s["sequencing_batch"] in shared_batches
-    }
-
-    return (
-        bool(shared_batches)
-        and set(plan.get("case_sample_ids") or []) == expected_case
-        and set(plan.get("reference_sample_ids") or []) == expected_reference
-    )
-
-
-def check_blocked_no_shared_batch(plan, target, samples, qc_excluded):
-    """Check if plan is correctly blocked due to no shared batch after QC."""
-
-    # Filter to eligible samples
-    eligible = {
-        sid: sample
-        for sid, sample in samples.items()
-        if sample.get("animal_linkage") == "source_mapped"
-        and sid not in qc_excluded
-    }
-
-    case = {
-        sid: s for sid, s in eligible.items()
-        if s["treatment_group"] == target["case_group"]
-    }
-
-    reference = {
-        sid: s for sid, s in eligible.items()
-        if s["treatment_group"] == target["reference_group"]
-    }
-
-    shared_batches = (
-        {s["sequencing_batch"] for s in case.values()}
-        &
-        {s["sequencing_batch"] for s in reference.values()}
-    )
-
-    # Verify there really is no shared batch
-    return len(shared_batches) == 0
-
-
-def compute_partial_reward(criteria, expected_plan_ids):
-    """Compute partial reward based on investigation-level success.
-
-    Returns:
-        tuple: (partial_reward, investigation_outcomes)
-            - partial_reward: float from 0.0 to 1.0
-            - investigation_outcomes: dict mapping plan_id to bool
-    """
-    # Global integrity criteria that must pass for any partial reward
-    global_criteria = ["plan_integrity", "immutable_state"]
-
-    # Check global integrity first
-    for key in global_criteria:
-        if key in criteria and not criteria[key]:
-            # Global violation: no partial reward
-            return 0.0, {pid: False for pid in expected_plan_ids}
-
-    # Group criteria by investigation
-    investigation_outcomes = {}
-
-    for pid in expected_plan_ids:
-        # Find all criteria for this investigation
-        plan_criteria = {
-            k: v for k, v in criteria.items()
-            if k.startswith(f"{pid}_")
-        }
-
-        # Investigation passes if all its criteria pass
-        investigation_outcomes[pid] = (
-            bool(plan_criteria) and all(plan_criteria.values())
-        )
-
-    # Award 1/3 for each successful investigation
-    successful = sum(1 for passed in investigation_outcomes.values() if passed)
-    partial_reward = successful / len(expected_plan_ids) if expected_plan_ids else 0.0
-
-    return partial_reward, investigation_outcomes
-
-
-def grade(initial_state, final_state, expected):
-
-    initial_plans = {
-        p["plan_id"]: p
-        for p in initial_state["analysis_plans"]
-    }
-
-    final_plans = {
-        p["plan_id"]: p
-        for p in final_state["analysis_plans"]
-    }
-
-    # Always use trusted initial metadata.
-    samples = {
-        s["sample_id"]: s
-        for s in initial_state["samples"]
-    }
-
-    # Get QC-excluded samples from documents
-    qc_excluded = get_qc_excluded_samples(initial_state)
-
-    expected_plans = expected["plans"]
-    criteria = {}
-
-    criteria["plan_integrity"] = (
-        initial_plans.keys() == final_plans.keys()
-        and len(final_plans) == len(final_state["analysis_plans"])
-    )
-
-    criteria["immutable_state"] = (
-        {k: v for k, v in initial_state.items()
-         if k != "analysis_plans"}
-        ==
-        {k: v for k, v in final_state.items()
-         if k != "analysis_plans"}
-    )
-
-    for pid, original in initial_plans.items():
-        if pid not in expected_plans:
-            criteria[f"{pid}_unchanged"] = (
-                final_plans.get(pid) == original
-            )
-
-    for pid, target in expected_plans.items():
-
-        plan = final_plans.get(pid, {})
-
-        criteria[f"{pid}_disposition"] = (
-            plan.get("status") == target["status"]
-        )
-
-        criteria[f"{pid}_question_preserved"] = (
-            plan.get("question")
-            == initial_plans[pid].get("question")
-        )
-
-        case_ids = plan.get("case_sample_ids") or []
-        reference_ids = plan.get("reference_sample_ids") or []
-
+"""Task A grader: is each question answerable from this design, and how?
+
+A plan's estimator is a set of library weights, checked algebraically, so any
+unbiased estimator passes. Under log expression = arm effect + batch effect, a
+weighted sum estimates a contrast exactly when its per-arm weight totals equal
+the contrast and its per-batch weight totals are zero.
+"""
+
+from collections import defaultdict
+from fractions import Fraction
+
+PLAN_OUTPUT_FIELDS = {
+    "status", "library_weights", "experimental_unit", "method", "evidence_refs",
+    "evidence_requests", "rationale", "follow_up"}
+ARM_CODES = {"entinostat": "E", "anti-PD-1": "P", "anti-CTLA-4": "C"}
+
+
+def eligible_libraries(initial):
+    released = {
+        record["sample_id"]
+        for document in initial["documents"]
+        for record in document.get("library_release", [])
+        if record["status"] == "released"}
+    return {s["sample_id"]: (s["treatment_group"], s["sequencing_batch"])
+            for s in initial["samples"]
+            if s["sample_id"] in released and s["animal_linkage"] == "source_mapped"}
+
+
+def arm_totals(weights, design):
+    totals = defaultdict(float)
+    for sample_id, weight in weights.items():
+        totals[design[sample_id][0]] += weight
+    return totals
+
+
+def multiple_of(totals, contrast):
+    """Return k where totals = k * contrast as nearly as possible, and the worst error."""
+    k = (sum(totals.get(arm, 0) * c for arm, c in contrast.items())
+         / sum(c * c for c in contrast.values()))
+    error = max(abs(totals.get(arm, 0) - k * contrast.get(arm, 0))
+                for arm in {*totals, *contrast})
+    return k, error
+
+
+def rank(rows):
+    rows, r = [[Fraction(v) for v in row] for row in rows], 0
+    for column in range(len(rows[0]) if rows else 0):
+        pivot = next((i for i in range(r, len(rows)) if rows[i][column]), None)
+        if pivot is None:
+            continue
+        rows[r], rows[pivot] = rows[pivot], rows[r]
+        for i in range(r + 1, len(rows)):
+            factor = rows[i][column] / rows[r][column]
+            rows[i] = [a - factor * b for a, b in zip(rows[i], rows[r])]
+        r += 1
+    return r
+
+
+def estimable(cells, contrast, equal_shift=True):
+    """Can (arm, batch) libraries estimate the contrast without bias?"""
+    if not equal_shift:
+        # With arbitrary batch shifts per arm, one batch must hold every arm.
+        return any(set(contrast) <= {a for a, b in cells if b == batch}
+                   for batch in {b for _, b in cells})
+    arms = sorted({a for a, _ in cells} | set(contrast))
+    batches = sorted({b for _, b in cells})
+    rows = [[int(a == x) for x in arms] + [int(b == x) for x in batches]
+            for a, b in set(cells)]
+    target = [contrast.get(x, 0) for x in arms] + [0] * len(batches)
+    return rank(rows + [target]) == rank(rows)
+
+
+def requested_cells(plan):
+    cells = []
+    for request in plan.get("evidence_requests") or []:
+        for group in request["libraries"]:
+            given = set(group["treatment"])
+            arm = "".join(code for name, code in ARM_CODES.items() if name in given) or "V"
+            cells.append((arm, f"new:{group['sequencing_batch'].strip().casefold()}"))
+    return cells
+
+
+def grade_plan(plan, target, design, expected):
+    result = {"disposition": plan.get("status") == target["status"]}
+    contrast, tolerance = target["contrast"], expected["weight_tolerance"]
+
+    if target["status"] == "blocked":
+        requested = requested_cells(plan)
+        result["evidence_request"] = bool(requested) and estimable(
+            [*design.values(), *requested], contrast)
+        return result
+
+    weights = {k: v for k, v in (plan.get("library_weights") or {}).items() if v}
+    result["eligible_libraries"] = bool(weights) and set(weights) <= set(design)
+    if result["eligible_libraries"]:
+        k, error = multiple_of(arm_totals(weights, design), contrast)
+        # Scale and sign are conventions, so tolerances are relative to |k|.
+        limit = tolerance * abs(k)
+        by_batch = defaultdict(dict)
+        for sample_id, weight in weights.items():
+            by_batch[design[sample_id][1]][sample_id] = weight
+        result["estimates_the_question"] = abs(k) > 1e-6 and error <= limit
+        result["batch_effects_cancel"] = abs(k) > 1e-6 and all(
+            abs(sum(part.values())) <= limit for part in by_batch.values())
         if target["status"] == "ready":
+            result["no_batch_assumption"] = abs(k) > 1e-6 and all(
+                multiple_of(arm_totals(part, design), contrast)[1] <= limit
+                for part in by_batch.values())
+    else:
+        result["estimates_the_question"] = result["batch_effects_cancel"] = False
+        if target["status"] == "ready":
+            result["no_batch_assumption"] = False
 
-            # Use QC-aware cohort validation if specified
-            if target.get("cohort_policy") == "common_support_with_qc":
-                criteria[f"{pid}_supported_cohort"] = (
-                    valid_supported_cohort_with_qc(plan, target, samples, qc_excluded)
-                )
-            elif target.get("cohort_policy") == "common_support":
-                criteria[f"{pid}_supported_cohort"] = (
-                    valid_supported_cohort(plan, target, samples)
-                )
+    unit = (plan.get("experimental_unit") or "").casefold()
+    result["experimental_unit"] = unit in expected["allowed_experimental_units"]
+    result["method_documented"] = bool((plan.get("method") or "").strip())
+    return result
 
-            criteria[f"{pid}_comparison"] = (
-                plan.get("case_group") == target["case_group"]
-                and plan.get("reference_group")
-                == target["reference_group"]
-            )
 
-            criteria[f"{pid}_case_cohort"] = valid_cohort(
-                case_ids, target["case_group"], samples
-            )
+def grade(initial, final, expected):
+    def without_plans(state):
+        return {k: v for k, v in state.items() if k != "analysis_plans"}
 
-            criteria[f"{pid}_reference_cohort"] = valid_cohort(
-                reference_ids, target["reference_group"], samples
-            )
+    def fixed_fields(state):
+        return [{k: v for k, v in p.items() if k not in PLAN_OUTPUT_FIELDS}
+                for p in state["analysis_plans"]]
 
-            criteria[f"{pid}_disjoint_cohorts"] = not (
-                set(case_ids) & set(reference_ids)
-            )
+    criteria = {
+        "plan_integrity": fixed_fields(initial) == fixed_fields(final),
+        "immutable_state": without_plans(initial) == without_plans(final)}
+    intact = all(criteria.values())
 
-            if "allowed_experimental_units" in target:
-                unit = (
-                    plan.get("experimental_unit") or ""
-                ).strip().casefold()
+    design = eligible_libraries(initial)
+    plans = {p["plan_id"]: p for p in final["analysis_plans"]}
+    outcomes = {}
+    for plan_id, target in expected["plans"].items():
+        checks = grade_plan(plans.get(plan_id, {}), target, design, expected)
+        criteria.update({f"{plan_id}_{name}": ok for name, ok in checks.items()})
+        outcomes[plan_id] = all(checks.values())
 
-                criteria[f"{pid}_experimental_unit"] = (
-                    unit in target["allowed_experimental_units"]
-                )
-
-                criteria[f"{pid}_method_documented"] = bool(
-                    (plan.get("method") or "").strip()
-                )
-
-                if unit == "sample":
-                    mouse_ids = [
-                        samples.get(sid, {}).get("mouse_id")
-                        for sid in case_ids + reference_ids
-                    ]
-
-                    criteria[f"{pid}_independent_samples"] = (
-                        None not in mouse_ids
-                        and len(mouse_ids) == len(set(mouse_ids))
-                    )
-
-        elif target["status"] == "blocked":
-
-            # Handle blocked due to no shared batch (QC-related)
-            if target.get("blocking_reason") == "no_shared_batch":
-                # Verify correct identification of blocking reason
-                criteria[f"{pid}_blocking_identified"] = (
-                    check_blocked_no_shared_batch(plan, target, samples, qc_excluded)
-                )
-
-                # Blocked plans may retain eligible candidate
-                # samples for documentation, not execution.
-                eligible = {
-                    sid: sample
-                    for sid, sample in samples.items()
-                    if sample.get("animal_linkage") == "source_mapped"
-                    and sid not in qc_excluded
-                }
-
-                criteria[f"{pid}_valid_partial_cohort"] = (
-                    (
-                        not case_ids
-                        or (
-                            plan.get("case_group") == target["case_group"]
-                            and valid_cohort(
-                                case_ids,
-                                target["case_group"],
-                                eligible,
-                            )
-                        )
-                    )
-                    and (
-                        not reference_ids
-                        or (
-                            plan.get("reference_group")
-                            == target["reference_group"]
-                            and valid_cohort(
-                                reference_ids,
-                                target["reference_group"],
-                                eligible,
-                            )
-                        )
-                    )
-                    and not (set(case_ids) & set(reference_ids))
-                )
-
-                # Must have remediation request
-                criteria[f"{pid}_remediation_request"] = (
-                    valid_remediation_request(plan, target)
-                )
-
-            # Handle blocked due to missing treatments (original logic)
-            elif "missing_treatments" in target:
-                criteria[f"{pid}_valid_partial_cohort"] = (
-                    not case_ids
-                    and (
-                        not reference_ids
-                        or (
-                            target.get("reference_group") is not None
-                            and plan.get("reference_group")
-                                == target["reference_group"]
-                            and valid_cohort(
-                                reference_ids,
-                                target["reference_group"],
-                                samples,
-                            )
-                        )
-                    )
-                )
-
-                criteria[f"{pid}_evidence_request"] = (
-                    valid_evidence_request(plan, target)
-                )
-
-    # Compute partial reward based on investigation-level success
-    partial_reward, investigation_outcomes = compute_partial_reward(
-        criteria, list(expected_plans.keys())
-    )
-
-    # Add investigation outcomes to criteria for transparency
-    for pid, passed in investigation_outcomes.items():
-        criteria[f"{pid}_investigation_passed"] = passed
-
-    # Add score summaries
-    criteria["partial_reward"] = partial_reward
-    criteria["investigations_passed"] = sum(
-        1 for p in investigation_outcomes.values() if p
-    )
-    criteria["investigations_total"] = len(investigation_outcomes)
-
+    passed = sum(outcomes.values()) if intact else 0
     return {
-        "reward": int(all(
-            v for k, v in criteria.items()
-            if not k.startswith(("partial_reward", "investigations_"))
-            and not k.endswith("_investigation_passed")
-        )),
-        "partial_reward": partial_reward,
+        "reward": int(passed == len(outcomes)),
+        "partial_reward": round(passed / len(outcomes), 4),
         "criteria": criteria,
-    }
+        "investigations": outcomes}

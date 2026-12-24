@@ -1,0 +1,57 @@
+{
+    "schema_version": 1,
+    "id": "51a2d7f0-5da4-4192-84f6-02938e135f6c",
+    "started_at": "2026-12-23T21:43:41.402400",
+    "updated_at": "2026-12-23T22:28:55.785806",
+    "finished_at": "2026-12-23T22:28:55.785806",
+    "n_total_trials": 10,
+    "stats": {
+        "n_completed_trials": 10,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "claude-code__claude-opus-5__adhoc": {
+                "n_trials": 10,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.1
+                    }
+                ],
+                "pass_at_k": {
+                    "2": 0.20000000000000007,
+                    "4": 0.4,
+                    "5": 0.5,
+                    "8": 0.8,
+                    "10": 1.0
+                },
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "task_b__f2HN5kV",
+                            "task_b__yTWapBC",
+                            "task_b__nHwHfsY",
+                            "task_b__vfKhu9g",
+                            "task_b__Q4jqpCT",
+                            "task_b__4BRRmA3",
+                            "task_b__wZaRKNn",
+                            "task_b__iomCqk2",
+                            "task_b__CMr3PPZ"
+                        ],
+                        "1.0": [
+                            "task_b__D8zHiWw"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 12924891,
+        "n_cache_tokens": 12328088,
+        "n_output_tokens": 267357,
+        "cost_usd": 16.530886499999998
+    }
+}

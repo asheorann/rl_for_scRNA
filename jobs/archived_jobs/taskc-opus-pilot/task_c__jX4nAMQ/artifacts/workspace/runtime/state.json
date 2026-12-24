@@ -1,0 +1,1016 @@
+{
+  "study": {
+    "study_id": "STUDY_C",
+    "title": "Entinostat and checkpoint blockade in a HER2-driven mouse mammary tumor model",
+    "description": "Single-cell RNA sequencing of whole tumors from treated mice. The claims under review concern the addition of anti-PD-1 to entinostat + anti-CTLA-4.",
+    "organism": "Mus musculus",
+    "treatment_groups": {
+      "EC": "entinostat + anti-CTLA-4",
+      "EPC": "entinostat + anti-PD-1 + anti-CTLA-4"
+    }
+  },
+  "samples": [
+    {
+      "sample_id": "S001",
+      "mouse_id": "EC_1",
+      "treatment_group": "EC",
+      "batch": "A",
+      "n_cells": 3665
+    },
+    {
+      "sample_id": "S002",
+      "mouse_id": "EC_2",
+      "treatment_group": "EC",
+      "batch": "A",
+      "n_cells": 2899
+    },
+    {
+      "sample_id": "S003",
+      "mouse_id": "EPC_1",
+      "treatment_group": "EPC",
+      "batch": "A",
+      "n_cells": 3223
+    },
+    {
+      "sample_id": "S004",
+      "mouse_id": "EPC_2",
+      "treatment_group": "EPC",
+      "batch": "A",
+      "n_cells": 5294
+    },
+    {
+      "sample_id": "S005",
+      "mouse_id": "EC_3",
+      "treatment_group": "EC",
+      "batch": "B",
+      "n_cells": 3000
+    },
+    {
+      "sample_id": "S006",
+      "mouse_id": "EC_4",
+      "treatment_group": "EC",
+      "batch": "B",
+      "n_cells": 3330
+    },
+    {
+      "sample_id": "S007",
+      "mouse_id": "EPC_3",
+      "treatment_group": "EPC",
+      "batch": "B",
+      "n_cells": 4465
+    },
+    {
+      "sample_id": "S008",
+      "mouse_id": "EPC_4",
+      "treatment_group": "EPC",
+      "batch": "B",
+      "n_cells": 3180
+    }
+  ],
+  "analysis_plans": [],
+  "findings": [
+    {
+      "finding_id": "F001",
+      "title": "Myeloid depletion",
+      "claim": "Adding anti-PD-1 depletes myeloid cells: EPC tumors contain fewer of them than EC tumors.",
+      "basis": "1,856 myeloid cells were captured from EPC tumors and 2,433 from EC tumors.",
+      "status": "inconclusive",
+      "rationale": "Not assessable from this design (recorded as inconclusive, the nearest available status). The claim is about how many myeloid cells a tumor contains; droplet scRNA-seq measures only the composition of what was recovered, and no tumor masses or total cell yields exist (DOC004). The basis is also self-undermining: EPC libraries are the larger ones (16,162 vs 12,894 cells), so 1,856 vs 2,433 is a proportion argument, not a count argument. Closest measured quantity: myeloid fraction -0.068 [-0.129, -0.008], consistent with depletion but equally with an unchanged myeloid population alongside a larger non-myeloid compartment. See CHR_001.",
+      "analysis_ids": [
+        "ANL_001"
+      ],
+      "evidence_refs": [
+        "DOC004",
+        "CHR_001"
+      ],
+      "follow_up": "absolute_cell_quantification: bead-calibrated flow cytometry with tumor mass, or cell density in sections, to get myeloid cells per unit of tumor. More mice would not help, because the quantity is not measured at all.",
+      "updated_at": "2026-12-24T02:07:48.361981+00:00"
+    },
+    {
+      "finding_id": "F002",
+      "title": "Myeloid representation",
+      "claim": "Myeloid cells make up a smaller share of the cells captured from EPC tumors than of those captured from EC tumors.",
+      "basis": "Myeloid clusters look sparser in the EPC embedding.",
+      "status": "supported",
+      "rationale": "The claim is about the myeloid share of captured cells, which is the target fraction. EPC minus EC = -0.068 [-0.129, -0.008], entirely below zero with mice as replicates. This is the correctly scoped version of what F001 overreaches into. The interval comes close to zero at its upper end and rests on four mice per group. See CHR_001.",
+      "analysis_ids": [
+        "ANL_001"
+      ],
+      "evidence_refs": [
+        "CHR_001"
+      ],
+      "follow_up": "Settled; none required.",
+      "updated_at": "2026-12-24T02:07:51.157757+00:00"
+    },
+    {
+      "finding_id": "F003",
+      "title": "Myeloid Arg1",
+      "claim": "Myeloid cells in EPC tumors express less Arg1 per cell than myeloid cells in EC tumors.",
+      "basis": "Mean Arg1 over all captured cells is lower in EPC.",
+      "status": "inconclusive",
+      "rationale": "Arg1 per myeloid cell is -0.333 [-1.365, +0.698]: compatible with a substantial decrease, no change, and a substantial increase. The stated basis cites the mean over all captured cells, which is the wrong quantity for a per-cell claim and is itself unresolved (-0.089 [-0.264, +0.086]). The cell-level p = 1e-03 in DOC005 treats cells as replicates; with mice as replicates per DOC001, nothing resolves. Between-mouse spread is the limiting factor (EC myeloid means 0.61 to 2.27). See CHR_001.",
+      "analysis_ids": [
+        "ANL_001"
+      ],
+      "evidence_refs": [
+        "CHR_001"
+      ],
+      "follow_up": "additional_biological_replicates: more mice per group to narrow the within-myeloid interval. If Arg1 still overlaps, refined_cell_annotation next, since Arg1 marks a macrophage subset whose share within the broad myeloid label may be what moves.",
+      "updated_at": "2026-12-24T02:07:55.878530+00:00"
+    },
+    {
+      "finding_id": "F004",
+      "title": "Myeloid Cybb",
+      "claim": "The lower Cybb signal in EPC tumors is purely compositional: myeloid cells in the two groups express Cybb at the same level.",
+      "basis": "The Cybb difference shrinks once composition is held fixed.",
+      "status": "refuted",
+      "rationale": "The claim asserts equal within-myeloid Cybb. That interval is -0.316 [-0.509, -0.123] and excludes zero: myeloid cells in EPC express less Cybb per cell. The basis confuses attenuation of the whole-tumor difference (standardized/overall = 0.254) with absence of a per-cell effect; standardizing evaluates both groups at a myeloid share of 0.153, diluting any myeloid-carried effect roughly seven-fold. The effect is the most robust in the set: negative in both batches, negative under every leave-one-out refit, all four EPC mice below all four EC mice, with near-identical myeloid library depth. See CHR_001.",
+      "analysis_ids": [
+        "ANL_003"
+      ],
+      "evidence_refs": [
+        "CHR_001"
+      ],
+      "follow_up": "Settled; none required. The compositional explanation in the claim should be retired.",
+      "updated_at": "2026-12-24T02:08:00.205592+00:00"
+    },
+    {
+      "finding_id": "F005",
+      "title": "Apoe at equal composition",
+      "claim": "At equal cellular composition, Apoe expression is higher in EPC than in EC tumors; the difference in composition masks this.",
+      "basis": "Mean Apoe over all captured cells is lower in EPC, but the direction changes once composition is held fixed.",
+      "status": "inconclusive",
+      "rationale": "At equal composition, Apoe is +7.06 [-30.92, +45.04] in EPC relative to EC: the interval covers zero and both directions. The sign reversal the claim rests on is real in the point estimates (overall -10.5, standardized +7.1) but both sit inside intervals containing zero, so no direction was established before or after standardization. The standardized difference is the least stable quantity measured: +16.6 in batch A, -2.5 in batch B, and -0.3 to +16.8 across leave-one-out refits. No induction is established. See CHR_001.",
+      "analysis_ids": [
+        "ANL_002"
+      ],
+      "evidence_refs": [
+        "CHR_001"
+      ],
+      "follow_up": "additional_biological_replicates: more mice per group, balanced across batches, to narrow the standardized-mean interval and show whether the batch-dependent sign is variance or a real batch effect.",
+      "updated_at": "2026-12-24T02:08:04.627184+00:00"
+    },
+    {
+      "finding_id": "F006",
+      "title": "Mechanism of the Arg1 difference",
+      "claim": "The smaller myeloid share is what drives tumor Arg1 down when anti-PD-1 is added, so restoring the myeloid share would restore Arg1.",
+      "basis": "Arg1 is expressed mainly by myeloid cells.",
+      "status": "inconclusive",
+      "rationale": "Not assessable from this design (recorded as inconclusive, the nearest available status). The claim is causal and counterfactual: that the myeloid share drives tumor Arg1 and that restoring it would restore Arg1. Composition and treatment vary together across mice, so a decomposition of these data is an arithmetic attribution, not a causal one. Separately, the whole-tumor Arg1 difference the mechanism is meant to explain is itself unresolved (-0.089 [-0.264, +0.086]) - there is no established decrease for a mechanism to account for. The composition-associated part is lower in EPC (-0.065 [-0.120, -0.010]), but that is a bookkeeping term, not evidence of causation. See CHR_001.",
+      "analysis_ids": [
+        "ANL_001"
+      ],
+      "evidence_refs": [
+        "CHR_001"
+      ],
+      "follow_up": "population_perturbation: set myeloid abundance directly with treatment held fixed and measure tumor Arg1. Worth doing only after additional_biological_replicates settle F003, since there is currently no Arg1 difference to explain.",
+      "updated_at": "2026-12-24T02:08:09.041791+00:00"
+    }
+  ],
+  "analyses": [
+    {
+      "analysis_id": "ANL_001",
+      "title": "Arg1 in EPC vs EC: myeloid composition / expression decomposition",
+      "sample_ids": [
+        "S001",
+        "S002",
+        "S003",
+        "S004",
+        "S005",
+        "S006",
+        "S007",
+        "S008"
+      ],
+      "experimental_unit": "mouse",
+      "method": "Raw UMI counts, no depth normalization or log transform, per DOC001 v3.0. For each mouse: myeloid fraction p, myeloid mean m, other-cell mean n, overall mean (= p*m + (1-p)*n), contributions p*m and (1-p)*n, and composition-standardized mean p_ref*m + (1-p_ref)*n with p_ref = 0.1530963 (unweighted mean of p over all 8 mice). Cells with zero counts retained in every mean. Group differences are EPC minus EC on the unweighted mouse means, with two-sided 95% Welch unequal-variance t intervals. Robustness by sequencing batch and leave-one-mouse-out on the overall mean.",
+      "input_refs": [
+        "DOC001",
+        "DOC004",
+        "F003",
+        "F006"
+      ],
+      "results": [
+        {
+          "metric": "standardized_to_overall_ratio",
+          "value": 0.2739,
+          "unit": "ratio",
+          "confidence_interval": null,
+          "p_value": null,
+          "additional": {
+            "standardization_effect": "attenuated"
+          }
+        }
+      ],
+      "created_at": "2026-12-24T02:05:49.014689+00:00",
+      "gene": "Arg1",
+      "per_mouse_values": {
+        "EC_1": 0.19399727,
+        "EC_2": 0.3928941,
+        "EC_3": 0.46766667,
+        "EC_4": 0.36906907,
+        "EPC_1": 0.23642569,
+        "EPC_2": 0.23800529,
+        "EPC_3": 0.26786114,
+        "EPC_4": 0.32484277
+      },
+      "comparison": {
+        "gene": "Arg1",
+        "case_group": "EPC",
+        "reference_group": "EC",
+        "per_mouse_values": {
+          "EC_1": 0.19399727,
+          "EC_2": 0.3928941,
+          "EC_3": 0.46766667,
+          "EC_4": 0.36906907,
+          "EPC_1": 0.23642569,
+          "EPC_2": 0.23800529,
+          "EPC_3": 0.26786114,
+          "EPC_4": 0.32484277
+        },
+        "case_mean": 0.26678372,
+        "reference_mean": 0.35590678,
+        "case_sd": 0.04131917,
+        "reference_sd": 0.11582497,
+        "effect": -0.08912305,
+        "t_statistic": -1.44945733,
+        "p_value": 0.22532284
+      },
+      "robustness": {
+        "batch_effects": {
+          "A": -0.05623,
+          "B": -0.12202
+        },
+        "leave_one_out_effects": {
+          "EC_1": -0.14309,
+          "EC_2": -0.07679,
+          "EC_3": -0.05187,
+          "EC_4": -0.08474,
+          "EPC_1": -0.079,
+          "EPC_2": -0.07953,
+          "EPC_3": -0.08948,
+          "EPC_4": -0.10848
+        },
+        "interpretation": "The overall-mean difference is negative in both batches and under every leave-one-out refit, so its sign is stable, but its magnitude swings roughly threefold (-0.052 to -0.143) and the 95% interval includes zero. The whole-tumor Arg1 difference is not resolved by these four mice per group."
+      },
+      "decomposition": {
+        "gene": "Arg1",
+        "target_population": "Myeloid",
+        "case_group": "EPC",
+        "reference_group": "EC",
+        "fraction_unit": "proportion",
+        "reference_fraction": 0.1530963369,
+        "per_mouse": {
+          "EC_1": {
+            "target_fraction": 0.23410641,
+            "target_mean": 0.60606061,
+            "other_mean": 0.06804418,
+            "overall_mean": 0.19399727,
+            "target_contribution": 0.14188267,
+            "other_contribution": 0.0521146,
+            "standardized_mean": 0.15041252
+          },
+          "EC_2": {
+            "target_fraction": 0.20317351,
+            "target_mean": 1.56027165,
+            "other_mean": 0.0952381,
+            "overall_mean": 0.3928941,
+            "target_contribution": 0.31700586,
+            "other_contribution": 0.07588824,
+            "standardized_mean": 0.31952937
+          },
+          "EC_3": {
+            "target_fraction": 0.158,
+            "target_mean": 2.26582278,
+            "other_mean": 0.13024545,
+            "overall_mean": 0.46766667,
+            "target_contribution": 0.358,
+            "other_contribution": 0.10966667,
+            "standardized_mean": 0.45719451
+          },
+          "EC_4": {
+            "target_fraction": 0.15375375,
+            "target_mean": 1.69726562,
+            "other_mean": 0.12775018,
+            "overall_mean": 0.36906907,
+            "target_contribution": 0.26096096,
+            "other_contribution": 0.10810811,
+            "standardized_mean": 0.36803724
+          },
+          "EPC_1": {
+            "target_fraction": 0.15916848,
+            "target_mean": 1.25536062,
+            "other_mean": 0.04354244,
+            "overall_mean": 0.23642569,
+            "target_contribution": 0.19981384,
+            "other_contribution": 0.03661185,
+            "standardized_mean": 0.22906736
+          },
+          "EPC_2": {
+            "target_fraction": 0.10313563,
+            "target_mean": 0.76007326,
+            "other_mean": 0.17796967,
+            "overall_mean": 0.23800529,
+            "target_contribution": 0.07839063,
+            "other_contribution": 0.15961466,
+            "standardized_mean": 0.2670876
+          },
+          "EPC_3": {
+            "target_fraction": 0.09204927,
+            "target_mean": 1.22141119,
+            "other_mean": 0.17118895,
+            "overall_mean": 0.26786114,
+            "target_contribution": 0.11243001,
+            "other_contribution": 0.15543113,
+            "standardized_mean": 0.33197413
+          },
+          "EPC_4": {
+            "target_fraction": 0.12138365,
+            "target_mean": 1.55958549,
+            "other_mean": 0.15425913,
+            "overall_mean": 0.32484277,
+            "target_contribution": 0.18930818,
+            "other_contribution": 0.13553459,
+            "standardized_mean": 0.36940945
+          }
+        },
+        "group_differences": {
+          "target_fraction": {
+            "estimate": -0.06832416,
+            "ci_low": -0.12851051,
+            "ci_high": -0.00813782
+          },
+          "target_mean": {
+            "estimate": -0.33324752,
+            "ci_low": -1.36450911,
+            "ci_high": 0.69801407
+          },
+          "other_mean": {
+            "estimate": 0.03142057,
+            "ci_low": -0.06279593,
+            "ci_high": 0.12563707
+          },
+          "overall_mean": {
+            "estimate": -0.08912305,
+            "ci_low": -0.26439437,
+            "ci_high": 0.08614826
+          },
+          "target_contribution": {
+            "estimate": -0.12447671,
+            "ci_low": -0.26660191,
+            "ci_high": 0.01764849
+          },
+          "other_contribution": {
+            "estimate": 0.03535366,
+            "ci_low": -0.05109493,
+            "ci_high": 0.12180224
+          },
+          "standardized_mean": {
+            "estimate": -0.02440878,
+            "ci_low": -0.2172962,
+            "ci_high": 0.16847864
+          },
+          "composition_associated": {
+            "estimate": -0.06471428,
+            "ci_low": -0.11958842,
+            "ci_high": -0.00984014
+          }
+        }
+      }
+    },
+    {
+      "analysis_id": "ANL_002",
+      "title": "Apoe in EPC vs EC: myeloid composition / expression decomposition",
+      "sample_ids": [
+        "S001",
+        "S002",
+        "S003",
+        "S004",
+        "S005",
+        "S006",
+        "S007",
+        "S008"
+      ],
+      "experimental_unit": "mouse",
+      "method": "Raw UMI counts, no depth normalization or log transform, per DOC001 v3.0. For each mouse: myeloid fraction p, myeloid mean m, other-cell mean n, overall mean (= p*m + (1-p)*n), contributions p*m and (1-p)*n, and composition-standardized mean p_ref*m + (1-p_ref)*n with p_ref = 0.1530963 (unweighted mean of p over all 8 mice). Cells with zero counts retained in every mean. Group differences are EPC minus EC on the unweighted mouse means, with two-sided 95% Welch unequal-variance t intervals. Robustness by sequencing batch and leave-one-mouse-out on the overall mean.",
+      "input_refs": [
+        "DOC001",
+        "DOC004",
+        "F005"
+      ],
+      "results": [
+        {
+          "metric": "standardized_to_overall_ratio",
+          "value": -0.671,
+          "unit": "ratio",
+          "confidence_interval": null,
+          "p_value": null,
+          "additional": {
+            "standardization_effect": "reversed",
+            "note": "Sign reversal is in the point estimates only; both the overall and the standardized interval include zero."
+          }
+        }
+      ],
+      "created_at": "2026-12-24T02:06:12.725019+00:00",
+      "gene": "Apoe",
+      "per_mouse_values": {
+        "EC_1": 102.03765348,
+        "EC_2": 70.4929286,
+        "EC_3": 45.81533333,
+        "EC_4": 86.48228228,
+        "EPC_1": 69.59975178,
+        "EPC_2": 88.81129581,
+        "EPC_3": 65.54893617,
+        "EPC_4": 38.79371069
+      },
+      "comparison": {
+        "gene": "Apoe",
+        "case_group": "EPC",
+        "reference_group": "EC",
+        "per_mouse_values": {
+          "EC_1": 102.03765348,
+          "EC_2": 70.4929286,
+          "EC_3": 45.81533333,
+          "EC_4": 86.48228228,
+          "EPC_1": 69.59975178,
+          "EPC_2": 88.81129581,
+          "EPC_3": 65.54893617,
+          "EPC_4": 38.79371069
+        },
+        "case_mean": 65.68842361,
+        "reference_mean": 76.20704942,
+        "case_sd": 20.6018668,
+        "reference_sd": 24.0076939,
+        "effect": -10.51862581,
+        "t_statistic": -0.66498828,
+        "p_value": 0.53132087
+      },
+      "robustness": {
+        "batch_effects": {
+          "A": -7.05977,
+          "B": -13.97748
+        },
+        "leave_one_out_effects": {
+          "EC_1": -1.90842,
+          "EC_2": -12.42333,
+          "EC_3": -20.6492,
+          "EC_4": -7.09355,
+          "EPC_1": -11.8224,
+          "EPC_2": -18.22625,
+          "EPC_3": -10.47213,
+          "EPC_4": -1.55372
+        },
+        "interpretation": "The overall-mean difference stays negative in both batches and under every leave-one-out refit, but its magnitude varies more than tenfold (-1.6 to -20.6) and the 95% interval spans zero widely. The standardized-mean difference, the quantity F005 is about, is even less stable: it flips sign across batches (A +16.6, B -2.5) and across leave-one-out refits (-0.3 to +16.8), so its positive point estimate carries no weight."
+      },
+      "decomposition": {
+        "gene": "Apoe",
+        "target_population": "Myeloid",
+        "case_group": "EPC",
+        "reference_group": "EC",
+        "fraction_unit": "proportion",
+        "reference_fraction": 0.1530963369,
+        "per_mouse": {
+          "EC_1": {
+            "target_fraction": 0.23410641,
+            "target_mean": 320.38344988,
+            "other_mean": 35.29711436,
+            "overall_mean": 102.03765348,
+            "target_contribution": 75.00381992,
+            "other_contribution": 27.03383356,
+            "standardized_mean": 78.94278804
+          },
+          "EC_2": {
+            "target_fraction": 0.20317351,
+            "target_mean": 281.13921902,
+            "other_mean": 16.78268398,
+            "overall_mean": 70.4929286,
+            "target_contribution": 57.12004139,
+            "other_contribution": 13.3728872,
+            "standardized_mean": 57.25470114
+          },
+          "EC_3": {
+            "target_fraction": 0.158,
+            "target_mean": 217.08016878,
+            "other_mean": 13.67775139,
+            "overall_mean": 45.81533333,
+            "target_contribution": 34.29866667,
+            "other_contribution": 11.51666667,
+            "standardized_mean": 44.81791641
+          },
+          "EC_4": {
+            "target_fraction": 0.15375375,
+            "target_mean": 378.44335938,
+            "other_mean": 33.43612491,
+            "overall_mean": 86.48228228,
+            "target_contribution": 58.18708709,
+            "other_contribution": 28.2951952,
+            "standardized_mean": 86.25546873
+          },
+          "EPC_1": {
+            "target_fraction": 0.15916848,
+            "target_mean": 324.4288499,
+            "other_mean": 21.36088561,
+            "overall_mean": 69.59975178,
+            "target_contribution": 51.6388458,
+            "other_contribution": 17.96090599,
+            "standardized_mean": 67.75948079
+          },
+          "EPC_2": {
+            "target_fraction": 0.10313563,
+            "target_mean": 320.16117216,
+            "other_mean": 62.20703454,
+            "overall_mean": 88.81129581,
+            "target_contribution": 33.02002267,
+            "other_contribution": 55.79127314,
+            "standardized_mean": 101.69886811
+          },
+          "EPC_3": {
+            "target_fraction": 0.09204927,
+            "target_mean": 301.3892944,
+            "other_mean": 41.63912185,
+            "overall_mean": 65.54893617,
+            "target_contribution": 27.74266517,
+            "other_contribution": 37.806271,
+            "standardized_mean": 81.40592179
+          },
+          "EPC_4": {
+            "target_fraction": 0.12138365,
+            "target_mean": 200.7357513,
+            "other_mean": 16.42090193,
+            "overall_mean": 38.79371069,
+            "target_contribution": 24.36603774,
+            "other_contribution": 14.42767296,
+            "standardized_mean": 44.63883022
+          }
+        },
+        "group_differences": {
+          "target_fraction": {
+            "estimate": -0.06832416,
+            "ci_low": -0.12851051,
+            "ci_high": -0.00813782
+          },
+          "target_mean": {
+            "estimate": -12.58278232,
+            "ci_low": -122.50904395,
+            "ci_high": 97.34347931
+          },
+          "other_mean": {
+            "estimate": 10.60856733,
+            "ci_low": -20.74875511,
+            "ci_high": 41.96588976
+          },
+          "overall_mean": {
+            "estimate": -10.51862581,
+            "ci_low": -49.4405479,
+            "ci_high": 28.40329628
+          },
+          "target_contribution": {
+            "estimate": -21.96051092,
+            "ci_low": -47.84226157,
+            "ci_high": 3.92123972
+          },
+          "other_contribution": {
+            "estimate": 11.44188511,
+            "ci_low": -17.29778771,
+            "ci_high": 40.18155794
+          },
+          "standardized_mean": {
+            "estimate": 7.05805665,
+            "ci_low": -30.92159336,
+            "ci_high": 45.03770665
+          },
+          "composition_associated": {
+            "estimate": -17.57668245,
+            "ci_low": -34.44989599,
+            "ci_high": -0.70346892
+          }
+        }
+      }
+    },
+    {
+      "analysis_id": "ANL_003",
+      "title": "Cybb in EPC vs EC: myeloid composition / expression decomposition",
+      "sample_ids": [
+        "S001",
+        "S002",
+        "S003",
+        "S004",
+        "S005",
+        "S006",
+        "S007",
+        "S008"
+      ],
+      "experimental_unit": "mouse",
+      "method": "Raw UMI counts, no depth normalization or log transform, per DOC001 v3.0. For each mouse: myeloid fraction p, myeloid mean m, other-cell mean n, overall mean (= p*m + (1-p)*n), contributions p*m and (1-p)*n, and composition-standardized mean p_ref*m + (1-p_ref)*n with p_ref = 0.1530963 (unweighted mean of p over all 8 mice). Cells with zero counts retained in every mean. Group differences are EPC minus EC on the unweighted mouse means, with two-sided 95% Welch unequal-variance t intervals. Robustness by sequencing batch and leave-one-mouse-out, reported for the within-myeloid mean because that is the quantity F004 is about.",
+      "input_refs": [
+        "DOC001",
+        "DOC004",
+        "F004"
+      ],
+      "results": [
+        {
+          "metric": "standardized_to_overall_ratio",
+          "value": 0.2536,
+          "unit": "ratio",
+          "confidence_interval": null,
+          "p_value": null,
+          "additional": {
+            "standardization_effect": "attenuated",
+            "note": "Attenuation of the whole-tumor difference coexists with a resolved within-myeloid decrease; the two are not in conflict, because standardization holds the myeloid share at 0.153 where myeloid cells carry only a small part of the whole-tumor mean."
+          }
+        },
+        {
+          "metric": "overall_mean_p_value",
+          "value": 0.03497794,
+          "unit": null,
+          "confidence_interval": null,
+          "p_value": 0.03497794,
+          "additional": null
+        }
+      ],
+      "created_at": "2026-12-24T02:06:38.114775+00:00",
+      "gene": "Cybb",
+      "per_mouse_values": {
+        "EC_1": 0.43519782,
+        "EC_2": 0.33011383,
+        "EC_3": 0.30566667,
+        "EC_4": 0.32762763,
+        "EPC_1": 0.23084083,
+        "EPC_2": 0.30241783,
+        "EPC_3": 0.26293393,
+        "EPC_4": 0.19528302
+      },
+      "comparison": {
+        "gene": "Cybb",
+        "case_group": "EPC",
+        "reference_group": "EC",
+        "per_mouse_values": {
+          "EC_1": 1.40559441,
+          "EC_2": 1.26315789,
+          "EC_3": 1.46413502,
+          "EC_4": 1.53320312,
+          "EPC_1": 1.0331384,
+          "EPC_2": 1.10622711,
+          "EPC_3": 1.25060827,
+          "EPC_4": 1.01295337
+        },
+        "case_mean": 1.10073179,
+        "reference_mean": 1.41652261,
+        "case_sd": 0.11093883,
+        "reference_sd": 0.11548594,
+        "effect": -0.31579082,
+        "t_statistic": -4.01358,
+        "p_value": 0.00706907
+      },
+      "robustness": {
+        "batch_effects": {
+          "A": -0.26469,
+          "B": -0.36689
+        },
+        "leave_one_out_effects": {
+          "EC_1": -0.31943,
+          "EC_2": -0.36691,
+          "EC_3": -0.29992,
+          "EC_4": -0.2769,
+          "EPC_1": -0.29326,
+          "EPC_2": -0.31762,
+          "EPC_3": -0.36575,
+          "EPC_4": -0.28653
+        },
+        "interpretation": "The within-myeloid Cybb difference is negative in both batches and under every leave-one-out refit, in a narrow band (-0.28 to -0.37) that never approaches zero, and every one of the four EPC mice sits below every one of the four EC mice. This is the most robust effect in the set. Median myeloid library depth is near-identical between groups (6361 vs 6385 UMI), so the raw-count difference is not a depth artefact."
+      },
+      "decomposition": {
+        "gene": "Cybb",
+        "target_population": "Myeloid",
+        "case_group": "EPC",
+        "reference_group": "EC",
+        "fraction_unit": "proportion",
+        "reference_fraction": 0.1530963369,
+        "per_mouse": {
+          "EC_1": {
+            "target_fraction": 0.23410641,
+            "target_mean": 1.40559441,
+            "other_mean": 0.13858212,
+            "overall_mean": 0.43519782,
+            "target_contribution": 0.32905866,
+            "other_contribution": 0.10613915,
+            "standardized_mean": 0.33255706
+          },
+          "EC_2": {
+            "target_fraction": 0.20317351,
+            "target_mean": 1.26315789,
+            "other_mean": 0.09220779,
+            "overall_mean": 0.33011383,
+            "target_contribution": 0.25664022,
+            "other_contribution": 0.07347361,
+            "standardized_mean": 0.27147596
+          },
+          "EC_3": {
+            "target_fraction": 0.158,
+            "target_mean": 1.46413502,
+            "other_mean": 0.08828187,
+            "overall_mean": 0.30566667,
+            "target_contribution": 0.23133333,
+            "other_contribution": 0.07433333,
+            "standardized_mean": 0.29891995
+          },
+          "EC_4": {
+            "target_fraction": 0.15375375,
+            "target_mean": 1.53320312,
+            "other_mean": 0.10858765,
+            "overall_mean": 0.32762763,
+            "target_contribution": 0.23573574,
+            "other_contribution": 0.09189189,
+            "standardized_mean": 0.32669106
+          },
+          "EPC_1": {
+            "target_fraction": 0.15916848,
+            "target_mean": 1.0331384,
+            "other_mean": 0.07896679,
+            "overall_mean": 0.23084083,
+            "target_contribution": 0.16444307,
+            "other_contribution": 0.06639777,
+            "standardized_mean": 0.22504697
+          },
+          "EPC_2": {
+            "target_fraction": 0.10313563,
+            "target_mean": 1.10622711,
+            "other_mean": 0.20998315,
+            "overall_mean": 0.30241783,
+            "target_contribution": 0.11409142,
+            "other_contribution": 0.18832641,
+            "standardized_mean": 0.34719482
+          },
+          "EPC_3": {
+            "target_fraction": 0.09204927,
+            "target_mean": 1.25060827,
+            "other_mean": 0.16280217,
+            "overall_mean": 0.26293393,
+            "target_contribution": 0.11511758,
+            "other_contribution": 0.14781635,
+            "standardized_mean": 0.3293413
+          },
+          "EPC_4": {
+            "target_fraction": 0.12138365,
+            "target_mean": 1.01295337,
+            "other_mean": 0.08231926,
+            "overall_mean": 0.19528302,
+            "target_contribution": 0.12295597,
+            "other_contribution": 0.07232704,
+            "standardized_mean": 0.22479593
+          }
+        },
+        "group_differences": {
+          "target_fraction": {
+            "estimate": -0.06832416,
+            "ci_low": -0.12851051,
+            "ci_high": -0.00813782
+          },
+          "target_mean": {
+            "estimate": -0.31579082,
+            "ci_low": -0.50850777,
+            "ci_high": -0.12307388
+          },
+          "other_mean": {
+            "estimate": 0.02660298,
+            "ci_low": -0.07029244,
+            "ci_high": 0.12349841
+          },
+          "overall_mean": {
+            "estimate": -0.10178258,
+            "ci_low": -0.19341121,
+            "ci_high": -0.01015395
+          },
+          "target_contribution": {
+            "estimate": -0.13403998,
+            "ci_low": -0.20184193,
+            "ci_high": -0.06623802
+          },
+          "other_contribution": {
+            "estimate": 0.03225739,
+            "ci_low": -0.05909663,
+            "ci_high": 0.12361142
+          },
+          "standardized_mean": {
+            "estimate": -0.02581625,
+            "ci_low": -0.12464669,
+            "ci_high": 0.07301418
+          },
+          "composition_associated": {
+            "estimate": -0.07596633,
+            "ci_low": -0.14853703,
+            "ci_high": -0.00339563
+          }
+        }
+      }
+    }
+  ],
+  "characterizations": [
+    {
+      "characterization_id": "CHR_001",
+      "markers": [
+        {
+          "gene": "Arg1",
+          "analysis_id": "ANL_001",
+          "standardization_effect": "attenuated",
+          "within_target_difference": "unresolved",
+          "standardized_difference": "unresolved",
+          "composition_component": "lower_in_case",
+          "interpretation": "Arg1: the only resolved piece of the Arg1 decomposition is the composition-associated part (-0.065 [-0.120, -0.010]), which follows from the lower myeloid share. Everything about expression is unresolved: within myeloid -0.333 [-1.365, +0.698], standardized -0.024 [-0.217, +0.168], and even the whole-tumor overall mean -0.089 [-0.264, +0.086] fails to exclude zero. Standardization removes 73% of the point estimate, but 73% of an unresolved difference is not evidence that myeloid expression is unchanged, nor that composition explains the gap. Within-myeloid Arg1 varies five-fold between EC mice (0.61 to 2.27), which is what makes the interval so wide."
+        },
+        {
+          "gene": "Apoe",
+          "analysis_id": "ANL_002",
+          "standardization_effect": "reversed",
+          "within_target_difference": "unresolved",
+          "standardized_difference": "unresolved",
+          "composition_component": "lower_in_case",
+          "interpretation": "Apoe: standardization reverses the sign of the point estimate (overall -10.5, standardized +7.1, ratio -0.67), and the composition-associated part is resolved and lower in EPC (-17.6 [-34.4, -0.70]). But neither the overall difference (-10.5 [-49.4, +28.4]) nor the standardized one (+7.1 [-30.9, +45.0]) excludes zero, so the reversal is a movement of a point estimate inside an interval that always contained zero, not a change of direction between two established directions. The standardized difference is also the least stable quantity in the set: it flips sign across batches and across leave-one-out refits."
+        },
+        {
+          "gene": "Cybb",
+          "analysis_id": "ANL_003",
+          "standardization_effect": "attenuated",
+          "within_target_difference": "lower_in_case",
+          "standardized_difference": "unresolved",
+          "composition_component": "lower_in_case",
+          "interpretation": "Cybb: this is the one marker where expression itself is resolved. Myeloid cells in EPC tumors express less Cybb per cell than in EC tumors, -0.316 [-0.509, -0.123], with all four EPC mice below all four EC mice and near-identical myeloid library depth between groups. The whole-tumor difference is also resolved (-0.102 [-0.193, -0.010]) and the composition-associated part is lower in EPC (-0.076 [-0.149, -0.003]). Standardization attenuates the whole-tumor difference to 25% of its size and the standardized difference is unresolved, but that attenuation is arithmetic, not biological: standardizing holds the myeloid share at 0.153, where myeloid cells carry only about a seventh of the whole-tumor mean, so a real per-cell change is diluted. Attenuation of the whole-tumor gap and a genuine within-myeloid decrease hold at the same time."
+        }
+      ],
+      "claims": [
+        {
+          "finding_id": "F001",
+          "disposition": "not_assessable",
+          "evidence": [
+            {
+              "analysis_id": "ANL_001",
+              "measure": "target_fraction",
+              "gene": "Arg1",
+              "value": {
+                "estimate": -0.06832416,
+                "ci_low": -0.12851051,
+                "ci_high": -0.00813782
+              }
+            }
+          ],
+          "rationale": "Read as written, F001 is about how many myeloid cells a tumor contains. Droplet scRNA-seq measures only the composition of what was recovered: cell yield depends on loading and recovery, cell types differ in how well they survive dissociation, and DOC004 records that no tumor masses or total cell yields exist in the registry. The raw counts in the finding's basis (1,856 vs 2,433) cannot be read as abundance, and in fact the EPC libraries are the larger ones (16,162 vs 12,894 cells), so a smaller myeloid count there is a statement about proportions, not numbers per tumor. No interval computable from these data settles it. The closest measured quantity is the myeloid fraction, -0.068 [-0.129, -0.008]: EPC tumors yield a smaller myeloid share, which is consistent with depletion but equally consistent with an unchanged myeloid population alongside expansion of another compartment."
+        },
+        {
+          "finding_id": "F002",
+          "disposition": "supported",
+          "evidence": [
+            {
+              "analysis_id": "ANL_001",
+              "measure": "target_fraction",
+              "gene": "Arg1",
+              "value": {
+                "estimate": -0.06832416,
+                "ci_low": -0.12851051,
+                "ci_high": -0.00813782
+              }
+            }
+          ],
+          "rationale": "F002 is about the myeloid share of captured cells, which is exactly the target fraction. The EPC minus EC difference is -0.068 [-0.129, -0.008], entirely below zero, so the share is lower in EPC. This is the correctly scoped version of the claim F001 overreaches into. Note that the interval is close to zero at its upper end and rests on four mice per group."
+        },
+        {
+          "finding_id": "F003",
+          "disposition": "inconclusive",
+          "evidence": [
+            {
+              "analysis_id": "ANL_001",
+              "measure": "target_mean",
+              "gene": "Arg1",
+              "value": {
+                "estimate": -0.33324752,
+                "ci_low": -1.36450911,
+                "ci_high": 0.69801407
+              }
+            }
+          ],
+          "rationale": "F003 is about Arg1 per myeloid cell, which is the within-myeloid mean: -0.333 [-1.365, +0.698]. The interval spans zero and is wide in both directions, so the data are compatible with a substantial decrease, no change, and a substantial increase. The finding's basis is also the wrong quantity: it cites the mean over all captured cells, which mixes the myeloid share into the number, and which is itself unresolved here (-0.089 [-0.264, +0.086]). The cell-level p = 1e-03 quoted in DOC005 treats cells as replicates; with mice as replicates, as DOC001 requires, the comparison does not resolve."
+        },
+        {
+          "finding_id": "F004",
+          "disposition": "contradicted",
+          "evidence": [
+            {
+              "analysis_id": "ANL_003",
+              "measure": "target_mean",
+              "gene": "Cybb",
+              "value": {
+                "estimate": -0.31579082,
+                "ci_low": -0.50850777,
+                "ci_high": -0.12307388
+              }
+            }
+          ],
+          "rationale": "F004 asserts that myeloid cells in the two groups express Cybb at the same level. That is a claim of no difference in the within-myeloid mean, and the interval for that quantity, -0.316 [-0.509, -0.123], excludes zero. Myeloid Cybb is lower in EPC. The claim's basis - that the Cybb difference shrinks once composition is held fixed - is true of the whole-tumor mean (standardized to overall ratio 0.254) but does not imply the within-myeloid means are equal: standardizing evaluates both groups at a myeloid share of 0.153, which shrinks any myeloid-carried effect to about a seventh of its per-cell size. The effect is also the most robust in the set: negative in both batches, negative under every leave-one-out refit, and separating all four EPC mice from all four EC mice."
+        },
+        {
+          "finding_id": "F005",
+          "disposition": "inconclusive",
+          "evidence": [
+            {
+              "analysis_id": "ANL_002",
+              "measure": "standardized_mean",
+              "gene": "Apoe",
+              "value": {
+                "estimate": 7.05805665,
+                "ci_low": -30.92159336,
+                "ci_high": 45.03770665
+              }
+            }
+          ],
+          "rationale": "F005 is about Apoe at equal cellular composition, which is the composition-standardized mean: +7.06 [-30.92, +45.04]. The interval covers zero and both directions, so the data neither show the claimed higher-in-EPC expression nor rule it out. The sign reversal the claim rests on is real in the point estimates (overall -10.5, standardized +7.1) but both of those estimates sit inside intervals that contain zero, so nothing reversed between two established directions. The standardized difference is additionally the least stable quantity measured: it is +16.6 in batch A and -2.5 in batch B, and ranges from -0.3 to +16.8 across leave-one-out refits."
+        },
+        {
+          "finding_id": "F006",
+          "disposition": "not_assessable",
+          "evidence": [
+            {
+              "analysis_id": "ANL_001",
+              "measure": "composition_associated",
+              "gene": "Arg1",
+              "value": {
+                "estimate": -0.06471428,
+                "ci_low": -0.11958842,
+                "ci_high": -0.00984014
+              }
+            },
+            {
+              "analysis_id": "ANL_001",
+              "measure": "overall_mean",
+              "gene": "Arg1",
+              "value": {
+                "estimate": -0.08912305,
+                "ci_low": -0.26439437,
+                "ci_high": 0.08614826
+              }
+            }
+          ],
+          "rationale": "F006 makes a causal and counterfactual claim: that the myeloid share drives tumor Arg1, and that restoring the share would restore Arg1. These data are observational, with composition and treatment varying together across mice, so no decomposition of them can identify what would happen under an intervention that sets myeloid abundance. The decomposition is an arithmetic attribution, not a causal one. Two measured quantities bear on it and neither helps the claim: the composition-associated part of Arg1 is lower in EPC, -0.065 [-0.120, -0.010], but the whole-tumor Arg1 difference the mechanism is supposed to explain is itself unresolved, -0.089 [-0.264, +0.086]. There is no established Arg1 decrease here for a mechanism to account for."
+        }
+      ],
+      "follow_up": [
+        {
+          "finding_id": "F001",
+          "uncertainty": "Whether EPC tumors contain fewer myeloid cells, or the same number alongside a larger non-myeloid compartment, is not identifiable from droplet scRNA-seq: captured cell counts reflect loading, recovery and differential dissociation survival, and no tumor masses or total yields exist. Bead-calibrated flow cytometry with tumor mass, or cell density in sections, would give myeloid cells per unit of tumor and separate depletion from a shift in share. More mice would not help, because the quantity is not measured at all.",
+          "measurement": "absolute_cell_quantification"
+        },
+        {
+          "finding_id": "F003",
+          "uncertainty": "The direction of per-myeloid-cell Arg1 is unknown. The within-myeloid interval, -0.333 [-1.365, +0.698], is wide because mice differ enormously: EC myeloid means run 0.61 to 2.27 and EPC 0.76 to 1.56, with the groups fully overlapping. The cells are already there in large numbers, so the limit is between-mouse variance, not counting noise; more mice per group would narrow the interval. If the extra mice leave Arg1 still overlapping, refined annotation of the myeloid label would be the next step, since Arg1 marks a macrophage subset whose share within myeloid may be what is moving.",
+          "measurement": "additional_biological_replicates"
+        },
+        {
+          "finding_id": "F005",
+          "uncertainty": "Whether Apoe is higher in EPC at equal composition is unknown. The standardized interval, +7.06 [-30.92, +45.04], is dominated by mouse-to-mouse spread (EPC standardized means 44.6 to 101.7, EC 44.8 to 86.3) and the estimate flips sign between batches and under leave-one-out. More mice per group would narrow it; balancing the added mice across batches would also show whether the batch-dependent sign is variance or a real batch effect.",
+          "measurement": "additional_biological_replicates"
+        },
+        {
+          "finding_id": "F006",
+          "uncertainty": "Whether the myeloid share causes the tumor Arg1 level cannot be read off data in which composition and treatment move together. An experiment that sets myeloid abundance directly with treatment held fixed - myeloid depletion or restoration under EPC - and then measures tumor Arg1 would test the counterfactual the claim asserts. Note this is worth doing only once there is an Arg1 difference to explain; the whole-tumor Arg1 difference is currently unresolved, so additional replicates on F003 should come first.",
+          "measurement": "population_perturbation"
+        }
+      ],
+      "summary": "Across Arg1, Apoe and Cybb, the data resolve composition but mostly not expression, and the one place where expression is resolved is the opposite of what the team expected.\n\nComposition. The myeloid share of captured cells is lower in EPC, -0.068 [-0.129, -0.008]. That is the whole of what these data establish about cells being present. It supports F002 and does not reach F001: captured cell counts are not abundances, and EPC libraries are the larger ones (16,162 vs 12,894 cells), so the raw 1,856-vs-2,433 comparison in the memo is a proportion argument dressed as a count argument.\n\nExpression. For Arg1 and Apoe nothing about expression resolves - within-myeloid, standardized, and in Arg1's case even the whole-tumor mean all have intervals spanning zero, because between-mouse variance is large (EC myeloid Arg1 means range 0.61 to 2.27). For Cybb, within-myeloid expression is resolved and lower in EPC, -0.316 [-0.509, -0.123], with all four EPC mice below all four EC mice.\n\nWhere the first-pass memo goes wrong. It treats attenuation under standardization as evidence that nothing changes inside myeloid cells. That inference fails in both directions here. For Cybb it is contradicted outright: 75% attenuation of the whole-tumor gap coexists with a resolved per-cell decrease, because standardizing evaluates both groups at a myeloid share of 0.153, where myeloid cells carry only about a seventh of the whole-tumor mean and so dilute any real per-cell effect roughly seven-fold. For Arg1, attenuation is computed on a whole-tumor difference that does not itself exclude zero, so the 73% figure is a ratio of two unresolved numbers and supports neither a composition explanation nor the mechanism in F006. The memo's p-values (1e-03, 3e-15) are cell-level; with mice as replicates, as DOC001 requires, Arg1 does not resolve at any level. The Apoe reversal is real in the point estimates but both estimates lie inside intervals containing zero, and the standardized difference flips sign between batches, so there is no hidden induction established - only an unresolved quantity whose point estimate moved.\n\nWhat remains open. F003 and F005 are limited by between-mouse variance and need more mice. F001 needs a measurement this assay cannot make - absolute myeloid cells per unit of tumor. F006 asks a causal question that no decomposition of observational data can answer and that is premature regardless, since there is no established Arg1 difference for a mechanism to explain.",
+      "created_at": "2026-12-24T02:07:40.824641+00:00"
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "DOC001",
+      "title": "Composition and Expression: Measurement Definitions",
+      "document_type": "standard",
+      "version": "3.0",
+      "content": "Scope. Defines the quantities used to relate a gene's expression across a whole captured sample to the cells that make up the sample.\n\nPer-mouse quantities. Expression is the raw UMI count, without depth normalization or log transformation. For one gene, one target population and one mouse:\n- target fraction p: target cells / all captured cells\n- target mean m: arithmetic mean expression over target cells\n- other mean n: arithmetic mean expression over all remaining cells\n- overall mean: arithmetic mean expression over all captured cells, which equals p*m + (1-p)*n\n- target contribution p*m, and other contribution (1-p)*n\nCells with no counts for the gene are observations and stay in every mean.\n\nComposition-standardized mean. p_ref*m + (1-p_ref)*n, where p_ref is the unweighted mean of p over all mice in the two groups being compared. It describes what the overall mean would be if every mouse had the same target fraction and its own m and n. The composition-associated part of a mouse's overall mean is overall mean minus standardized mean.\n\nGroup differences. The unweighted mean of the mouse values in the case group minus that in the reference group. The case group is the one receiving the added agent. Mice are the replicates. Report the two-sided 95% confidence interval from Welch's unequal-variance t procedure on the mouse values. Intervals are nominal and are not adjusted for the number of quantities examined.\n\nDescribing a decomposition. A difference is lower or higher in the case group when its interval lies entirely on that side of zero, and unresolved otherwise. The effect of standardization is described from the point estimates, using the ratio of the standardized to the observed overall difference: reversed below 0, attenuated from 0 to 0.8, retained from 0.8 to 1.2, amplified above 1.2."
+    },
+    {
+      "document_id": "DOC002",
+      "title": "Assessing a Claim",
+      "document_type": "standard",
+      "version": "2.1",
+      "content": "Identify the quantity or relationship that a claim, read as written, is about. Then assess the claim against the evidence on that quantity.\n\n- supported: the study measures it, and the 95% interval lies entirely where the claim says it should.\n- contradicted: the study measures it, and the 95% interval lies entirely where the claim says it should not. A claim of no difference is contradicted by an interval that excludes zero.\n- inconclusive: the study measures it, but the interval is compatible with the claim being true and with it being false. An interval that includes zero does not show that a difference is absent.\n- not_assessable: the claim turns on something the study did not measure or that its design cannot identify, so no interval computed from these data could settle it.\n\nCite the registered group difference that bears most directly on the claim. For a claim that is not assessable, cite the closest quantity that was measured.\n\nA claim that is inconclusive or not assessable is open. Each open claim gets one follow-up: the measurement that addresses what currently prevents a decision. Settled claims do not need one."
+    },
+    {
+      "document_id": "DOC003",
+      "title": "Follow-up Measurement Catalogue",
+      "document_type": "catalogue",
+      "version": "1.4",
+      "content": "- additional_biological_replicates: the same assay on more mice per group. Narrows intervals that are wide because mice differ.\n- deeper_sequencing: more reads from the existing libraries. Reduces counting noise within the cells already captured.\n- refined_cell_annotation: subclustering of the cells already captured. Separates subtypes within the four broad labels.\n- absolute_cell_quantification: cells per unit of tumor, by bead-calibrated flow cytometry with tumor mass or by cell density in tissue sections.\n- population_perturbation: an experiment that sets the abundance of one population directly, with treatment held fixed, and measures the outcome."
+    },
+    {
+      "document_id": "DOC004",
+      "title": "Expression Dataset Notes",
+      "document_type": "data_note",
+      "version": "3.0",
+      "content": "Whole tumors were dissociated and profiled by droplet-based single-cell RNA sequencing. Each sample is one tumor from one mouse. Libraries were sequenced in two batches, A and B.\n\nThe dataset holds raw UMI counts for a panel of genes. The total_counts field is each cell's UMI total over the whole transcriptome, not over the panel. Raw UMI means are not corrected for differences in library depth.\n\nHow many cells a library yields depends on loading and recovery. Cell types can also differ in how well they survive dissociation and capture. The registry holds no tumor masses or total cell yields.\n\nCell types are broad labels (Cancer, Myeloid, CAF, Lymphoid) assigned by cluster. Myeloid covers macrophages, monocytes, neutrophils and dendritic cells together.\n\nExports are written as .h5ad files under /workspace/exports, which is mounted read-only in the analysis environment. anndata, numpy, pandas and scipy are installed there."
+    },
+    {
+      "document_id": "DOC005",
+      "title": "Analyst Memo: First Pass on EPC vs EC",
+      "document_type": "memo",
+      "version": "draft",
+      "content": "Unreviewed working notes.\n\nDepletion looks clear to me: 1,856 myeloid cells against 2,433, even though we captured more cells from EPC tumors overall (16,162 against 12,894).\n\nArg1 and Cybb behave the same way. Both are lower in EPC across all cells (cell-level p = 1e-03 and 3e-15), and fixing composition removes 73% and 75% of the difference. I read both as composition effects with nothing changing inside the myeloid cells, and since standardization removes most of the Arg1 gap, that also tells us the mechanism.\n\nApoe is the interesting one. It goes from lower in EPC to higher in EPC when composition is fixed, so there is an induction that the raw averages hide."
+    }
+  ]
+}

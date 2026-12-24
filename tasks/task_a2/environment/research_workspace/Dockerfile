@@ -1,0 +1,10 @@
+FROM python:3.12-slim
+
+WORKDIR /workspace
+
+RUN pip install --no-cache-dir "mcp>=1.9,<2"
+
+COPY server.py .
+COPY fixtures/ fixtures/
+
+CMD ["python", "server.py"]

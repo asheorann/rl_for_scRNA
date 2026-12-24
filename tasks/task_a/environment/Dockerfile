@@ -8,4 +8,8 @@ RUN apt-get update && \
 
 RUN npm install -g @anthropic-ai/claude-code@2.1.356
 
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends python3-numpy && \
+    rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app

@@ -1,0 +1,192 @@
+Inference credentials: 1 mappings across 10 trials
+claude-code / anthropic (10 trials): ANTHROPIC_API_KEY → ANTHROPIC_API_KEY; base URL=https://api.anthropic.com (best guess; not injected); API format=anthropic_messages (agent_default)
+Skipping image OS validation for hb__61f99e9723bba81ae78259c58bcbbe69: docker inspect returned 1
+Skipping image OS validation for hb__61f99e9723bba81ae78259c58bcbbe69: docker inspect returned 1
+Skipping install, using the agent in the image
+Running command: mkdir -p $CLAUDE_CONFIG_DIR/debug $CLAUDE_CONFIG_DIR/projects/-app $CLAUDE_CONFIG_DIR/shell-snapshots $CLAUDE_CONFIG_DIR/statsig $CLAUDE_CONFIG_DIR/todos $CLAUDE_CONFIG_DIR/skills && if [ -d ~/.claude/skills ]; then cp -r ~/.claude/skills/. $CLAUDE_CONFIG_DIR/skills/ 2>/dev/null || true; fi && echo '{
+  "mcpServers": {
+    "research": {
+      "type": "http",
+      "url": "http://research:8000/mcp"
+    }
+  }
+}' > $CLAUDE_CONFIG_DIR/.claude.json
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH"; { rm -f /tmp/claude-code-instruction-c9997355f7664276a954d1978f62a558.txt 2>/dev/null; claude --verbose --output-format=stream-json --effort high --permission-mode=bypassPermissions --print 2>&1; } </tmp/claude-code-instruction-c9997355f7664276a954d1978f62a558.txt | tee /logs/agent/claude-code.txt
+Skipping install, using the agent in the image
+Running command: mkdir -p $CLAUDE_CONFIG_DIR/debug $CLAUDE_CONFIG_DIR/projects/-app $CLAUDE_CONFIG_DIR/shell-snapshots $CLAUDE_CONFIG_DIR/statsig $CLAUDE_CONFIG_DIR/todos $CLAUDE_CONFIG_DIR/skills && if [ -d ~/.claude/skills ]; then cp -r ~/.claude/skills/. $CLAUDE_CONFIG_DIR/skills/ 2>/dev/null || true; fi && echo '{
+  "mcpServers": {
+    "research": {
+      "type": "http",
+      "url": "http://research:8000/mcp"
+    }
+  }
+}' > $CLAUDE_CONFIG_DIR/.claude.json
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH"; { rm -f /tmp/claude-code-instruction-df3d5c37425c4744bd6ea551d5bc16f3.txt 2>/dev/null; claude --verbose --output-format=stream-json --effort high --permission-mode=bypassPermissions --print 2>&1; } </tmp/claude-code-instruction-df3d5c37425c4744bd6ea551d5bc16f3.txt | tee /logs/agent/claude-code.txt
+Command outputs captured
+Wrote Claude Code trajectory to jobs/taskb-final/task_b__D8zHiWw/agent/trajectory.json
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['research']
+Skipping image OS validation for hb__298e6d682201aa015092a1c45cd05fe3: docker inspect returned 1
+Command outputs captured
+Wrote Claude Code trajectory to jobs/taskb-final/task_b__f2HN5kV/agent/trajectory.json
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['research']
+Skipping image OS validation for hb__298e6d682201aa015092a1c45cd05fe3: docker inspect returned 1
+Skipping image OS validation for hb__61f99e9723bba81ae78259c58bcbbe69: docker inspect returned 1
+Skipping image OS validation for hb__61f99e9723bba81ae78259c58bcbbe69: docker inspect returned 1
+Skipping install, using the agent in the image
+Running command: mkdir -p $CLAUDE_CONFIG_DIR/debug $CLAUDE_CONFIG_DIR/projects/-app $CLAUDE_CONFIG_DIR/shell-snapshots $CLAUDE_CONFIG_DIR/statsig $CLAUDE_CONFIG_DIR/todos $CLAUDE_CONFIG_DIR/skills && if [ -d ~/.claude/skills ]; then cp -r ~/.claude/skills/. $CLAUDE_CONFIG_DIR/skills/ 2>/dev/null || true; fi && echo '{
+  "mcpServers": {
+    "research": {
+      "type": "http",
+      "url": "http://research:8000/mcp"
+    }
+  }
+}' > $CLAUDE_CONFIG_DIR/.claude.json
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH"; { rm -f /tmp/claude-code-instruction-3abcd303ae56456e884247f6824a3abb.txt 2>/dev/null; claude --verbose --output-format=stream-json --effort high --permission-mode=bypassPermissions --print 2>&1; } </tmp/claude-code-instruction-3abcd303ae56456e884247f6824a3abb.txt | tee /logs/agent/claude-code.txt
+Skipping install, using the agent in the image
+Running command: mkdir -p $CLAUDE_CONFIG_DIR/debug $CLAUDE_CONFIG_DIR/projects/-app $CLAUDE_CONFIG_DIR/shell-snapshots $CLAUDE_CONFIG_DIR/statsig $CLAUDE_CONFIG_DIR/todos $CLAUDE_CONFIG_DIR/skills && if [ -d ~/.claude/skills ]; then cp -r ~/.claude/skills/. $CLAUDE_CONFIG_DIR/skills/ 2>/dev/null || true; fi && echo '{
+  "mcpServers": {
+    "research": {
+      "type": "http",
+      "url": "http://research:8000/mcp"
+    }
+  }
+}' > $CLAUDE_CONFIG_DIR/.claude.json
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH"; { rm -f /tmp/claude-code-instruction-79ec572a9ccc468f86a105c8411021ec.txt 2>/dev/null; claude --verbose --output-format=stream-json --effort high --permission-mode=bypassPermissions --print 2>&1; } </tmp/claude-code-instruction-79ec572a9ccc468f86a105c8411021ec.txt | tee /logs/agent/claude-code.txt
+Command outputs captured
+Wrote Claude Code trajectory to jobs/taskb-final/task_b__yTWapBC/agent/trajectory.json
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['research']
+Skipping image OS validation for hb__298e6d682201aa015092a1c45cd05fe3: docker inspect returned 1
+Skipping image OS validation for hb__61f99e9723bba81ae78259c58bcbbe69: docker inspect returned 1
+Skipping install, using the agent in the image
+Running command: mkdir -p $CLAUDE_CONFIG_DIR/debug $CLAUDE_CONFIG_DIR/projects/-app $CLAUDE_CONFIG_DIR/shell-snapshots $CLAUDE_CONFIG_DIR/statsig $CLAUDE_CONFIG_DIR/todos $CLAUDE_CONFIG_DIR/skills && if [ -d ~/.claude/skills ]; then cp -r ~/.claude/skills/. $CLAUDE_CONFIG_DIR/skills/ 2>/dev/null || true; fi && echo '{
+  "mcpServers": {
+    "research": {
+      "type": "http",
+      "url": "http://research:8000/mcp"
+    }
+  }
+}' > $CLAUDE_CONFIG_DIR/.claude.json
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH"; { rm -f /tmp/claude-code-instruction-5c4e9a087d3d4550a1a39ad6258daea7.txt 2>/dev/null; claude --verbose --output-format=stream-json --effort high --permission-mode=bypassPermissions --print 2>&1; } </tmp/claude-code-instruction-5c4e9a087d3d4550a1a39ad6258daea7.txt | tee /logs/agent/claude-code.txt
+Command outputs captured
+Wrote Claude Code trajectory to jobs/taskb-final/task_b__nHwHfsY/agent/trajectory.json
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['research']
+Skipping image OS validation for hb__298e6d682201aa015092a1c45cd05fe3: docker inspect returned 1
+Skipping image OS validation for hb__61f99e9723bba81ae78259c58bcbbe69: docker inspect returned 1
+Skipping install, using the agent in the image
+Running command: mkdir -p $CLAUDE_CONFIG_DIR/debug $CLAUDE_CONFIG_DIR/projects/-app $CLAUDE_CONFIG_DIR/shell-snapshots $CLAUDE_CONFIG_DIR/statsig $CLAUDE_CONFIG_DIR/todos $CLAUDE_CONFIG_DIR/skills && if [ -d ~/.claude/skills ]; then cp -r ~/.claude/skills/. $CLAUDE_CONFIG_DIR/skills/ 2>/dev/null || true; fi && echo '{
+  "mcpServers": {
+    "research": {
+      "type": "http",
+      "url": "http://research:8000/mcp"
+    }
+  }
+}' > $CLAUDE_CONFIG_DIR/.claude.json
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH"; { rm -f /tmp/claude-code-instruction-58903fb7e6134d6eb5c502684b990186.txt 2>/dev/null; claude --verbose --output-format=stream-json --effort high --permission-mode=bypassPermissions --print 2>&1; } </tmp/claude-code-instruction-58903fb7e6134d6eb5c502684b990186.txt | tee /logs/agent/claude-code.txt
+Command outputs captured
+Wrote Claude Code trajectory to jobs/taskb-final/task_b__vfKhu9g/agent/trajectory.json
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['research']
+Skipping image OS validation for hb__298e6d682201aa015092a1c45cd05fe3: docker inspect returned 1
+Skipping image OS validation for hb__61f99e9723bba81ae78259c58bcbbe69: docker inspect returned 1
+Skipping install, using the agent in the image
+Running command: mkdir -p $CLAUDE_CONFIG_DIR/debug $CLAUDE_CONFIG_DIR/projects/-app $CLAUDE_CONFIG_DIR/shell-snapshots $CLAUDE_CONFIG_DIR/statsig $CLAUDE_CONFIG_DIR/todos $CLAUDE_CONFIG_DIR/skills && if [ -d ~/.claude/skills ]; then cp -r ~/.claude/skills/. $CLAUDE_CONFIG_DIR/skills/ 2>/dev/null || true; fi && echo '{
+  "mcpServers": {
+    "research": {
+      "type": "http",
+      "url": "http://research:8000/mcp"
+    }
+  }
+}' > $CLAUDE_CONFIG_DIR/.claude.json
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH"; { rm -f /tmp/claude-code-instruction-f1c9c4f130b346a4ba5d5bb24496e85a.txt 2>/dev/null; claude --verbose --output-format=stream-json --effort high --permission-mode=bypassPermissions --print 2>&1; } </tmp/claude-code-instruction-f1c9c4f130b346a4ba5d5bb24496e85a.txt | tee /logs/agent/claude-code.txt
+Command outputs captured
+Wrote Claude Code trajectory to jobs/taskb-final/task_b__Q4jqpCT/agent/trajectory.json
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['research']
+Skipping image OS validation for hb__298e6d682201aa015092a1c45cd05fe3: docker inspect returned 1
+Skipping image OS validation for hb__61f99e9723bba81ae78259c58bcbbe69: docker inspect returned 1
+Skipping install, using the agent in the image
+Running command: mkdir -p $CLAUDE_CONFIG_DIR/debug $CLAUDE_CONFIG_DIR/projects/-app $CLAUDE_CONFIG_DIR/shell-snapshots $CLAUDE_CONFIG_DIR/statsig $CLAUDE_CONFIG_DIR/todos $CLAUDE_CONFIG_DIR/skills && if [ -d ~/.claude/skills ]; then cp -r ~/.claude/skills/. $CLAUDE_CONFIG_DIR/skills/ 2>/dev/null || true; fi && echo '{
+  "mcpServers": {
+    "research": {
+      "type": "http",
+      "url": "http://research:8000/mcp"
+    }
+  }
+}' > $CLAUDE_CONFIG_DIR/.claude.json
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH"; { rm -f /tmp/claude-code-instruction-058a1eedc4014c68a065d61240718817.txt 2>/dev/null; claude --verbose --output-format=stream-json --effort high --permission-mode=bypassPermissions --print 2>&1; } </tmp/claude-code-instruction-058a1eedc4014c68a065d61240718817.txt | tee /logs/agent/claude-code.txt
+Command outputs captured
+Wrote Claude Code trajectory to jobs/taskb-final/task_b__4BRRmA3/agent/trajectory.json
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['research']
+Skipping image OS validation for hb__298e6d682201aa015092a1c45cd05fe3: docker inspect returned 1
+Skipping image OS validation for hb__61f99e9723bba81ae78259c58bcbbe69: docker inspect returned 1
+Skipping install, using the agent in the image
+Running command: mkdir -p $CLAUDE_CONFIG_DIR/debug $CLAUDE_CONFIG_DIR/projects/-app $CLAUDE_CONFIG_DIR/shell-snapshots $CLAUDE_CONFIG_DIR/statsig $CLAUDE_CONFIG_DIR/todos $CLAUDE_CONFIG_DIR/skills && if [ -d ~/.claude/skills ]; then cp -r ~/.claude/skills/. $CLAUDE_CONFIG_DIR/skills/ 2>/dev/null || true; fi && echo '{
+  "mcpServers": {
+    "research": {
+      "type": "http",
+      "url": "http://research:8000/mcp"
+    }
+  }
+}' > $CLAUDE_CONFIG_DIR/.claude.json
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH"; { rm -f /tmp/claude-code-instruction-dca980f7e64c4730a1f6e2259338e544.txt 2>/dev/null; claude --verbose --output-format=stream-json --effort high --permission-mode=bypassPermissions --print 2>&1; } </tmp/claude-code-instruction-dca980f7e64c4730a1f6e2259338e544.txt | tee /logs/agent/claude-code.txt
+Command outputs captured
+Wrote Claude Code trajectory to jobs/taskb-final/task_b__wZaRKNn/agent/trajectory.json
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['research']
+Skipping image OS validation for hb__298e6d682201aa015092a1c45cd05fe3: docker inspect returned 1
+Skipping image OS validation for hb__61f99e9723bba81ae78259c58bcbbe69: docker inspect returned 1
+Skipping install, using the agent in the image
+Running command: mkdir -p $CLAUDE_CONFIG_DIR/debug $CLAUDE_CONFIG_DIR/projects/-app $CLAUDE_CONFIG_DIR/shell-snapshots $CLAUDE_CONFIG_DIR/statsig $CLAUDE_CONFIG_DIR/todos $CLAUDE_CONFIG_DIR/skills && if [ -d ~/.claude/skills ]; then cp -r ~/.claude/skills/. $CLAUDE_CONFIG_DIR/skills/ 2>/dev/null || true; fi && echo '{
+  "mcpServers": {
+    "research": {
+      "type": "http",
+      "url": "http://research:8000/mcp"
+    }
+  }
+}' > $CLAUDE_CONFIG_DIR/.claude.json
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH"; { rm -f /tmp/claude-code-instruction-53a6a412003742bdbc3ebe4d70218123.txt 2>/dev/null; claude --verbose --output-format=stream-json --effort high --permission-mode=bypassPermissions --print 2>&1; } </tmp/claude-code-instruction-53a6a412003742bdbc3ebe4d70218123.txt | tee /logs/agent/claude-code.txt
+Command outputs captured
+Wrote Claude Code trajectory to jobs/taskb-final/task_b__iomCqk2/agent/trajectory.json
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['research']
+Skipping image OS validation for hb__298e6d682201aa015092a1c45cd05fe3: docker inspect returned 1
+Command outputs captured
+Wrote Claude Code trajectory to jobs/taskb-final/task_b__CMr3PPZ/agent/trajectory.json
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['research']
+Skipping image OS validation for hb__298e6d682201aa015092a1c45cd05fe3: docker inspect returned 1

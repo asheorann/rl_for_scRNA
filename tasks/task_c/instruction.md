@@ -1,44 +1,7 @@
-# Task C: Audit Myeloid Finding
+You are picking up the anti-PD-1 combination project from a colleague who has left. Before
+anyone plans experiments around the preliminary findings, the team needs to know which of
+them hold up, which do not, and what it would take to settle the rest.
 
-## Research Request
-
-Finding F001 reports preliminary visual evidence of myeloid cell differences between EPC and EC treatment groups. Before this finding can inform downstream research, it requires quantitative validation.
-
-Your task is to:
-
-1. **Audit the preliminary claim** regarding myeloid representation and Arg1 expression in EPC versus EC tumors.
-
-2. **Register reproducible supporting analyses** with per-replicate measurements, uncertainty quantification, and evidence assessments.
-
-3. **Revise the finding** based on the evidence, linking it to your registered analyses.
-
-## Study Context
-
-This study compares immune cell profiles in HER2+ breast cancer tumors from mice treated with:
-- **EPC**: Entinostat + anti-PD-1 + anti-CTLA-4 (triple combination)
-- **EC**: Entinostat + anti-CTLA-4 (dual therapy)
-
-Cell-level single-cell RNA sequencing data is available through the research workspace tools.
-
-## Available Tools
-
-- `get_study()` - View study metadata
-- `list_samples()` - List samples with treatment assignments and mouse identifiers
-- `get_finding(finding_id)` - View finding details
-- `get_document(document_id)` - Read research SOPs and guidelines
-- `get_dataset_schema()` - View available genes, cell types, and metadata
-- `fetch_expression(sample_ids, genes, cell_types)` - Export cell-level data
-- `register_analysis(...)` - Register analysis with structured results
-- `update_finding(...)` - Update finding status and interpretation
-
-## Output Requirements
-
-Registered analyses must include structured numerical results with:
-- Per-replicate measurements for each metric
-- Uncertainty estimates (confidence intervals)
-- Evidence assessments
-- Clear methodology documentation
-
-Finding updates must reference the supporting analyses and provide an interpretation consistent with the evidence.
-
-Consult DOC001 for the research SOP on replication, uncertainty reporting, and interpretation guidelines.
+The `research` tools give you the registry, the group's files, and the data. Review what is
+there, resolve the findings wherever possible, and leave your conclusions in the registry the
+way the group keeps it. Do not consult external websites.

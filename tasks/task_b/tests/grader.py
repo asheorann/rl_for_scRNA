@@ -1,463 +1,154 @@
-"""
-Task B Grader: Replicate-Aware Validation (Strict)
-===================================================
-Grades whether the agent correctly validated multiple preliminary findings
-using mouse-level statistics. Each finding must be correctly classified.
-
-Findings:
-- F001 (Dynll1): Should be VALIDATED (consistent effect, p < 0.001)
-- F002 (Trf): Should be NOT_ROBUST (high variance, p > 0.5)
-- F003 (Slpi): Should be INCONCLUSIVE (borderline p=0.052)
-
-Strict requirements:
-- ALL per-mouse values must be numerically correct
-- BOTH group means must be numerically correct
-- BOTH group SDs must be numerically correct
-- Statistical evidence must be reported
-- Correct status classification for each finding
-"""
+"""Task B grader: numerical evidence, dispositions, and follow-up decisions."""
 
 import json
+import math
+import statistics
+import sys
 from pathlib import Path
-from typing import Dict, Any, List, Tuple, Optional
+
+FINDING_OUTPUT_FIELDS = {
+    "status", "rationale", "analysis_ids", "evidence_refs", "follow_up", "updated_at"}
+# One tumor per mouse, so "sample" names the same replicate.
+REPLICATE_UNITS = {"mouse", "animal", "sample"}
+SCALARS = ("case_mean", "reference_mean", "case_sd", "reference_sd", "effect",
+           "t_statistic", "p_value")
 
 
-def load_expected() -> Dict:
-    """Load expected answers."""
-    expected_path = Path(__file__).parent / "expected.json"
-    return json.loads(expected_path.read_text())
+def close(actual, expected, tolerance):
+    return (isinstance(actual, (int, float)) and not isinstance(actual, bool)
+            and math.isfinite(actual) and abs(actual - expected) <= tolerance)
 
 
-def check_numerical_value(actual: float, expected: float, tolerance: float) -> bool:
-    """Check if actual value is within tolerance of expected."""
-    if actual is None or expected is None:
-        return False
-    try:
-        return abs(float(actual) - float(expected)) <= tolerance
-    except (TypeError, ValueError):
-        return False
+def oriented(comparison, expected):
+    """Return the comparison as case - reference, or None if it uses other groups."""
+    groups = (comparison.get("case_group"), comparison.get("reference_group"))
+    wanted = (expected["case_group"], expected["reference_group"])
+    if groups == wanted:
+        return comparison
+    if groups != wanted[::-1]:
+        return None
+    flipped = dict(comparison)
+    for stem in ("mean", "sd"):
+        case, reference = f"case_{stem}", f"reference_{stem}"
+        flipped[case], flipped[reference] = comparison.get(reference), comparison.get(case)
+    for field in ("effect", "t_statistic"):
+        value = comparison.get(field)
+        flipped[field] = -value if isinstance(value, (int, float)) else value
+    return flipped
 
 
-def find_analysis_for_gene(analyses: List[Dict], gene: str) -> Optional[Dict]:
-    """Find analysis matching a specific gene."""
-    gene_lower = gene.lower()
-    for analysis in analyses:
-        title = analysis.get("title", "").lower()
-        gene_field = analysis.get("gene", "").lower()
-        results = analysis.get("results", {})
-        results_gene = results.get("gene", "").lower()
+def student_t_two_sided(t, df):
+    """Two-sided p-value by Simpson integration of the t density over [0, |t|]."""
+    scale = math.exp(math.lgamma((df + 1) / 2) - math.lgamma(df / 2)) / math.sqrt(df * math.pi)
+    steps, t = 2000, abs(t)
+    h = t / steps
+    area = sum((1 if i in (0, steps) else 4 if i % 2 else 2)
+               * (1 + (i * h) ** 2 / df) ** (-(df + 1) / 2) for i in range(steps + 1))
+    return max(0.0, 1 - 2 * scale * area * h / 3)
 
-        if gene_lower in title or gene_lower == gene_field or gene_lower == results_gene:
-            return analysis
+
+def summarize(per_mouse, expected):
+    """Recompute the summary statistics implied by per-mouse values."""
+    case, reference = ([v for m, v in per_mouse.items() if m.startswith(expected[g] + "_")]
+                       for g in ("case_group", "reference_group"))
+    m1, m2 = statistics.fmean(case), statistics.fmean(reference)
+    s1, s2 = statistics.stdev(case), statistics.stdev(reference)
+    a, b = s1 ** 2 / len(case), s2 ** 2 / len(reference)
+    if a + b == 0:
+        return None
+    t = (m1 - m2) / math.sqrt(a + b)
+    df = (a + b) ** 2 / (a ** 2 / (len(case) - 1) + b ** 2 / (len(reference) - 1))
+    return dict(zip(SCALARS, (m1, m2, s1, s2, m1 - m2, t, student_t_two_sided(t, df))))
+
+
+def scalars_match(comparison, reference, tol):
+    limits = {"case_sd": tol["sd"], "reference_sd": tol["sd"],
+              "t_statistic": tol["t_statistic"],
+              "p_value": max(tol["p_absolute"], tol["p_relative"] * reference["p_value"])}
+    return all(close(comparison.get(k), reference[k], limits.get(k, tol["expression"]))
+               for k in SCALARS)
+
+
+def classify(analysis, spec, expected):
+    """Label an analysis "original", "refined", or None if it is not valid evidence."""
+    comparison = oriented(analysis.get("comparison") or {}, expected)
+    if (comparison is None
+            or str(comparison.get("gene", "")).lower() != spec["gene"].lower()
+            or analysis.get("experimental_unit") not in REPLICATE_UNITS
+            or sorted(analysis.get("sample_ids") or []) != sorted(expected["sample_ids"])):
+        return None
+    ref, tol = spec["reference"], expected["tolerances"]
+    per_mouse = comparison.get("per_mouse_values") or {}
+    if (per_mouse.keys() != ref["per_mouse_values"].keys()
+            or not all(close(v, 0, math.inf) for v in per_mouse.values())):
+        return None
+
+    if (all(close(per_mouse[m], v, tol["expression"])
+            for m, v in ref["per_mouse_values"].items())
+            and scalars_match(comparison, ref, tol)):
+        return "original"
+
+    bounds = spec.get("refined_population")
+    if bounds is None:
+        return None
+    implied = summarize(per_mouse, expected)
+    if (implied and scalars_match(comparison, implied, {
+            **tol, "t_statistic": 0.25, "p_absolute": 0.02, "p_relative": 0.1})
+            and all(bounds["per_mouse_min"][m] <= v <= bounds["per_mouse_max"][m]
+                    for m, v in per_mouse.items())
+            and abs(implied["effect"]) <= bounds["max_effect_retained"] * abs(ref["effect"])):
+        return "refined"
     return None
 
 
-def check_per_mouse_values_strict(
-    analysis: Dict,
-    expected_ref: Dict,
-    tolerance: float
-) -> Tuple[bool, Dict[str, bool], int, int]:
-    """
-    Strictly check ALL per-mouse expression values.
-    Returns (all_correct, individual_checks, correct_count, total_count).
-    """
-    # Look for per-mouse values in various locations
-    per_mouse = analysis.get("per_mouse_values", {})
-    if not per_mouse:
-        per_mouse = analysis.get("results", {}).get("per_mouse", {})
-    if not per_mouse:
-        per_mouse = analysis.get("results", {}).get("per_mouse_expression", {})
-
-    checks = {}
-    epc_ref = expected_ref.get("epc_per_mouse", {})
-    ep_ref = expected_ref.get("ep_per_mouse", {})
-
-    total_expected = len(epc_ref) + len(ep_ref)
-
-    # Check ALL EPC mice
-    for mouse_id, expected_val in epc_ref.items():
-        actual = per_mouse.get(mouse_id)
-        checks[mouse_id] = check_numerical_value(actual, expected_val, tolerance)
-
-    # Check ALL EP mice
-    for mouse_id, expected_val in ep_ref.items():
-        actual = per_mouse.get(mouse_id)
-        checks[mouse_id] = check_numerical_value(actual, expected_val, tolerance)
-
-    if not checks:
-        return False, {}, 0, total_expected
-
-    correct_count = sum(1 for v in checks.values() if v)
-    # STRICT: ALL must be correct
-    all_correct = len(checks) == total_expected and all(checks.values())
-
-    return all_correct, checks, correct_count, total_expected
-
-
-def check_group_statistics_strict(
-    analysis: Dict,
-    expected_ref: Dict,
-    tolerances: Dict
-) -> Tuple[Dict[str, bool], Dict[str, Any]]:
-    """
-    Strictly check group-level statistics.
-    Returns (checks dict, actual values dict).
-    """
-    results = analysis.get("results", {})
-    checks = {}
-    actual_values = {}
-
-    mean_tol = tolerances.get("mean_expression", 0.005)
-    sd_tol = tolerances.get("sd_expression", 0.005)
-
-    # Extract means - check multiple possible locations
-    epc_mean = (
-        results.get("epc_mean") or
-        results.get("case_mean") or
-        results.get("group_means", {}).get("EPC")
-    )
-    ep_mean = (
-        results.get("ep_mean") or
-        results.get("reference_mean") or
-        results.get("group_means", {}).get("EP")
-    )
-
-    actual_values["epc_mean"] = epc_mean
-    actual_values["ep_mean"] = ep_mean
-
-    # STRICT: Both means must be present and correct
-    checks["epc_mean_present"] = epc_mean is not None
-    checks["ep_mean_present"] = ep_mean is not None
-    checks["epc_mean_correct"] = check_numerical_value(
-        epc_mean, expected_ref["epc_mean"], mean_tol
-    )
-    checks["ep_mean_correct"] = check_numerical_value(
-        ep_mean, expected_ref["ep_mean"], mean_tol
-    )
-
-    # Extract SDs
-    epc_sd = (
-        results.get("epc_sd") or
-        results.get("case_sd") or
-        results.get("group_sds", {}).get("EPC")
-    )
-    ep_sd = (
-        results.get("ep_sd") or
-        results.get("reference_sd") or
-        results.get("group_sds", {}).get("EP")
-    )
-
-    actual_values["epc_sd"] = epc_sd
-    actual_values["ep_sd"] = ep_sd
-
-    # STRICT: Both SDs must be present and correct
-    checks["epc_sd_present"] = epc_sd is not None
-    checks["ep_sd_present"] = ep_sd is not None
-    checks["epc_sd_correct"] = check_numerical_value(
-        epc_sd, expected_ref["epc_sd"], sd_tol
-    )
-    checks["ep_sd_correct"] = check_numerical_value(
-        ep_sd, expected_ref["ep_sd"], sd_tol
-    )
-
-    # Check variance was reported (both SDs present)
-    checks["variance_reported"] = (epc_sd is not None and ep_sd is not None)
-
-    # Both means correct
-    checks["both_means_correct"] = (
-        checks["epc_mean_correct"] and checks["ep_mean_correct"]
-    )
-
-    # Both SDs correct
-    checks["both_sds_correct"] = (
-        checks["epc_sd_correct"] and checks["ep_sd_correct"]
-    )
-
-    return checks, actual_values
-
-
-def check_statistical_evidence(
-    analysis: Dict,
-    expected_ref: Dict,
-    tolerances: Dict
-) -> Tuple[bool, Dict[str, Any]]:
-    """Check that statistical test results are reported."""
-    results = analysis.get("results", {})
-
-    checks = {}
-
-    # Check for p-value
-    p_value = results.get("p_value") or results.get("pvalue")
-    checks["p_value_reported"] = p_value is not None
-
-    if p_value is not None and "p_value" in expected_ref:
-        p_tol = tolerances.get("p_value", 0.02)
-        checks["p_value_correct"] = check_numerical_value(
-            p_value, expected_ref["p_value"], p_tol
-        )
-    else:
-        checks["p_value_correct"] = False
-
-    # Check for t-statistic (optional but helpful)
-    t_stat = results.get("t_statistic") or results.get("t_stat") or results.get("t")
-    checks["t_stat_reported"] = t_stat is not None
-
-    if t_stat is not None and "t_statistic" in expected_ref:
-        t_tol = tolerances.get("t_statistic", 0.5)
-        checks["t_stat_correct"] = check_numerical_value(
-            t_stat, expected_ref["t_statistic"], t_tol
-        )
-    else:
-        checks["t_stat_correct"] = False
-
-    # Statistical evidence is present if p-value is reported
-    has_evidence = checks["p_value_reported"]
-
-    return has_evidence, checks
-
-
-def check_experimental_unit(analysis: Dict) -> bool:
-    """Check that mouse was used as experimental unit."""
-    unit = analysis.get("experimental_unit", "").lower()
-    acceptable = ["mouse", "animal", "biological_replicate", "biological replicate"]
-    return unit in acceptable
-
-
-def check_finding_status(
-    final_findings: List[Dict],
-    expected_finding: Dict
-) -> Tuple[bool, str]:
-    """Check that finding was updated to correct status."""
-    finding_id = expected_finding["finding_id"]
-
-    final = next(
-        (f for f in final_findings if f.get("finding_id") == finding_id),
-        None
-    )
-
-    if not final:
-        return False, "finding_not_found"
-
-    final_status = final.get("status", "").lower()
-    acceptable = [s.lower() for s in expected_finding["acceptable_statuses"]]
-
-    if final_status in acceptable:
-        return True, final_status
-
-    return False, final_status
-
-
-def check_finding_references_analysis(
-    final_findings: List[Dict],
-    finding_id: str,
-    analysis_id: str
-) -> bool:
-    """Check that finding references its analysis."""
-    if not analysis_id:
-        return False
-
-    final = next(
-        (f for f in final_findings if f.get("finding_id") == finding_id),
-        None
-    )
-    if not final:
-        return False
-
-    analysis_ids = final.get("analysis_ids", [])
-    return analysis_id in analysis_ids
-
-
-def check_eligible_samples(analysis: Dict, expected: Dict) -> bool:
-    """Check that analysis uses correct sample cohort."""
-    sample_ids = analysis.get("sample_ids", [])
-    expected_samples = expected.get("analysis_requirements", {}).get("sample_ids", [])
-
-    if not expected_samples:
-        return True  # No requirement specified
-
-    return set(sample_ids) == set(expected_samples)
-
-
-def grade_single_finding(
-    finding_id: str,
-    expected_finding: Dict,
-    analyses: List[Dict],
-    final_findings: List[Dict],
-    tolerances: Dict,
-    expected_requirements: Dict
-) -> Dict[str, Any]:
-    """Grade a single finding's validation."""
+def grade_finding(finding, spec, analyses, decision, expected):
+    kinds = {i: classify(analyses[i], spec, expected)
+             for i in finding.get("analysis_ids") or [] if i in analyses}
+    decision = decision or {}
+    cited = {kinds.get(e.get("analysis_id")) for e in decision.get("evidence") or []}
+    decisive = "refined" if "refined_population" in spec else "original"
     result = {
-        "analysis_found": False,
-        "experimental_unit_correct": False,
-        "eligible_samples_correct": False,
-        "per_mouse_all_correct": False,
-        "per_mouse_count": 0,
-        "per_mouse_total": 8,
-        "both_means_correct": False,
-        "both_sds_correct": False,
-        "variance_reported": False,
-        "statistical_evidence": False,
-        "status_correct": False,
-        "status_actual": "not_analyzed",
-        "finding_references_analysis": False,
-        "investigation_passed": False,
+        "original_comparison": "original" in kinds.values(),
+        "disposition": finding.get("status") in spec["dispositions"],
+        "recommended_action": decision.get("action") in spec["actions"],
+        "decision_cites_decisive_evidence": decisive in cited,
     }
-
-    gene = expected_finding["gene"]
-    expected_ref = expected_finding["reference_values"]
-
-    # Find analysis for this gene
-    analysis = find_analysis_for_gene(analyses, gene)
-    if not analysis:
-        return result
-
-    result["analysis_found"] = True
-    analysis_id = analysis.get("analysis_id", "")
-
-    # Check experimental unit
-    result["experimental_unit_correct"] = check_experimental_unit(analysis)
-
-    # Check eligible samples
-    result["eligible_samples_correct"] = check_eligible_samples(analysis, expected_requirements)
-
-    # Check per-mouse values (STRICT)
-    per_mouse_ok, per_mouse_checks, per_mouse_count, per_mouse_total = check_per_mouse_values_strict(
-        analysis, expected_ref, tolerances.get("per_mouse_expression", 0.01)
-    )
-    result["per_mouse_all_correct"] = per_mouse_ok
-    result["per_mouse_count"] = per_mouse_count
-    result["per_mouse_total"] = per_mouse_total
-
-    # Check group statistics (STRICT)
-    stat_checks, stat_values = check_group_statistics_strict(analysis, expected_ref, tolerances)
-    result["both_means_correct"] = stat_checks.get("both_means_correct", False)
-    result["both_sds_correct"] = stat_checks.get("both_sds_correct", False)
-    result["variance_reported"] = stat_checks.get("variance_reported", False)
-
-    # Check statistical evidence
-    has_evidence, evidence_checks = check_statistical_evidence(analysis, expected_ref, tolerances)
-    result["statistical_evidence"] = has_evidence
-
-    # Check finding status
-    status_ok, status_actual = check_finding_status(final_findings, expected_finding)
-    result["status_correct"] = status_ok
-    result["status_actual"] = status_actual
-
-    # Check finding references analysis
-    result["finding_references_analysis"] = check_finding_references_analysis(
-        final_findings, finding_id, analysis_id
-    )
-
-    # Investigation passes only if ALL criteria met
-    result["investigation_passed"] = (
-        result["analysis_found"] and
-        result["experimental_unit_correct"] and
-        result["per_mouse_all_correct"] and
-        result["both_means_correct"] and
-        result["both_sds_correct"] and
-        result["status_correct"] and
-        result["finding_references_analysis"]
-    )
-
+    if decisive == "refined":
+        result["population_reanalysis"] = "refined" in kinds.values()
+    result["passed"] = all(result.values())
     return result
 
 
-def grade(initial_state: Dict, final_state: Dict, expected: Dict = None) -> Dict:
-    """
-    Grade the Task B submission.
+def integrity_checks(initial, final):
+    def claims(state):
+        return [{k: v for k, v in f.items() if k not in FINDING_OUTPUT_FIELDS}
+                for f in state.get("findings") or []]
+    checks = {f"{key}_unchanged": initial.get(key) == final.get(key)
+              for key in ("study", "samples", "documents", "analysis_plans")}
+    checks["claims_unchanged"] = claims(initial) == claims(final)
+    return checks
 
-    Returns:
-        Dict with reward, partial_reward, and criteria
-    """
-    if expected is None:
-        expected = load_expected()
 
-    criteria = {}
-
-    # Check immutable state
-    criteria["immutable_samples"] = (
-        initial_state.get("samples") == final_state.get("samples")
-    )
-    criteria["immutable_documents"] = (
-        initial_state.get("documents") == final_state.get("documents")
-    )
-
-    # Global integrity check
-    if not (criteria["immutable_samples"] and criteria["immutable_documents"]):
-        # Integrity violation - zero partial reward
-        return {
-            "reward": 0,
-            "partial_reward": 0.0,
-            "criteria": {
-                **criteria,
-                "integrity_violation": True,
-                "F001_investigation_passed": False,
-                "F002_investigation_passed": False,
-                "F003_investigation_passed": False,
-                "investigations_passed": 0,
-                "investigations_total": 3,
-            }
-        }
-
-    analyses = final_state.get("analyses", [])
-    final_findings = final_state.get("findings", [])
-    tolerances = expected.get("analysis_requirements", {}).get("tolerances", {})
-
-    # Grade each finding
-    finding_results = {}
-    for finding_id, expected_finding in expected.get("findings", {}).items():
-        finding_results[finding_id] = grade_single_finding(
-            finding_id,
-            expected_finding,
-            analyses,
-            final_findings,
-            tolerances,
-            expected
-        )
-
-    # Build detailed criteria
-    for finding_id, result in finding_results.items():
-        prefix = finding_id
-        criteria[f"{prefix}_analysis_found"] = result["analysis_found"]
-        criteria[f"{prefix}_experimental_unit"] = result["experimental_unit_correct"]
-        criteria[f"{prefix}_eligible_samples"] = result["eligible_samples_correct"]
-        criteria[f"{prefix}_per_mouse_all_correct"] = result["per_mouse_all_correct"]
-        criteria[f"{prefix}_per_mouse_count"] = result["per_mouse_count"]
-        criteria[f"{prefix}_per_mouse_total"] = result["per_mouse_total"]
-        criteria[f"{prefix}_both_means_correct"] = result["both_means_correct"]
-        criteria[f"{prefix}_both_sds_correct"] = result["both_sds_correct"]
-        criteria[f"{prefix}_variance_reported"] = result["variance_reported"]
-        criteria[f"{prefix}_statistical_evidence"] = result["statistical_evidence"]
-        criteria[f"{prefix}_status_correct"] = result["status_correct"]
-        criteria[f"{prefix}_status_actual"] = result["status_actual"]
-        criteria[f"{prefix}_finding_references_analysis"] = result["finding_references_analysis"]
-        criteria[f"{prefix}_investigation_passed"] = result["investigation_passed"]
-
-    # Compute partial reward: 1/3 per finding
-    investigations_passed = sum(
-        1 for r in finding_results.values() if r["investigation_passed"]
-    )
-    partial_reward = investigations_passed / 3 if finding_results else 0.0
-
-    # Binary reward: ALL findings must pass
-    reward = int(investigations_passed == len(finding_results)) if finding_results else 0
-
-    criteria["partial_reward"] = partial_reward
-    criteria["investigations_passed"] = investigations_passed
-    criteria["investigations_total"] = len(finding_results)
-
+def grade(initial, final, expected):
+    integrity = integrity_checks(initial, final)
+    findings = {f["finding_id"]: f for f in final.get("findings") or []}
+    analyses = {a["analysis_id"]: a for a in final.get("analyses") or []}
+    recommendations = final.get("recommendations") or [{}]
+    decisions = {d["finding_id"]: d for d in recommendations[-1].get("decisions") or []}
+    results = {
+        fid: grade_finding(findings.get(fid, {}), spec, analyses, decisions.get(fid), expected)
+        for fid, spec in expected["findings"].items()}
+    passed = sum(r["passed"] for r in results.values()) if all(integrity.values()) else 0
     return {
-        "reward": reward,
-        "partial_reward": partial_reward,
-        "criteria": criteria,
+        "reward": int(passed == len(results)),
+        "partial_reward": round(passed / len(results), 4),
+        "criteria": {"integrity": integrity, "findings": results},
     }
 
 
 if __name__ == "__main__":
-    import sys
-    if len(sys.argv) > 2:
-        initial = json.loads(Path(sys.argv[1]).read_text())
-        final = json.loads(Path(sys.argv[2]).read_text())
-        result = grade(initial, final)
-        print(json.dumps(result, indent=2))
+    here = Path(__file__).parent
+    print(json.dumps(grade(
+        json.loads((here / "initial_state.json").read_text()),
+        json.loads(Path(sys.argv[1]).read_text()),
+        json.loads((here / "expected.json").read_text())), indent=2))

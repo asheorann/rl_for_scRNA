@@ -1,0 +1,574 @@
+{
+  "study": {
+    "study_id": "STUDY_B",
+    "title": "Entinostat and checkpoint blockade in a HER2-driven mouse mammary tumor model",
+    "description": "Single-cell RNA sequencing of whole tumors from treated mice. The findings under review concern the addition of anti-PD-1 to entinostat + anti-CTLA-4.",
+    "organism": "Mus musculus",
+    "treatment_groups": {
+      "V": "vehicle",
+      "E": "entinostat",
+      "EP": "entinostat + anti-PD-1",
+      "EC": "entinostat + anti-CTLA-4",
+      "EPC": "entinostat + anti-PD-1 + anti-CTLA-4"
+    }
+  },
+  "samples": [
+    {
+      "sample_id": "S001",
+      "mouse_id": "E_1",
+      "treatment_group": "E",
+      "batch": "A",
+      "n_cells": 2176
+    },
+    {
+      "sample_id": "S002",
+      "mouse_id": "EC_1",
+      "treatment_group": "EC",
+      "batch": "A",
+      "n_cells": 3665
+    },
+    {
+      "sample_id": "S003",
+      "mouse_id": "EC_2",
+      "treatment_group": "EC",
+      "batch": "A",
+      "n_cells": 2899
+    },
+    {
+      "sample_id": "S004",
+      "mouse_id": "EP_1",
+      "treatment_group": "EP",
+      "batch": "A",
+      "n_cells": 4145
+    },
+    {
+      "sample_id": "S005",
+      "mouse_id": "EP_2",
+      "treatment_group": "EP",
+      "batch": "A",
+      "n_cells": 2970
+    },
+    {
+      "sample_id": "S006",
+      "mouse_id": "EPC_1",
+      "treatment_group": "EPC",
+      "batch": "A",
+      "n_cells": 3223
+    },
+    {
+      "sample_id": "S007",
+      "mouse_id": "EPC_2",
+      "treatment_group": "EPC",
+      "batch": "A",
+      "n_cells": 5294
+    },
+    {
+      "sample_id": "S008",
+      "mouse_id": "V_1",
+      "treatment_group": "V",
+      "batch": "A",
+      "n_cells": 4443
+    },
+    {
+      "sample_id": "S009",
+      "mouse_id": "E_2",
+      "treatment_group": "E",
+      "batch": "B",
+      "n_cells": 2874
+    },
+    {
+      "sample_id": "S010",
+      "mouse_id": "EC_3",
+      "treatment_group": "EC",
+      "batch": "B",
+      "n_cells": 3000
+    },
+    {
+      "sample_id": "S011",
+      "mouse_id": "EC_4",
+      "treatment_group": "EC",
+      "batch": "B",
+      "n_cells": 3330
+    },
+    {
+      "sample_id": "S012",
+      "mouse_id": "EP_3",
+      "treatment_group": "EP",
+      "batch": "B",
+      "n_cells": 4092
+    },
+    {
+      "sample_id": "S013",
+      "mouse_id": "EP_4",
+      "treatment_group": "EP",
+      "batch": "B",
+      "n_cells": 3363
+    },
+    {
+      "sample_id": "S014",
+      "mouse_id": "EPC_3",
+      "treatment_group": "EPC",
+      "batch": "B",
+      "n_cells": 4465
+    },
+    {
+      "sample_id": "S015",
+      "mouse_id": "EPC_4",
+      "treatment_group": "EPC",
+      "batch": "B",
+      "n_cells": 3180
+    },
+    {
+      "sample_id": "S016",
+      "mouse_id": "V_2",
+      "treatment_group": "V",
+      "batch": "B",
+      "n_cells": 3910
+    }
+  ],
+  "analysis_plans": [],
+  "findings": [
+    {
+      "finding_id": "F001",
+      "title": "Tctex1d2 is lower in myeloid cells of EPC than EC tumors",
+      "claim": "Adding anti-PD-1 to entinostat + anti-CTLA-4 decreases Tctex1d2 (a dynein light chain) expression in tumor myeloid cells.",
+      "gene": "Tctex1d2",
+      "status": "supported",
+      "preliminary_evidence": "Myeloid cells, EPC vs EC, all cells pooled: difference in mean log-normalized expression -0.096, Welch p = 3.7e-06.",
+      "interpretation": "May reflect altered intracellular trafficking.",
+      "rationale": "Labelled Myeloid cells: effect -0.097, p=0.00222. Without endothelial-like cells: effect -0.095, p=0.012.",
+      "analysis_ids": [
+        "ANL_001",
+        "ANL_002"
+      ],
+      "evidence_refs": [
+        "DOC001"
+      ],
+      "follow_up": "",
+      "updated_at": "2026-12-24T02:43:46.342476+00:00"
+    },
+    {
+      "finding_id": "F002",
+      "title": "Crem is lower in myeloid cells of EPC than EC tumors",
+      "claim": "Adding anti-PD-1 to entinostat + anti-CTLA-4 decreases Crem (cAMP responsive element modulator) expression in tumor myeloid cells.",
+      "gene": "Crem",
+      "status": "not_supported",
+      "preliminary_evidence": "Myeloid cells, EPC vs EC, all cells pooled: difference in mean log-normalized expression -0.171, Welch p = 4.2e-08.",
+      "interpretation": "May reflect altered cAMP signaling.",
+      "rationale": "Labelled Myeloid cells: effect -0.144, p=0.551. Without endothelial-like cells: effect -0.141, p=0.604.",
+      "analysis_ids": [
+        "ANL_003",
+        "ANL_004"
+      ],
+      "evidence_refs": [
+        "DOC001"
+      ],
+      "follow_up": "",
+      "updated_at": "2026-12-24T02:43:46.596675+00:00"
+    },
+    {
+      "finding_id": "F003",
+      "title": "Pls3 is higher in myeloid cells of EPC than EC tumors",
+      "claim": "Adding anti-PD-1 to entinostat + anti-CTLA-4 increases Pls3 (plastin 3, an actin-bundling protein) expression in tumor myeloid cells.",
+      "gene": "Pls3",
+      "status": "not_supported",
+      "preliminary_evidence": "Myeloid cells, EPC vs EC, all cells pooled: difference in mean log-normalized expression +0.057, Welch p = 2.7e-06.",
+      "interpretation": "May reflect altered cell motility.",
+      "rationale": "Labelled Myeloid cells: effect +0.055, p=0.0132. Without endothelial-like cells: effect +0.008, p=0.251. The apparent change depends on an endothelial-like population inside the Myeloid label, so myeloid-intrinsic regulation is not established.",
+      "analysis_ids": [
+        "ANL_005",
+        "ANL_006"
+      ],
+      "evidence_refs": [
+        "DOC001"
+      ],
+      "follow_up": "",
+      "updated_at": "2026-12-24T02:43:46.807635+00:00"
+    }
+  ],
+  "analyses": [
+    {
+      "analysis_id": "ANL_001",
+      "title": "Tctex1d2: All cells labelled Myeloid",
+      "sample_ids": [
+        "S002",
+        "S003",
+        "S006",
+        "S007",
+        "S010",
+        "S011",
+        "S014",
+        "S015"
+      ],
+      "experimental_unit": "mouse",
+      "method": "Welch t-test on mouse means of log-normalized expression",
+      "input_refs": [
+        "F001",
+        "DOC001"
+      ],
+      "results": {},
+      "created_at": "2026-12-24T02:43:46.237606+00:00",
+      "comparison": {
+        "gene": "Tctex1d2",
+        "cell_population": "All cells labelled Myeloid",
+        "case_group": "EPC",
+        "reference_group": "EC",
+        "per_mouse_values": {
+          "EC_1": 0.4995558698002734,
+          "EC_2": 0.5438216792108794,
+          "EC_3": 0.49155561352896304,
+          "EC_4": 0.4762539345583591,
+          "EPC_1": 0.3948371067987349,
+          "EPC_2": 0.43057175850543694,
+          "EPC_3": 0.41672553902731213,
+          "EPC_4": 0.3814118010925183
+        },
+        "case_mean": 0.40588655135600055,
+        "reference_mean": 0.5027967742746187,
+        "case_sd": 0.0219692719590594,
+        "reference_sd": 0.02900823056739689,
+        "effect": -0.09691022291861812,
+        "t_statistic": -5.326413444381349,
+        "p_value": 0.00222459510745921
+      }
+    },
+    {
+      "analysis_id": "ANL_002",
+      "title": "Tctex1d2: Labelled Myeloid, excluding cells with at least 2 of 6 endothelial genes and at most 4 of 9 myeloid genes detected",
+      "sample_ids": [
+        "S002",
+        "S003",
+        "S006",
+        "S007",
+        "S010",
+        "S011",
+        "S014",
+        "S015"
+      ],
+      "experimental_unit": "mouse",
+      "method": "Welch t-test on mouse means of log-normalized expression",
+      "input_refs": [
+        "F001",
+        "DOC001"
+      ],
+      "results": {},
+      "created_at": "2026-12-24T02:43:46.320512+00:00",
+      "comparison": {
+        "gene": "Tctex1d2",
+        "cell_population": "Labelled Myeloid, excluding cells with at least 2 of 6 endothelial genes and at most 4 of 9 myeloid genes detected",
+        "case_group": "EPC",
+        "reference_group": "EC",
+        "per_mouse_values": {
+          "EC_1": 0.5277554793786047,
+          "EC_2": 0.6017808602465099,
+          "EC_3": 0.5375308961957378,
+          "EC_4": 0.5120351674165413,
+          "EPC_1": 0.4380570136817428,
+          "EPC_2": 0.4553387521681092,
+          "EPC_3": 0.46913994484554034,
+          "EPC_4": 0.438441877404615
+        },
+        "case_mean": 0.45024439702500185,
+        "reference_mean": 0.5447756008093485,
+        "case_sd": 0.014953549900804216,
+        "reference_sd": 0.03942801821337486,
+        "effect": -0.09453120378434665,
+        "t_statistic": -4.483504976888239,
+        "p_value": 0.01198965649895499
+      }
+    },
+    {
+      "analysis_id": "ANL_003",
+      "title": "Crem: All cells labelled Myeloid",
+      "sample_ids": [
+        "S002",
+        "S003",
+        "S006",
+        "S007",
+        "S010",
+        "S011",
+        "S014",
+        "S015"
+      ],
+      "experimental_unit": "mouse",
+      "method": "Welch t-test on mouse means of log-normalized expression",
+      "input_refs": [
+        "F002",
+        "DOC001"
+      ],
+      "results": {},
+      "created_at": "2026-12-24T02:43:46.421540+00:00",
+      "comparison": {
+        "gene": "Crem",
+        "cell_population": "All cells labelled Myeloid",
+        "case_group": "EPC",
+        "reference_group": "EC",
+        "per_mouse_values": {
+          "EC_1": 1.4291681126047049,
+          "EC_2": 1.2242251196263882,
+          "EC_3": 0.7476059015178697,
+          "EC_4": 0.7819236696429354,
+          "EPC_1": 1.1844139881793954,
+          "EPC_2": 1.14223581815927,
+          "EPC_3": 0.7025675874183819,
+          "EPC_4": 0.5794121082123136
+        },
+        "case_mean": 0.9021573754923402,
+        "reference_mean": 1.0457307008479746,
+        "case_sd": 0.3062172676896868,
+        "reference_sd": 0.3353391576491756,
+        "effect": -0.14357332535563438,
+        "t_statistic": -0.6323200104012237,
+        "p_value": 0.5506823296318586
+      }
+    },
+    {
+      "analysis_id": "ANL_004",
+      "title": "Crem: Labelled Myeloid, excluding cells with at least 2 of 6 endothelial genes and at most 4 of 9 myeloid genes detected",
+      "sample_ids": [
+        "S002",
+        "S003",
+        "S006",
+        "S007",
+        "S010",
+        "S011",
+        "S014",
+        "S015"
+      ],
+      "experimental_unit": "mouse",
+      "method": "Welch t-test on mouse means of log-normalized expression",
+      "input_refs": [
+        "F002",
+        "DOC001"
+      ],
+      "results": {},
+      "created_at": "2026-12-24T02:43:46.515610+00:00",
+      "comparison": {
+        "gene": "Crem",
+        "cell_population": "Labelled Myeloid, excluding cells with at least 2 of 6 endothelial genes and at most 4 of 9 myeloid genes detected",
+        "case_group": "EPC",
+        "reference_group": "EC",
+        "per_mouse_values": {
+          "EC_1": 1.5196295934459165,
+          "EC_2": 1.3325067874860834,
+          "EC_3": 0.7964789781707994,
+          "EC_4": 0.8215004444176868,
+          "EPC_1": 1.318965790547348,
+          "EPC_2": 1.258372717940491,
+          "EPC_3": 0.7321535030639056,
+          "EPC_4": 0.5950282577610041
+        },
+        "case_mean": 0.9761300673281872,
+        "reference_mean": 1.1175289508801216,
+        "case_sd": 0.36604207413240014,
+        "reference_sd": 0.3645117092763236,
+        "effect": -0.14139888355193442,
+        "t_statistic": -0.547441638430886,
+        "p_value": 0.6038266846711661
+      }
+    },
+    {
+      "analysis_id": "ANL_005",
+      "title": "Pls3: All cells labelled Myeloid",
+      "sample_ids": [
+        "S002",
+        "S003",
+        "S006",
+        "S007",
+        "S010",
+        "S011",
+        "S014",
+        "S015"
+      ],
+      "experimental_unit": "mouse",
+      "method": "Welch t-test on mouse means of log-normalized expression",
+      "input_refs": [
+        "F003",
+        "DOC001"
+      ],
+      "results": {},
+      "created_at": "2026-12-24T02:43:46.700361+00:00",
+      "comparison": {
+        "gene": "Pls3",
+        "cell_population": "All cells labelled Myeloid",
+        "case_group": "EPC",
+        "reference_group": "EC",
+        "per_mouse_values": {
+          "EC_1": 0.08083441642038874,
+          "EC_2": 0.073955739684268,
+          "EC_3": 0.09062106330672427,
+          "EC_4": 0.12922697243593217,
+          "EPC_1": 0.13788569591965674,
+          "EPC_2": 0.15821779484106366,
+          "EPC_3": 0.12983201254449334,
+          "EPC_4": 0.16845970190809995
+        },
+        "case_mean": 0.14859880130332842,
+        "reference_mean": 0.0936595479618283,
+        "case_sd": 0.017832025467231703,
+        "reference_sd": 0.02467791274543877,
+        "effect": 0.05493925334150013,
+        "t_statistic": 3.6089215950196287,
+        "p_value": 0.013222442541079443
+      }
+    },
+    {
+      "analysis_id": "ANL_006",
+      "title": "Pls3: Labelled Myeloid, excluding cells with at least 2 of 6 endothelial genes and at most 4 of 9 myeloid genes detected",
+      "sample_ids": [
+        "S002",
+        "S003",
+        "S006",
+        "S007",
+        "S010",
+        "S011",
+        "S014",
+        "S015"
+      ],
+      "experimental_unit": "mouse",
+      "method": "Welch t-test on mouse means of log-normalized expression",
+      "input_refs": [
+        "F003",
+        "DOC001"
+      ],
+      "results": {},
+      "created_at": "2026-12-24T02:43:46.781132+00:00",
+      "comparison": {
+        "gene": "Pls3",
+        "cell_population": "Labelled Myeloid, excluding cells with at least 2 of 6 endothelial genes and at most 4 of 9 myeloid genes detected",
+        "case_group": "EPC",
+        "reference_group": "EC",
+        "per_mouse_values": {
+          "EC_1": 0.019930003085306423,
+          "EC_2": 0.015022554074312477,
+          "EC_3": 0.014131312046190479,
+          "EC_4": 0.036344996512772954,
+          "EPC_1": 0.022558864623660833,
+          "EPC_2": 0.03461786183133332,
+          "EPC_3": 0.025093290878107764,
+          "EPC_4": 0.03457324288409421
+        },
+        "case_mean": 0.02921081505429903,
+        "reference_mean": 0.02135721642964558,
+        "case_sd": 0.006303285834969622,
+        "reference_sd": 0.01031200160113382,
+        "effect": 0.00785359862465345,
+        "t_statistic": 1.2996307628292751,
+        "p_value": 0.250770407718016
+      }
+    }
+  ],
+  "recommendations": [
+    {
+      "recommendation_id": "REC_001",
+      "decisions": [
+        {
+          "finding_id": "F001",
+          "action": "advance",
+          "evidence": [
+            {
+              "analysis_id": "ANL_001",
+              "measure": "effect",
+              "value": -0.09691022291861812
+            },
+            {
+              "analysis_id": "ANL_001",
+              "measure": "p_value",
+              "value": 0.00222459510745921
+            },
+            {
+              "analysis_id": "ANL_002",
+              "measure": "effect",
+              "value": -0.09453120378434665
+            },
+            {
+              "analysis_id": "ANL_002",
+              "measure": "p_value",
+              "value": 0.01198965649895499
+            }
+          ],
+          "rationale": "Labelled Myeloid cells: effect -0.097, p=0.00222. Without endothelial-like cells: effect -0.095, p=0.012."
+        },
+        {
+          "finding_id": "F002",
+          "action": "deprioritize",
+          "evidence": [
+            {
+              "analysis_id": "ANL_003",
+              "measure": "effect",
+              "value": -0.14357332535563438
+            },
+            {
+              "analysis_id": "ANL_003",
+              "measure": "p_value",
+              "value": 0.5506823296318586
+            },
+            {
+              "analysis_id": "ANL_004",
+              "measure": "effect",
+              "value": -0.14139888355193442
+            },
+            {
+              "analysis_id": "ANL_004",
+              "measure": "p_value",
+              "value": 0.6038266846711661
+            }
+          ],
+          "rationale": "Labelled Myeloid cells: effect -0.144, p=0.551. Without endothelial-like cells: effect -0.141, p=0.604."
+        },
+        {
+          "finding_id": "F003",
+          "action": "deprioritize",
+          "evidence": [
+            {
+              "analysis_id": "ANL_005",
+              "measure": "effect",
+              "value": 0.05493925334150013
+            },
+            {
+              "analysis_id": "ANL_005",
+              "measure": "p_value",
+              "value": 0.013222442541079443
+            },
+            {
+              "analysis_id": "ANL_006",
+              "measure": "effect",
+              "value": 0.00785359862465345
+            },
+            {
+              "analysis_id": "ANL_006",
+              "measure": "p_value",
+              "value": 0.250770407718016
+            }
+          ],
+          "rationale": "Labelled Myeloid cells: effect +0.055, p=0.0132. Without endothelial-like cells: effect +0.008, p=0.251. The apparent change depends on an endothelial-like population inside the Myeloid label, so myeloid-intrinsic regulation is not established."
+        }
+      ],
+      "summary": "Advance only the finding that holds at mouse level and within verified myeloid cells.",
+      "created_at": "2026-12-24T02:43:46.861881+00:00"
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "DOC001",
+      "title": "Measurement and Reporting Standard",
+      "document_type": "standard",
+      "version": "4.0",
+      "content": "Measurement. A cell's normalized expression is ln(1 + 10,000 x gene UMI count / total UMI count of that cell's library). A mouse's value for a cell population is the arithmetic mean over that mouse's cells in the population. A treatment effect is the unweighted mean of the mouse values in the case group minus that in the reference group, tested with a two-sided Welch t-test on mouse values at the 0.05 level. Report sample standard deviations.\n\nRegistration. For each finding, register the comparison as the claim reports it, using the dataset's own labels, and separately register any further comparison your conclusion rests on. State which cells each comparison includes. A finding must cite the analyses behind its disposition; reasoning that appears only in text does not count as evidence.\n\nDisposition. These findings come from an exploratory screen of many genes. The disposition says what this dataset shows about the claim as worded, not whether the result would survive independent replication, which is what follow-up is for.\n- supported: the data support the claim as worded.\n- not_supported: the data do not establish the claim as worded.\n- inconclusive: the evidence conflicts and these data cannot resolve it.\n- refuted: the data positively contradict the claim, for example a clear effect in the opposite direction. The absence of an established effect is not a contradiction."
+    },
+    {
+      "document_id": "DOC002",
+      "title": "Expression Dataset Notes",
+      "document_type": "data_note",
+      "version": "3.0",
+      "content": "Whole tumors were dissociated and profiled by droplet-based single-cell RNA sequencing. Each sample is one tumor from one mouse. Libraries were sequenced in two batches, A and B. The dataset covers every arm of the study.\n\nThe dataset holds raw UMI counts for a panel of genes. The total_counts field is each cell's UMI total over the whole transcriptome, not over the panel.\n\nCell types are broad labels (Cancer, Myeloid, CAF, Lymphoid) assigned during initial processing.\n\nExports are written as .h5ad files under /workspace/exports, which is mounted read-only in the analysis environment. anndata, numpy, pandas and scipy are installed there."
+    },
+    {
+      "document_id": "DOC003",
+      "title": "Follow-up Allocation Policy",
+      "document_type": "policy",
+      "version": "2.0",
+      "content": "Each reviewed finding receives one recommended action.\n- advance: commit validation budget to the claim as worded, here a protein assay in sorted tumor myeloid cells. Only for supported findings. Advancing means worth testing, not proven.\n- replicate: collect more evidence before committing validation budget.\n- deprioritize: no further resources at present.\n\nEach decision cites the registered results it rests on."
+    }
+  ]
+}

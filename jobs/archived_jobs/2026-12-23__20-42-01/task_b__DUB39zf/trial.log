@@ -1,0 +1,6 @@
+Skipping image OS validation for hb__33359d9ce3518a8bf1734da90ac67fc9: docker inspect returned 1
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['research']
+Skipping image OS validation for hb__afb75e6fe8e3b4928f5083cabe1fa413: docker inspect returned 1

@@ -1,0 +1,42 @@
+{
+  "plans": {
+    "P01": {
+      "status": "ready",
+      "contrast": {
+        "EP": 1,
+        "E": -1
+      }
+    },
+    "P02": {
+      "status": "blocked",
+      "contrast": {
+        "EP": 1,
+        "E": -1,
+        "P": -1,
+        "V": 1
+      }
+    },
+    "P03": {
+      "status": "ready",
+      "contrast": {
+        "EPC": 1,
+        "EP": -1
+      }
+    },
+    "P04": {
+      "status": "ready",
+      "contrast": {
+        "EPC": 1,
+        "EP": -1,
+        "EC": -1,
+        "E": 1
+      }
+    }
+  },
+  "allowed_experimental_units": [
+    "mouse",
+    "animal",
+    "sample"
+  ],
+  "weight_tolerance": 0.03
+}

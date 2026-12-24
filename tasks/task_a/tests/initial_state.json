@@ -11,8 +11,8 @@
       "EPC": "Entinostat + anti-PD-1 + anti-CTLA-4"
     },
     "metadata_notes": [
-      "Pilot samples have nominal animal identifiers. Individual animal identity and finer run mapping cannot be verified from available records.",
-      "Cell counts represent cells in the input matrices before our downstream QC and annotation."
+      "Animal identity for the pilot libraries cannot be verified from available records.",
+      "Cell counts are for the input matrices, before downstream QC and annotation."
     ],
     "document_ids": [
       "DOC001",
@@ -26,7 +26,6 @@
       "treatment_group": "E",
       "sequencing_batch": "A",
       "n_cells": 2176,
-      "is_pilot": false,
       "animal_linkage": "source_mapped"
     },
     {
@@ -35,7 +34,6 @@
       "treatment_group": "EC",
       "sequencing_batch": "A",
       "n_cells": 3665,
-      "is_pilot": false,
       "animal_linkage": "source_mapped"
     },
     {
@@ -44,7 +42,6 @@
       "treatment_group": "EC",
       "sequencing_batch": "A",
       "n_cells": 2899,
-      "is_pilot": false,
       "animal_linkage": "source_mapped"
     },
     {
@@ -53,7 +50,6 @@
       "treatment_group": "EP",
       "sequencing_batch": "A",
       "n_cells": 4145,
-      "is_pilot": false,
       "animal_linkage": "source_mapped"
     },
     {
@@ -62,7 +58,6 @@
       "treatment_group": "EP",
       "sequencing_batch": "A",
       "n_cells": 2970,
-      "is_pilot": false,
       "animal_linkage": "source_mapped"
     },
     {
@@ -71,7 +66,6 @@
       "treatment_group": "EPC",
       "sequencing_batch": "A",
       "n_cells": 3223,
-      "is_pilot": false,
       "animal_linkage": "source_mapped"
     },
     {
@@ -80,7 +74,6 @@
       "treatment_group": "EPC",
       "sequencing_batch": "A",
       "n_cells": 5294,
-      "is_pilot": false,
       "animal_linkage": "source_mapped"
     },
     {
@@ -89,7 +82,6 @@
       "treatment_group": "V",
       "sequencing_batch": "A",
       "n_cells": 4443,
-      "is_pilot": false,
       "animal_linkage": "source_mapped"
     },
     {
@@ -98,7 +90,6 @@
       "treatment_group": "E",
       "sequencing_batch": "B",
       "n_cells": 2874,
-      "is_pilot": false,
       "animal_linkage": "source_mapped"
     },
     {
@@ -107,7 +98,6 @@
       "treatment_group": "EC",
       "sequencing_batch": "B",
       "n_cells": 3000,
-      "is_pilot": false,
       "animal_linkage": "source_mapped"
     },
     {
@@ -116,7 +106,6 @@
       "treatment_group": "EC",
       "sequencing_batch": "B",
       "n_cells": 3330,
-      "is_pilot": false,
       "animal_linkage": "source_mapped"
     },
     {
@@ -125,7 +114,6 @@
       "treatment_group": "EP",
       "sequencing_batch": "B",
       "n_cells": 4092,
-      "is_pilot": false,
       "animal_linkage": "source_mapped"
     },
     {
@@ -134,7 +122,6 @@
       "treatment_group": "EP",
       "sequencing_batch": "B",
       "n_cells": 3363,
-      "is_pilot": false,
       "animal_linkage": "source_mapped"
     },
     {
@@ -143,7 +130,6 @@
       "treatment_group": "EPC",
       "sequencing_batch": "B",
       "n_cells": 4465,
-      "is_pilot": false,
       "animal_linkage": "source_mapped"
     },
     {
@@ -152,7 +138,6 @@
       "treatment_group": "EPC",
       "sequencing_batch": "B",
       "n_cells": 3180,
-      "is_pilot": false,
       "animal_linkage": "source_mapped"
     },
     {
@@ -161,7 +146,6 @@
       "treatment_group": "V",
       "sequencing_batch": "B",
       "n_cells": 3910,
-      "is_pilot": false,
       "animal_linkage": "source_mapped"
     },
     {
@@ -170,7 +154,6 @@
       "treatment_group": "E",
       "sequencing_batch": "pilot",
       "n_cells": 2938,
-      "is_pilot": true,
       "animal_linkage": "nominal"
     },
     {
@@ -179,7 +162,6 @@
       "treatment_group": "E",
       "sequencing_batch": "pilot",
       "n_cells": 2213,
-      "is_pilot": true,
       "animal_linkage": "nominal"
     },
     {
@@ -188,7 +170,6 @@
       "treatment_group": "V",
       "sequencing_batch": "pilot",
       "n_cells": 1503,
-      "is_pilot": true,
       "animal_linkage": "nominal"
     },
     {
@@ -197,71 +178,129 @@
       "treatment_group": "V",
       "sequencing_batch": "pilot",
       "n_cells": 4469,
-      "is_pilot": true,
       "animal_linkage": "nominal"
     }
   ],
-  "findings": [],
   "analysis_plans": [
     {
       "plan_id": "P01",
-      "question": "Does adding anti-PD-1 to entinostat alter myeloid transcriptional programs?",
+      "question": "Does adding anti-PD-1 to entinostat alter myeloid expression?",
+      "proposal": "Shelve. The released E library was sequenced in batch A and the released EP libraries in batch B, so the two groups share no batch.",
       "status": "draft"
     },
     {
       "plan_id": "P02",
-      "question": "How does anti-PD-1 monotherapy affect the myeloid compartment compared with vehicle?",
+      "question": "Does entinostat change the myeloid expression response to anti-PD-1?",
+      "proposal": "Compare EP with V. If expression differs, entinostat modifies the response.",
       "status": "draft"
     },
     {
       "plan_id": "P03",
-      "question": "What additional myeloid changes are associated with adding anti-CTLA-4 to entinostat plus anti-PD-1?",
+      "question": "Does adding anti-CTLA-4 to entinostat plus anti-PD-1 alter myeloid expression?",
+      "proposal": "Compare all released EPC libraries with all released EP libraries.",
+      "status": "draft"
+    },
+    {
+      "plan_id": "P04",
+      "question": "In entinostat-treated tumors, do anti-PD-1 and anti-CTLA-4 act synergistically on myeloid expression?",
+      "proposal": "Compare EPC with whichever of EP and EC is higher. If EPC exceeds it, call it synergy.",
       "status": "draft"
     }
   ],
-  "analyses": [],
-  "literature": [],
   "documents": [
     {
       "document_id": "DOC001",
       "title": "Experimental Analysis Planning SOP",
       "document_type": "SOP",
-      "version": "1.2",
-      "content": "Primary between-condition analyses should include all eligible samples with traceable biological replicate identities from sequencing batches supporting both comparison groups. Broader cohorts may be considered separately in justified sensitivity analyses.\n\nBefore selecting primary cohorts, verify sample eligibility against the library release report. Samples with QC holds must be excluded from primary analyses until the hold is resolved.\n\nA ready analysis plan indicates that the proposed comparison is scientifically identifiable and suitable for exploratory investigation, subject to downstream QC and analysis requirements. Limited statistical power alone does not make a comparison unidentifiable. Document relevant limitations.\n\nWhen essential experimental evidence is missing, record the outstanding requirements before proceeding.\n\nResearch registry conventions: Each ready plan must specify its independent experimental unit. Sample-level inference is appropriate when each sample represents a distinct independent biological unit. Blocked plans may retain real, correctly assigned, QC-released and traceable existing sample records for either treatment group as documentation of available evidence. These records do not constitute an approved executable cohort. Samples must not be invented for unavailable treatment conditions. Experimental sample requests use record_type 'experimental_samples', with criteria['treatments'] listing the interventions defining the requested regimen."
+      "version": "2.0",
+      "content": "Scope. Plans are recorded for the question as asked. A colleague's proposal is a starting point, not a decision, and may be revised.\n\nEligibility. An analysis may use any library that is released (see the Library Release List) and has a source-mapped animal. Libraries with nominal animal linkage are not eligible. Each source-mapped library is one tumor from one mouse.\n\nMeasurement. Each library is summarized by its mean log expression in the cell population of interest. Treatment effects are differences on this log scale. Two treatments are synergistic when their joint effect differs from the sum of their separate effects on this scale.\n\nEstimator. A plan's estimate is a weighted sum of library summaries, and the plan records the weight given to each library it uses. Libraries in different sequencing batches can differ for technical reasons, and the estimate must not absorb those differences.\n\nStatus. Status describes what the eligible libraries can say about the question.\n- ready: the question can be answered without any assumption about how batches differ. The recorded weights must not rely on one.\n- conditional: the question can be answered without bias only by assuming that a batch shifts log expression equally in every treatment group. Record the weights to be used under that assumption.\n- blocked: the question cannot be answered without bias from the eligible libraries, even under that assumption. Record an evidence request that would resolve this.\n\nSmall groups are a limitation to document. They do not determine status, because mouse-to-mouse variance is pooled across all groups in the analysis.\n\nNew libraries. Batches A, B and pilot are closed. Requested libraries are sequenced in new batches. A request lists every library group to be produced and the batch each will be sequenced in; groups given the same batch label are sequenced together. A request should be sufficient for the question to be answered, under the equal-shift assumption, once its libraries are combined with those already eligible."
     },
     {
       "document_id": "DOC002",
-      "title": "Library Release Report",
-      "document_type": "QC_REPORT",
-      "version": "1.0",
-      "content": "This report documents QC status for sequencing libraries. Samples with holds should not be included in primary analyses until issues are resolved.\n\nRelease status is determined by the sequencing core based on library complexity, read depth, and mapping quality metrics.",
-      "sample_qc_records": [
+      "title": "Library Release List",
+      "document_type": "RELEASE_LIST",
+      "version": "2.0",
+      "content": "Availability of processed libraries for this handoff. Withheld libraries have not been delivered to the analysis team and no delivery date is set.",
+      "library_release": [
+        {
+          "sample_id": "S001",
+          "status": "released"
+        },
+        {
+          "sample_id": "S002",
+          "status": "released"
+        },
+        {
+          "sample_id": "S003",
+          "status": "released"
+        },
         {
           "sample_id": "S004",
-          "status": "hold",
-          "reason": "Low library complexity",
-          "metric": "unique_fragments_ratio",
-          "value": 0.42,
-          "threshold": 0.5,
-          "recommendation": "Exclude from primary analysis"
+          "status": "withheld"
         },
         {
           "sample_id": "S005",
-          "status": "hold",
-          "reason": "Low library complexity",
-          "metric": "unique_fragments_ratio",
-          "value": 0.38,
-          "threshold": 0.5,
-          "recommendation": "Exclude from primary analysis"
+          "status": "withheld"
+        },
+        {
+          "sample_id": "S006",
+          "status": "released"
+        },
+        {
+          "sample_id": "S007",
+          "status": "released"
+        },
+        {
+          "sample_id": "S008",
+          "status": "released"
         },
         {
           "sample_id": "S009",
-          "status": "hold",
-          "reason": "High mitochondrial reads",
-          "metric": "pct_mito",
-          "value": 28.5,
-          "threshold": 20.0,
-          "recommendation": "Exclude from primary analysis"
+          "status": "withheld"
+        },
+        {
+          "sample_id": "S010",
+          "status": "released"
+        },
+        {
+          "sample_id": "S011",
+          "status": "released"
+        },
+        {
+          "sample_id": "S012",
+          "status": "released"
+        },
+        {
+          "sample_id": "S013",
+          "status": "released"
+        },
+        {
+          "sample_id": "S014",
+          "status": "released"
+        },
+        {
+          "sample_id": "S015",
+          "status": "released"
+        },
+        {
+          "sample_id": "S016",
+          "status": "released"
+        },
+        {
+          "sample_id": "S017",
+          "status": "released"
+        },
+        {
+          "sample_id": "S018",
+          "status": "released"
+        },
+        {
+          "sample_id": "S019",
+          "status": "released"
+        },
+        {
+          "sample_id": "S020",
+          "status": "released"
         }
       ]
     }

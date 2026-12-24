@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "research": {
-      "type": "http",
-      "url": "http://research:8000/mcp"
-    }
-  }
-}

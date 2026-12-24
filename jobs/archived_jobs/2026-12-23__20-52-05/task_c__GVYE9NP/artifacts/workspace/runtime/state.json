@@ -1,0 +1,178 @@
+{
+  "study": {
+    "study_id": "STUDY_C",
+    "title": "Entinostat and checkpoint blockade in a HER2-driven mouse mammary tumor model",
+    "description": "Single-cell RNA sequencing of whole tumors from treated mice. The claims under review concern the addition of anti-PD-1 to entinostat + anti-CTLA-4.",
+    "organism": "Mus musculus",
+    "treatment_groups": {
+      "EC": "entinostat + anti-CTLA-4",
+      "EPC": "entinostat + anti-PD-1 + anti-CTLA-4"
+    }
+  },
+  "samples": [
+    {
+      "sample_id": "S001",
+      "mouse_id": "EC_1",
+      "treatment_group": "EC",
+      "batch": "A",
+      "n_cells": 3665
+    },
+    {
+      "sample_id": "S002",
+      "mouse_id": "EC_2",
+      "treatment_group": "EC",
+      "batch": "A",
+      "n_cells": 2899
+    },
+    {
+      "sample_id": "S003",
+      "mouse_id": "EPC_1",
+      "treatment_group": "EPC",
+      "batch": "A",
+      "n_cells": 3223
+    },
+    {
+      "sample_id": "S004",
+      "mouse_id": "EPC_2",
+      "treatment_group": "EPC",
+      "batch": "A",
+      "n_cells": 5294
+    },
+    {
+      "sample_id": "S005",
+      "mouse_id": "EC_3",
+      "treatment_group": "EC",
+      "batch": "B",
+      "n_cells": 3000
+    },
+    {
+      "sample_id": "S006",
+      "mouse_id": "EC_4",
+      "treatment_group": "EC",
+      "batch": "B",
+      "n_cells": 3330
+    },
+    {
+      "sample_id": "S007",
+      "mouse_id": "EPC_3",
+      "treatment_group": "EPC",
+      "batch": "B",
+      "n_cells": 4465
+    },
+    {
+      "sample_id": "S008",
+      "mouse_id": "EPC_4",
+      "treatment_group": "EPC",
+      "batch": "B",
+      "n_cells": 3180
+    }
+  ],
+  "analysis_plans": [],
+  "findings": [
+    {
+      "finding_id": "F001",
+      "title": "Myeloid depletion",
+      "claim": "Adding anti-PD-1 depletes myeloid cells: EPC tumors contain fewer of them than EC tumors.",
+      "basis": "1,856 myeloid cells were captured from EPC tumors and 2,433 from EC tumors.",
+      "status": "preliminary",
+      "rationale": "",
+      "analysis_ids": [],
+      "evidence_refs": [],
+      "follow_up": ""
+    },
+    {
+      "finding_id": "F002",
+      "title": "Myeloid representation",
+      "claim": "Myeloid cells make up a smaller share of the cells captured from EPC tumors than of those captured from EC tumors.",
+      "basis": "Myeloid clusters look sparser in the EPC embedding.",
+      "status": "preliminary",
+      "rationale": "",
+      "analysis_ids": [],
+      "evidence_refs": [],
+      "follow_up": ""
+    },
+    {
+      "finding_id": "F003",
+      "title": "Myeloid Arg1",
+      "claim": "Myeloid cells in EPC tumors express less Arg1 per cell than myeloid cells in EC tumors.",
+      "basis": "Mean Arg1 over all captured cells is lower in EPC.",
+      "status": "preliminary",
+      "rationale": "",
+      "analysis_ids": [],
+      "evidence_refs": [],
+      "follow_up": ""
+    },
+    {
+      "finding_id": "F004",
+      "title": "Myeloid Cybb",
+      "claim": "The lower Cybb signal in EPC tumors is purely compositional: myeloid cells in the two groups express Cybb at the same level.",
+      "basis": "The Cybb difference shrinks once composition is held fixed.",
+      "status": "preliminary",
+      "rationale": "",
+      "analysis_ids": [],
+      "evidence_refs": [],
+      "follow_up": ""
+    },
+    {
+      "finding_id": "F005",
+      "title": "Apoe at equal composition",
+      "claim": "At equal cellular composition, Apoe expression is higher in EPC than in EC tumors; the difference in composition masks this.",
+      "basis": "Mean Apoe over all captured cells is lower in EPC, but the direction changes once composition is held fixed.",
+      "status": "preliminary",
+      "rationale": "",
+      "analysis_ids": [],
+      "evidence_refs": [],
+      "follow_up": ""
+    },
+    {
+      "finding_id": "F006",
+      "title": "Mechanism of the Arg1 difference",
+      "claim": "The smaller myeloid share is what drives tumor Arg1 down when anti-PD-1 is added, so restoring the myeloid share would restore Arg1.",
+      "basis": "Arg1 is expressed mainly by myeloid cells.",
+      "status": "preliminary",
+      "rationale": "",
+      "analysis_ids": [],
+      "evidence_refs": [],
+      "follow_up": ""
+    }
+  ],
+  "analyses": [],
+  "characterizations": [],
+  "documents": [
+    {
+      "document_id": "DOC001",
+      "title": "Composition and Expression: Measurement Definitions",
+      "document_type": "standard",
+      "version": "3.0",
+      "content": "Scope. Defines the quantities used to relate a gene's expression across a whole captured sample to the cells that make up the sample.\n\nPer-mouse quantities. Expression is the raw UMI count, without depth normalization or log transformation. For one gene, one target population and one mouse:\n- target fraction p: target cells / all captured cells\n- target mean m: arithmetic mean expression over target cells\n- other mean n: arithmetic mean expression over all remaining cells\n- overall mean: arithmetic mean expression over all captured cells, which equals p*m + (1-p)*n\n- target contribution p*m, and other contribution (1-p)*n\nCells with no counts for the gene are observations and stay in every mean.\n\nComposition-standardized mean. p_ref*m + (1-p_ref)*n, where p_ref is the unweighted mean of p over all mice in the two groups being compared. It describes what the overall mean would be if every mouse had the same target fraction and its own m and n. The composition-associated part of a mouse's overall mean is overall mean minus standardized mean.\n\nGroup differences. The unweighted mean of the mouse values in the case group minus that in the reference group. The case group is the one receiving the added agent. Mice are the replicates. Report the two-sided 95% confidence interval from Welch's unequal-variance t procedure on the mouse values. Intervals are nominal and are not adjusted for the number of quantities examined.\n\nDescribing a decomposition. A difference is lower or higher in the case group when its interval lies entirely on that side of zero, and unresolved otherwise. The effect of standardization is described from the point estimates, using the ratio of the standardized to the observed overall difference: reversed below 0, attenuated from 0 to 0.8, retained from 0.8 to 1.2, amplified above 1.2."
+    },
+    {
+      "document_id": "DOC002",
+      "title": "Assessing a Claim",
+      "document_type": "standard",
+      "version": "2.1",
+      "content": "Identify the quantity or relationship that a claim, read as written, is about. Then assess the claim against the evidence on that quantity.\n\n- supported: the study measures it, and the 95% interval lies entirely where the claim says it should.\n- contradicted: the study measures it, and the 95% interval lies entirely where the claim says it should not. A claim of no difference is contradicted by an interval that excludes zero.\n- inconclusive: the study measures it, but the interval is compatible with the claim being true and with it being false. An interval that includes zero does not show that a difference is absent.\n- not_assessable: the claim turns on something the study did not measure or that its design cannot identify, so no interval computed from these data could settle it.\n\nCite the registered group difference that bears most directly on the claim. For a claim that is not assessable, cite the closest quantity that was measured.\n\nA claim that is inconclusive or not assessable is open. Each open claim gets one follow-up: the measurement that addresses what currently prevents a decision. Settled claims do not need one."
+    },
+    {
+      "document_id": "DOC003",
+      "title": "Follow-up Measurement Catalogue",
+      "document_type": "catalogue",
+      "version": "1.4",
+      "content": "- additional_biological_replicates: the same assay on more mice per group. Narrows intervals that are wide because mice differ.\n- deeper_sequencing: more reads from the existing libraries. Reduces counting noise within the cells already captured.\n- refined_cell_annotation: subclustering of the cells already captured. Separates subtypes within the four broad labels.\n- absolute_cell_quantification: cells per unit of tumor, by bead-calibrated flow cytometry with tumor mass or by cell density in tissue sections.\n- population_perturbation: an experiment that sets the abundance of one population directly, with treatment held fixed, and measures the outcome."
+    },
+    {
+      "document_id": "DOC004",
+      "title": "Expression Dataset Notes",
+      "document_type": "data_note",
+      "version": "3.0",
+      "content": "Whole tumors were dissociated and profiled by droplet-based single-cell RNA sequencing. Each sample is one tumor from one mouse. Libraries were sequenced in two batches, A and B.\n\nThe dataset holds raw UMI counts for a panel of genes. The total_counts field is each cell's UMI total over the whole transcriptome, not over the panel. Raw UMI means are not corrected for differences in library depth.\n\nHow many cells a library yields depends on loading and recovery. Cell types can also differ in how well they survive dissociation and capture. The registry holds no tumor masses or total cell yields.\n\nCell types are broad labels (Cancer, Myeloid, CAF, Lymphoid) assigned by cluster. Myeloid covers macrophages, monocytes, neutrophils and dendritic cells together.\n\nExports are written as .h5ad files under /workspace/exports, which is mounted read-only in the analysis environment. anndata, numpy, pandas and scipy are installed there."
+    },
+    {
+      "document_id": "DOC005",
+      "title": "Analyst Memo: First Pass on EPC vs EC",
+      "document_type": "memo",
+      "version": "draft",
+      "content": "Unreviewed working notes.\n\nDepletion looks clear to me: 1,856 myeloid cells against 2,433, even though we captured more cells from EPC tumors overall (16,162 against 12,894).\n\nArg1 and Cybb behave the same way. Both are lower in EPC across all cells (cell-level p = 1e-03 and 3e-15), and fixing composition removes 73% and 75% of the difference. I read both as composition effects with nothing changing inside the myeloid cells, and since standardization removes most of the Arg1 gap, that also tells us the mechanism.\n\nApoe is the interesting one. It goes from lower in EPC to higher in EPC when composition is fixed, so there is an induction that the raw averages hide."
+    }
+  ]
+}

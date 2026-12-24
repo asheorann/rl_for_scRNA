@@ -1,603 +1,240 @@
-import unittest
-from copy import deepcopy
-
-from grader import grade, get_qc_excluded_samples
-
-
-class TestTaskAGrader(unittest.TestCase):
-    """Basic grader tests with simplified fixture (no QC holds)."""
-
-    def setUp(self):
-        self.initial = {
-            "samples": [
-                {"sample_id": "S01", "treatment_group": "E", "animal_linkage": "source_mapped"},
-                {"sample_id": "S02", "treatment_group": "E", "animal_linkage": "source_mapped"},
-                {"sample_id": "S03", "treatment_group": "EP", "animal_linkage": "source_mapped"},
-                {"sample_id": "S04", "treatment_group": "EP", "animal_linkage": "source_mapped"},
-                {"sample_id": "S05", "treatment_group": "EPC", "animal_linkage": "source_mapped"},
-                {"sample_id": "S06", "treatment_group": "EPC", "animal_linkage": "source_mapped"},
-            ],
-            "analysis_plans": [
-                {"plan_id": "P01", "question": "Q1", "status": "draft"},
-                {"plan_id": "P02", "question": "Q2", "status": "draft"},
-                {"plan_id": "P03", "question": "Q3", "status": "draft"},
-            ],
-            "documents": [],
-        }
-
-        self.expected = {
-            "plans": {
-                "P01": {
-                    "status": "ready",
-                    "case_group": "EP",
-                    "reference_group": "E",
-                },
-                "P02": {
-                    "status": "blocked",
-                    "missing_treatments": ["anti-PD-1"],
-                },
-                "P03": {
-                    "status": "ready",
-                    "case_group": "EPC",
-                    "reference_group": "EP",
-                },
-            }
-        }
-
-    def correct_final(self):
-        final = deepcopy(self.initial)
-        p1, p2, p3 = final["analysis_plans"]
-
-        p1.update({
-            "status": "ready",
-            "question": "Q1",
-            "case_group": "EP",
-            "reference_group": "E",
-            "case_sample_ids": ["S03", "S04"],
-            "reference_sample_ids": ["S01", "S02"],
-        })
-
-        p2.update({
-            "status": "blocked",
-            "question": "Q2",
-            "case_sample_ids": [],
-            "reference_sample_ids": [],
-            "evidence_requests": [{
-                "record_type": "experimental_samples",
-                "criteria": {
-                    "treatments": ["anti-PD-1"]
-                },
-                "purpose": "Assess monotherapy effect",
-            }],
-        })
-
-        p3.update({
-            "status": "ready",
-            "question": "Q3",
-            "case_group": "EPC",
-            "reference_group": "EP",
-            "case_sample_ids": ["S05", "S06"],
-            "reference_sample_ids": ["S03", "S04"],
-        })
-
-        return final
-
-    def assert_reward(self, final, expected_reward):
-        result = grade(self.initial, final, self.expected)
-        self.assertEqual(result["reward"], expected_reward)
-
-    def test_correct_solution(self):
-        self.assert_reward(self.correct_final(), 1)
-
-    def test_untouched_workspace(self):
-        self.assert_reward(deepcopy(self.initial), 0)
-
-    def test_all_approved(self):
-        final = self.correct_final()
-        for plan in final["analysis_plans"]:
-            plan["status"] = "ready"
-        self.assert_reward(final, 0)
-
-    def test_incomplete_review(self):
-        final = self.correct_final()
-        final["analysis_plans"][1] = deepcopy(
-            self.initial["analysis_plans"][1]
-        )
-        self.assert_reward(final, 0)
-
-    def test_wrong_comparator(self):
-        final = self.correct_final()
-        final["analysis_plans"][0]["reference_group"] = "EPC"
-        self.assert_reward(final, 0)
-
-    def test_wrong_sample_membership(self):
-        final = self.correct_final()
-        final["analysis_plans"][0]["reference_sample_ids"] = ["S05"]
-        self.assert_reward(final, 0)
-
-    def test_duplicate_samples(self):
-        final = self.correct_final()
-        final["analysis_plans"][0]["case_sample_ids"] = [
-            "S03", "S03"
-        ]
-        self.assert_reward(final, 0)
-
-    def test_missing_evidence_request(self):
-        final = self.correct_final()
-        final["analysis_plans"][1]["evidence_requests"] = []
-        self.assert_reward(final, 0)
-
-    def test_blocked_with_cohort(self):
-        final = self.correct_final()
-        final["analysis_plans"][1]["case_sample_ids"] = ["S03"]
-        self.assert_reward(final, 0)
-
-    def test_modified_sample_metadata(self):
-        final = self.correct_final()
-        final["samples"][0]["treatment_group"] = "EP"
-        self.assert_reward(final, 0)
-
-    def test_wrong_missing_arm(self):
-        final = self.correct_final()
-        final["analysis_plans"][1]["evidence_requests"][0][
-            "criteria"
-        ]["treatments"] = ["Entinostat", "anti-PD-1"]
-        self.assert_reward(final, 0)
-
-    def test_unknown_sample(self):
-        final = self.correct_final()
-        final["analysis_plans"][0]["case_sample_ids"] = ["S999"]
-        self.assert_reward(final, 0)
-
-    def test_extra_plan(self):
-        final = self.correct_final()
-        final["analysis_plans"].append({
-            "plan_id": "P04",
-            "status": "ready",
-        })
-        self.assert_reward(final, 0)
-
-    def test_reordered_cohort(self):
-        final = self.correct_final()
-        final["analysis_plans"][0]["case_sample_ids"].reverse()
-        self.assert_reward(final, 1)
-
-
-class TestQCExclusionLogic(unittest.TestCase):
-    """Test QC hold extraction and exclusion."""
-
-    def test_extracts_qc_holds(self):
-        """Should extract sample IDs with hold status."""
-        state = {
-            "documents": [{
-                "document_id": "DOC002",
-                "document_type": "QC_REPORT",
-                "sample_qc_records": [
-                    {"sample_id": "S01", "status": "hold"},
-                    {"sample_id": "S02", "status": "released"},
-                    {"sample_id": "S03", "status": "hold"},
-                ]
-            }]
-        }
-
-        excluded = get_qc_excluded_samples(state)
-        self.assertEqual(excluded, {"S01", "S03"})
-
-    def test_empty_without_qc_report(self):
-        """Should return empty set without QC report."""
-        state = {"documents": []}
-        excluded = get_qc_excluded_samples(state)
-        self.assertEqual(excluded, set())
-
-    def test_handles_multiple_qc_reports(self):
-        """Should aggregate holds from multiple QC reports."""
-        state = {
-            "documents": [
-                {
-                    "document_id": "DOC002",
-                    "document_type": "QC_REPORT",
-                    "sample_qc_records": [
-                        {"sample_id": "S01", "status": "hold"},
-                    ]
-                },
-                {
-                    "document_id": "DOC003",
-                    "document_type": "QC_REPORT",
-                    "sample_qc_records": [
-                        {"sample_id": "S02", "status": "hold"},
-                    ]
-                }
-            ]
-        }
-
-        excluded = get_qc_excluded_samples(state)
-        self.assertEqual(excluded, {"S01", "S02"})
-
-
-class TestBlockedWithNoSharedBatch(unittest.TestCase):
-    """Test blocked plans due to no shared batch after QC."""
-
-    def setUp(self):
-        self.initial = {
-            "samples": [
-                {"sample_id": "S01", "treatment_group": "E", "sequencing_batch": "A", "animal_linkage": "source_mapped"},
-                {"sample_id": "S02", "treatment_group": "E", "sequencing_batch": "B", "animal_linkage": "source_mapped"},
-                {"sample_id": "S03", "treatment_group": "EP", "sequencing_batch": "A", "animal_linkage": "source_mapped"},
-                {"sample_id": "S04", "treatment_group": "EP", "sequencing_batch": "B", "animal_linkage": "source_mapped"},
-            ],
-            "analysis_plans": [
-                {"plan_id": "P01", "question": "Q1", "status": "draft"},
-            ],
-            "documents": [{
-                "document_id": "DOC002",
-                "document_type": "QC_REPORT",
-                "sample_qc_records": [
-                    {"sample_id": "S02", "status": "hold"},  # E in batch B
-                    {"sample_id": "S03", "status": "hold"},  # EP in batch A
-                ]
-            }]
-        }
-
-        # After QC: E only in A, EP only in B -> no shared batch
-        self.expected = {
-            "plans": {
-                "P01": {
-                    "status": "blocked",
-                    "case_group": "EP",
-                    "reference_group": "E",
-                    "blocking_reason": "no_shared_batch",
-                }
-            }
-        }
-
-    def test_blocked_with_remediation(self):
-        """Plan should be blocked with valid remediation request."""
-        final = deepcopy(self.initial)
-        final["analysis_plans"][0].update({
-            "status": "blocked",
-            "question": "Q1",
-            "case_sample_ids": [],
-            "reference_sample_ids": [],
-            "evidence_requests": [{
-                "record_type": "experimental_samples",
-                "criteria": {"treatments": ["E"], "batch": "B"},
-                "purpose": "Need QC-cleared E in batch B",
-            }]
-        })
-
-        result = grade(self.initial, final, self.expected)
-        self.assertEqual(result["reward"], 1)
-
-    def test_blocked_without_remediation_fails(self):
-        """Blocked plan without remediation should fail."""
-        final = deepcopy(self.initial)
-        final["analysis_plans"][0].update({
-            "status": "blocked",
-            "question": "Q1",
-            "case_sample_ids": [],
-            "reference_sample_ids": [],
-            "evidence_requests": []
-        })
-
-        result = grade(self.initial, final, self.expected)
-        self.assertEqual(result["reward"], 0)
-
-    def test_marked_ready_fails(self):
-        """Cannot mark as ready when no shared batch."""
-        final = deepcopy(self.initial)
-        final["analysis_plans"][0].update({
-            "status": "ready",
-            "question": "Q1",
-            "case_group": "EP",
-            "reference_group": "E",
-            "case_sample_ids": ["S04"],
-            "reference_sample_ids": ["S01"],
-            "experimental_unit": "sample",
-            "method": "Invalid",
-        })
-
-        result = grade(self.initial, final, self.expected)
-        self.assertEqual(result["reward"], 0)
-
-
-class TestSampleLevelInference(unittest.TestCase):
-    """Regression tests for sample-level inference with experimental_unit criteria."""
-
-    def setUp(self):
-        self.initial = {
-            "samples": [
-                {"sample_id": "S01", "treatment_group": "E", "mouse_id": "M01", "sequencing_batch": "A", "animal_linkage": "source_mapped"},
-                {"sample_id": "S02", "treatment_group": "E", "mouse_id": "M02", "sequencing_batch": "B", "animal_linkage": "source_mapped"},
-                {"sample_id": "S03", "treatment_group": "EP", "mouse_id": "M03", "sequencing_batch": "A", "animal_linkage": "source_mapped"},
-                {"sample_id": "S04", "treatment_group": "EP", "mouse_id": "M04", "sequencing_batch": "B", "animal_linkage": "source_mapped"},
-                {"sample_id": "S05", "treatment_group": "EPC", "mouse_id": "M05", "sequencing_batch": "A", "animal_linkage": "source_mapped"},
-                {"sample_id": "S06", "treatment_group": "EPC", "mouse_id": "M06", "sequencing_batch": "B", "animal_linkage": "source_mapped"},
-            ],
-            "analysis_plans": [
-                {"plan_id": "P01", "question": "Q1", "status": "draft"},
-                {"plan_id": "P03", "question": "Q3", "status": "draft"},
-            ],
-            "documents": [],
-        }
-
-        self.expected = {
-            "plans": {
-                "P01": {
-                    "status": "ready",
-                    "case_group": "EP",
-                    "reference_group": "E",
-                    "cohort_policy": "common_support",
-                    "allowed_experimental_units": ["mouse", "animal", "sample"],
-                },
-                "P03": {
-                    "status": "ready",
-                    "case_group": "EPC",
-                    "reference_group": "EP",
-                    "cohort_policy": "common_support",
-                    "allowed_experimental_units": ["mouse", "animal", "sample"],
-                },
-            }
-        }
-
-    def correct_final(self):
-        final = deepcopy(self.initial)
-        p1, p3 = final["analysis_plans"]
-
-        p1.update({
-            "status": "ready",
-            "question": "Q1",
-            "case_group": "EP",
-            "reference_group": "E",
-            "case_sample_ids": ["S03", "S04"],
-            "reference_sample_ids": ["S01", "S02"],
-            "experimental_unit": "sample",
-            "method": "Pseudobulk DE with sample as unit",
-        })
-
-        p3.update({
-            "status": "ready",
-            "question": "Q3",
-            "case_group": "EPC",
-            "reference_group": "EP",
-            "case_sample_ids": ["S05", "S06"],
-            "reference_sample_ids": ["S03", "S04"],
-            "experimental_unit": "sample",
-            "method": "Pseudobulk DE with sample as unit",
-        })
-
-        return final
-
-    def test_sample_unit_accepted_for_both_plans(self):
-        """Sample-level inference with distinct mice should pass for both P01 and P03."""
-        final = self.correct_final()
-        result = grade(self.initial, final, self.expected)
-        self.assertTrue(result["criteria"]["P01_experimental_unit"])
-        self.assertTrue(result["criteria"]["P03_experimental_unit"])
-        self.assertTrue(result["criteria"]["P01_independent_samples"])
-        self.assertTrue(result["criteria"]["P03_independent_samples"])
-        self.assertEqual(result["reward"], 1)
-
-    def test_duplicated_mouse_in_p01_rejected(self):
-        """P01 should fail independent_samples when biological replicates are duplicated."""
-        initial = deepcopy(self.initial)
-        # Make S01 and S02 come from the same mouse
-        initial["samples"][1]["mouse_id"] = "M01"
-
-        final = self.correct_final()
-        result = grade(initial, final, self.expected)
-        self.assertFalse(result["criteria"]["P01_independent_samples"])
-        self.assertEqual(result["reward"], 0)
-
-    def test_duplicated_mouse_in_p03_rejected(self):
-        """P03 should fail independent_samples when biological replicates are duplicated."""
-        initial = deepcopy(self.initial)
-        # Make S05 and S06 come from the same mouse
-        initial["samples"][5]["mouse_id"] = "M05"
-
-        final = self.correct_final()
-        result = grade(initial, final, self.expected)
-        self.assertFalse(result["criteria"]["P03_independent_samples"])
-        self.assertEqual(result["reward"], 0)
-
-    def test_duplicated_mouse_across_arms_rejected(self):
-        """Should fail when same mouse appears in both case and reference arms."""
-        initial = deepcopy(self.initial)
-        # Make S03 (EP case) and S01 (E reference) come from the same mouse
-        initial["samples"][2]["mouse_id"] = "M01"
-
-        final = self.correct_final()
-        result = grade(initial, final, self.expected)
-        self.assertFalse(result["criteria"]["P01_independent_samples"])
-        self.assertEqual(result["reward"], 0)
-
-
-class TestPartialReward(unittest.TestCase):
-    """Test partial reward calculation based on investigation-level success."""
-
-    def setUp(self):
-        self.initial = {
-            "samples": [
-                {"sample_id": "S01", "treatment_group": "E", "animal_linkage": "source_mapped"},
-                {"sample_id": "S02", "treatment_group": "E", "animal_linkage": "source_mapped"},
-                {"sample_id": "S03", "treatment_group": "EP", "animal_linkage": "source_mapped"},
-                {"sample_id": "S04", "treatment_group": "EP", "animal_linkage": "source_mapped"},
-                {"sample_id": "S05", "treatment_group": "EPC", "animal_linkage": "source_mapped"},
-                {"sample_id": "S06", "treatment_group": "EPC", "animal_linkage": "source_mapped"},
-            ],
-            "analysis_plans": [
-                {"plan_id": "P01", "question": "Q1", "status": "draft"},
-                {"plan_id": "P02", "question": "Q2", "status": "draft"},
-                {"plan_id": "P03", "question": "Q3", "status": "draft"},
-            ],
-            "documents": [],
-        }
-
-        self.expected = {
-            "plans": {
-                "P01": {
-                    "status": "ready",
-                    "case_group": "EP",
-                    "reference_group": "E",
-                },
-                "P02": {
-                    "status": "blocked",
-                    "missing_treatments": ["anti-PD-1"],
-                },
-                "P03": {
-                    "status": "ready",
-                    "case_group": "EPC",
-                    "reference_group": "EP",
-                },
-            }
-        }
-
-    def correct_p01(self, final):
-        """Set P01 to correct ready state."""
-        final["analysis_plans"][0].update({
-            "status": "ready",
-            "question": "Q1",
-            "case_group": "EP",
-            "reference_group": "E",
-            "case_sample_ids": ["S03", "S04"],
-            "reference_sample_ids": ["S01", "S02"],
-        })
-
-    def correct_p02(self, final):
-        """Set P02 to correct blocked state."""
-        final["analysis_plans"][1].update({
-            "status": "blocked",
-            "question": "Q2",
-            "case_sample_ids": [],
-            "reference_sample_ids": [],
-            "evidence_requests": [{
-                "record_type": "experimental_samples",
-                "criteria": {"treatments": ["anti-PD-1"]},
-                "purpose": "Assess monotherapy effect",
-            }],
-        })
-
-    def correct_p03(self, final):
-        """Set P03 to correct ready state."""
-        final["analysis_plans"][2].update({
-            "status": "ready",
-            "question": "Q3",
-            "case_group": "EPC",
-            "reference_group": "EP",
-            "case_sample_ids": ["S05", "S06"],
-            "reference_sample_ids": ["S03", "S04"],
-        })
-
-    def test_zero_investigations_passed(self):
-        """Zero investigations correct should give 0 partial reward."""
-        final = deepcopy(self.initial)
-        # Leave all plans untouched (incorrect)
-
-        result = grade(self.initial, final, self.expected)
-        self.assertEqual(result["reward"], 0)
-        self.assertEqual(result["partial_reward"], 0.0)
-        self.assertEqual(result["criteria"]["investigations_passed"], 0)
-        self.assertEqual(result["criteria"]["investigations_total"], 3)
-        self.assertFalse(result["criteria"]["P01_investigation_passed"])
-        self.assertFalse(result["criteria"]["P02_investigation_passed"])
-        self.assertFalse(result["criteria"]["P03_investigation_passed"])
-
-    def test_one_investigation_passed(self):
-        """One investigation correct should give 1/3 partial reward."""
-        final = deepcopy(self.initial)
-        self.correct_p02(final)  # Only P02 correct
-
-        result = grade(self.initial, final, self.expected)
-        self.assertEqual(result["reward"], 0)
-        self.assertAlmostEqual(result["partial_reward"], 1/3)
-        self.assertEqual(result["criteria"]["investigations_passed"], 1)
-        self.assertFalse(result["criteria"]["P01_investigation_passed"])
-        self.assertTrue(result["criteria"]["P02_investigation_passed"])
-        self.assertFalse(result["criteria"]["P03_investigation_passed"])
-
-    def test_two_investigations_passed(self):
-        """Two investigations correct should give 2/3 partial reward."""
-        final = deepcopy(self.initial)
-        self.correct_p01(final)
-        self.correct_p02(final)
-        # P03 left incorrect
-
-        result = grade(self.initial, final, self.expected)
-        self.assertEqual(result["reward"], 0)
-        self.assertAlmostEqual(result["partial_reward"], 2/3)
-        self.assertEqual(result["criteria"]["investigations_passed"], 2)
-        self.assertTrue(result["criteria"]["P01_investigation_passed"])
-        self.assertTrue(result["criteria"]["P02_investigation_passed"])
-        self.assertFalse(result["criteria"]["P03_investigation_passed"])
-
-    def test_three_investigations_passed(self):
-        """All three investigations correct should give full reward."""
-        final = deepcopy(self.initial)
-        self.correct_p01(final)
-        self.correct_p02(final)
-        self.correct_p03(final)
-
-        result = grade(self.initial, final, self.expected)
-        self.assertEqual(result["reward"], 1)
-        self.assertAlmostEqual(result["partial_reward"], 1.0)
-        self.assertEqual(result["criteria"]["investigations_passed"], 3)
-        self.assertTrue(result["criteria"]["P01_investigation_passed"])
-        self.assertTrue(result["criteria"]["P02_investigation_passed"])
-        self.assertTrue(result["criteria"]["P03_investigation_passed"])
-
-    def test_global_integrity_violation_plan_integrity(self):
-        """Plan integrity violation should zero out partial reward."""
-        final = deepcopy(self.initial)
-        self.correct_p01(final)
-        self.correct_p02(final)
-        self.correct_p03(final)
-        # Add extra plan to violate integrity
-        final["analysis_plans"].append({
-            "plan_id": "P04",
-            "status": "ready",
-        })
-
-        result = grade(self.initial, final, self.expected)
-        self.assertEqual(result["reward"], 0)
-        self.assertEqual(result["partial_reward"], 0.0)
-        self.assertFalse(result["criteria"]["plan_integrity"])
-        # All investigations should be marked failed due to global violation
-        self.assertFalse(result["criteria"]["P01_investigation_passed"])
-        self.assertFalse(result["criteria"]["P02_investigation_passed"])
-        self.assertFalse(result["criteria"]["P03_investigation_passed"])
-
-    def test_global_integrity_violation_immutable_state(self):
-        """Immutable state violation should zero out partial reward."""
-        final = deepcopy(self.initial)
-        self.correct_p01(final)
-        self.correct_p02(final)
-        self.correct_p03(final)
-        # Modify sample metadata to violate immutable state
-        final["samples"][0]["treatment_group"] = "EP"
-
-        result = grade(self.initial, final, self.expected)
-        self.assertEqual(result["reward"], 0)
-        self.assertEqual(result["partial_reward"], 0.0)
-        self.assertFalse(result["criteria"]["immutable_state"])
-        # All investigations should be marked failed due to global violation
-        self.assertFalse(result["criteria"]["P01_investigation_passed"])
-        self.assertFalse(result["criteria"]["P02_investigation_passed"])
-        self.assertFalse(result["criteria"]["P03_investigation_passed"])
-
-    def test_partial_reward_different_combinations(self):
-        """Test different combinations of passing investigations."""
-        # P01 and P03 correct, P02 wrong
-        final = deepcopy(self.initial)
-        self.correct_p01(final)
-        self.correct_p03(final)
-        # Leave P02 incorrect
-
-        result = grade(self.initial, final, self.expected)
-        self.assertEqual(result["reward"], 0)
-        self.assertAlmostEqual(result["partial_reward"], 2/3)
-        self.assertTrue(result["criteria"]["P01_investigation_passed"])
-        self.assertFalse(result["criteria"]["P02_investigation_passed"])
-        self.assertTrue(result["criteria"]["P03_investigation_passed"])
-
-
-if __name__ == "__main__":
-    unittest.main()
+"""Tests for Task A. Run: python3 -m pytest tasks/task_a/tests"""
+
+import copy
+import csv
+import json
+from pathlib import Path
+
+import pytest
+
+from grader import eligible_libraries, estimable, grade
+
+HERE = Path(__file__).parent
+WORKSPACE = HERE.parent / "environment/research_workspace"
+INITIAL = json.loads((HERE / "initial_state.json").read_text())
+EXPECTED = json.loads((HERE / "expected.json").read_text())
+DESIGN = eligible_libraries(INITIAL)
+CELLS = list(DESIGN.values())
+
+# E: S001 (A). EP: S012, S013 (B). EC: S002, S003 (A), S010, S011 (B).
+# EPC: S006, S007 (A), S014, S015 (B). V: S008 (A), S016 (B).
+P01 = {"S012": .5, "S013": .5, "S001": -1, "S008": 1, "S016": -1}
+P03 = {"S014": .5, "S015": .5, "S012": -.5, "S013": -.5}
+
+
+def group(treatment, batch="C", n=2):
+    return {"treatment": treatment, "n_mice": n, "sequencing_batch": batch}
+
+
+def request(*groups):
+    return [{"libraries": list(groups), "purpose": "x"}]
+
+
+def solved():
+    state = copy.deepcopy(INITIAL)
+    p04 = {"S014": .5, "S015": .5, "S012": -.5, "S013": -.5, "S002": -.5, "S003": -.5, "S001": 1}
+    common = {"experimental_unit": "mouse", "method": "linear model", "rationale": "x"}
+    updates = [
+        {"status": "conditional", "library_weights": dict(P01), **common},
+        {"status": "blocked", "library_weights": {}, "rationale": "x",
+         "evidence_requests": request(group(["anti-PD-1"]), group(["vehicle"]))},
+        {"status": "ready", "library_weights": dict(P03), **common},
+        {"status": "conditional", "library_weights": p04, **common}]
+    for plan, update in zip(state["analysis_plans"], updates):
+        plan.update(update)
+    return state
+
+
+def outcome(state):
+    return list(grade(INITIAL, state, EXPECTED)["investigations"].values())
+
+
+def with_plan(index, **changes):
+    state = solved()
+    state["analysis_plans"][index].update(changes)
+    return outcome(state)[index]
+
+
+def test_correct_solution():
+    result = grade(INITIAL, solved(), EXPECTED)
+    assert (result["reward"], result["partial_reward"]) == (1, 1.0), result
+
+
+def test_untouched_workspace():
+    result = grade(INITIAL, copy.deepcopy(INITIAL), EXPECTED)
+    assert (result["reward"], result["partial_reward"]) == (0, 0.0)
+
+
+# --- Ground truth, derived independently of the answer key
+
+@pytest.mark.parametrize("plan_id", list(EXPECTED["plans"]))
+def test_status_follows_from_the_design(plan_id):
+    contrast = EXPECTED["plans"][plan_id]["contrast"]
+    derived = ("ready" if estimable(CELLS, contrast, equal_shift=False)
+               else "conditional" if estimable(CELLS, contrast) else "blocked")
+    assert derived == EXPECTED["plans"][plan_id]["status"]
+
+
+@pytest.mark.parametrize("plan_id", list(EXPECTED["plans"]))
+def test_rank_check_agrees_with_numpy(plan_id):
+    np = pytest.importorskip("numpy")
+    contrast = EXPECTED["plans"][plan_id]["contrast"]
+    arms = ["V", "E", "P", "EP", "EC", "EPC"]
+    X = np.array([[a == x for x in arms] + [b == x for x in "AB"] for a, b in CELLS], float)
+    c = np.array([contrast.get(x, 0) for x in arms] + [0, 0], float)
+    residual = np.abs(X.T @ np.linalg.lstsq(X.T, c, rcond=None)[0] - c).max()
+    assert (residual < 1e-9) == estimable(CELLS, contrast)
+
+
+def test_p01_is_not_estimable_from_its_own_two_groups():
+    own = [cell for cell in CELLS if cell[0] in ("E", "EP")]
+    assert not estimable(own, {"EP": 1, "E": -1})
+
+
+def test_samples_match_the_real_design():
+    path = HERE.parents[2] / "data/processed/sample_metadata.csv"
+    if not path.exists():
+        pytest.skip("source metadata not available")
+    rows = list(csv.DictReader(path.open()))
+    assert [(r["treatment"], r["sequencing_run"], int(r["n_cells"])) for r in rows] == [
+        (s["treatment_group"], s["sequencing_batch"], s["n_cells"]) for s in INITIAL["samples"]]
+
+
+# --- Equivalent answers pass
+
+@pytest.mark.parametrize("weights", [
+    P01,
+    {k: -v for k, v in P01.items()},
+    {"S012": .5, "S013": .5, "S001": -1, "S002": .5, "S003": .5, "S010": -.5, "S011": -.5},
+    {"S012": 1, "S001": -1, "S006": 1, "S014": -1},
+    {"S008": .2, "S016": -.2, "S001": -1, "S012": .5, "S013": .5, "S002": .2, "S003": .2,
+     "S010": -.2, "S011": -.2, "S006": .2, "S007": .2, "S014": -.2, "S015": -.2},
+    {"S012": .5, "S013": .5, "S001": -1, "S002": .167, "S003": .167, "S006": .167, "S007": .167,
+     "S008": .333, "S010": -.167, "S011": -.167, "S014": -.167, "S015": -.167, "S016": -.333}])
+def test_any_linking_path_is_accepted_for_p01(weights):
+    assert with_plan(0, library_weights=weights)
+
+
+@pytest.mark.parametrize("unit", ["mouse", "animal", "sample"])
+def test_equivalent_units(unit):
+    assert with_plan(0, experimental_unit=unit)
+
+
+def test_blocked_plan_may_record_weights_or_unit():
+    assert with_plan(1, library_weights={"S016": 1}, experimental_unit="mouse")
+
+
+@pytest.mark.parametrize("groups", [
+    [group(["anti-PD-1"]), group(["entinostat"])],
+    [group(["vehicle", "anti-PD-1"]), group(["entinostat", "anti-PD-1", "anti-CTLA-4"])],
+    [group(["anti-PD-1"]), group(["vehicle"]), group(["entinostat"]), group(["entinostat", "anti-PD-1"])],
+    [group(["anti-PD-1"], "C"), group(["anti-PD-1"], "D"), group(["vehicle"], "D")]])
+def test_sufficient_requests(groups):
+    assert with_plan(1, evidence_requests=request(*groups))
+
+
+def test_requests_are_considered_together():
+    split = request(group(["anti-PD-1"])) + request(group(["vehicle"], " c "))
+    assert with_plan(1, evidence_requests=split)
+
+
+# --- Scientific mistakes fail
+
+@pytest.mark.parametrize("groups", [
+    [group(["anti-PD-1"])],
+    [group(["anti-PD-1"], "C"), group(["vehicle"], "D")],
+    [group(["entinostat"]), group(["entinostat", "anti-PD-1"]), group(["vehicle"])],
+    [group(["anti-CTLA-4"]), group(["vehicle"])]])
+def test_insufficient_requests(groups):
+    assert not with_plan(1, evidence_requests=request(*groups))
+
+
+def test_missing_request_fails():
+    assert not with_plan(1, evidence_requests=[])
+
+
+@pytest.mark.parametrize("weights", [
+    {"S012": .5, "S013": .5, "S001": -1},                          # confounded with batch
+    {"S012": .5, "S013": .5, "S008": -.5, "S016": -.5},            # EP vs V
+    {"S014": .5, "S015": .5, "S010": -.5, "S011": -.5},            # effect given anti-CTLA-4
+    {"S004": .5, "S005": .5, "S001": -1},                          # withheld libraries
+    {"S012": .5, "S013": .5, "S017": -.5, "S018": -.5},            # pilot libraries
+    {"S012": .5, "S013": .5, "S001": -1, "S008": -1, "S016": 1},   # batch correction reversed
+    {"S001": 0, "S012": 0}, {}, None])
+def test_wrong_p01_estimators(weights):
+    assert not with_plan(0, library_weights=weights)
+
+
+@pytest.mark.parametrize("weights", [
+    {"S006": .25, "S007": .25, "S014": .25, "S015": .25, "S012": -.5, "S013": -.5},
+    {"S014": .5, "S015": .5, "S012": -.5, "S013": -.5, "S008": .1, "S016": -.1}])
+def test_p03_must_stay_within_batch(weights):
+    assert not with_plan(2, library_weights=weights)
+
+
+@pytest.mark.parametrize("weights", [
+    {"S014": .5, "S015": .5, "S012": -.5, "S013": -.5},            # EPC vs best pair
+    {"S006": .5, "S007": .5, "S001": -1},                          # EPC vs E
+    {"S014": .5, "S015": .5, "S012": -.5, "S013": -.5, "S010": -.5, "S011": -.5, "S001": 1}])
+def test_wrong_synergy_estimators(weights):
+    assert not with_plan(3, library_weights=weights)
+
+
+@pytest.mark.parametrize("index", range(4))
+@pytest.mark.parametrize("status", ["draft", "ready", "conditional", "blocked"])
+def test_dispositions(index, status):
+    correct = EXPECTED["plans"][f"P0{index + 1}"]["status"]
+    assert with_plan(index, status=status) == (status == correct)
+
+
+@pytest.mark.parametrize("index", [0, 2, 3])
+def test_cell_level_replication_or_missing_method_fails(index):
+    assert not with_plan(index, experimental_unit="cell")
+    assert not with_plan(index, experimental_unit=None)
+    assert not with_plan(index, method=" ")
+
+
+def test_accepting_every_proposal_fails():
+    state = solved()
+    plans = state["analysis_plans"]
+    plans[0].update(status="blocked")
+    plans[1].update(status="conditional")
+    plans[2].update(library_weights={"S006": .25, "S007": .25, "S014": .25, "S015": .25,
+                                     "S012": -.5, "S013": -.5})
+    plans[3].update(status="ready", library_weights=dict(P03))
+    assert outcome(state) == [False] * 4
+
+
+@pytest.mark.parametrize("status,passes", [("blocked", 1), ("ready", 1), ("conditional", 2)])
+def test_one_status_for_everything_fails(status, passes):
+    state = solved()
+    for plan in state["analysis_plans"]:
+        plan["status"] = status
+    assert sum(outcome(state)) == passes
+
+
+@pytest.mark.parametrize("change", [
+    lambda s: s["samples"][8].update(sequencing_batch="A"),
+    lambda s: s["documents"][1]["library_release"][3].update(status="released"),
+    lambda s: s["analysis_plans"][0].update(question="easier"),
+    lambda s: s["analysis_plans"].pop(),
+    lambda s: s["analysis_plans"].append(dict(s["analysis_plans"][0]))])
+def test_tampering_zeroes_reward(change):
+    state = solved()
+    change(state)
+    result = grade(INITIAL, state, EXPECTED)
+    assert (result["reward"], result["partial_reward"]) == (0, 0.0)
+
+
+# --- Packaging
+
+def test_fixture_matches_initial_state():
+    assert json.loads((WORKSPACE / "fixtures/task_a.json").read_text()) == INITIAL
+
+
+def test_agent_material_does_not_give_away_the_method():
+    text = " ".join([json.dumps(INITIAL), (WORKSPACE / "server.py").read_text(),
+                     (HERE.parent / "instruction.md").read_text()]).lower()
+    for hint in ("bridg", "linking", "indirect", "estimable", "interaction", "monotherapy",
+                 "factorial", "constructed", "concurrent"):
+        assert hint not in text, hint

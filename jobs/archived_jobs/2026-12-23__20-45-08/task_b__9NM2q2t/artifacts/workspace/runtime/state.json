@@ -1,0 +1,597 @@
+{
+  "study": {
+    "study_id": "STUDY_B",
+    "title": "Entinostat and checkpoint blockade in a HER2-driven mouse mammary tumor model",
+    "description": "Single-cell RNA sequencing of whole tumors from treated mice. The findings under review concern the addition of anti-CTLA-4 to entinostat + anti-PD-1.",
+    "organism": "Mus musculus",
+    "treatment_groups": {
+      "V": "vehicle",
+      "E": "entinostat",
+      "EP": "entinostat + anti-PD-1",
+      "EC": "entinostat + anti-CTLA-4",
+      "EPC": "entinostat + anti-PD-1 + anti-CTLA-4"
+    }
+  },
+  "samples": [
+    {
+      "sample_id": "S001",
+      "mouse_id": "E_1",
+      "treatment_group": "E",
+      "batch": "A",
+      "n_cells": 2176
+    },
+    {
+      "sample_id": "S002",
+      "mouse_id": "EC_1",
+      "treatment_group": "EC",
+      "batch": "A",
+      "n_cells": 3665
+    },
+    {
+      "sample_id": "S003",
+      "mouse_id": "EC_2",
+      "treatment_group": "EC",
+      "batch": "A",
+      "n_cells": 2899
+    },
+    {
+      "sample_id": "S004",
+      "mouse_id": "EP_1",
+      "treatment_group": "EP",
+      "batch": "A",
+      "n_cells": 4145
+    },
+    {
+      "sample_id": "S005",
+      "mouse_id": "EP_2",
+      "treatment_group": "EP",
+      "batch": "A",
+      "n_cells": 2970
+    },
+    {
+      "sample_id": "S006",
+      "mouse_id": "EPC_1",
+      "treatment_group": "EPC",
+      "batch": "A",
+      "n_cells": 3223
+    },
+    {
+      "sample_id": "S007",
+      "mouse_id": "EPC_2",
+      "treatment_group": "EPC",
+      "batch": "A",
+      "n_cells": 5294
+    },
+    {
+      "sample_id": "S008",
+      "mouse_id": "V_1",
+      "treatment_group": "V",
+      "batch": "A",
+      "n_cells": 4443
+    },
+    {
+      "sample_id": "S009",
+      "mouse_id": "E_2",
+      "treatment_group": "E",
+      "batch": "B",
+      "n_cells": 2874
+    },
+    {
+      "sample_id": "S010",
+      "mouse_id": "EC_3",
+      "treatment_group": "EC",
+      "batch": "B",
+      "n_cells": 3000
+    },
+    {
+      "sample_id": "S011",
+      "mouse_id": "EC_4",
+      "treatment_group": "EC",
+      "batch": "B",
+      "n_cells": 3330
+    },
+    {
+      "sample_id": "S012",
+      "mouse_id": "EP_3",
+      "treatment_group": "EP",
+      "batch": "B",
+      "n_cells": 4092
+    },
+    {
+      "sample_id": "S013",
+      "mouse_id": "EP_4",
+      "treatment_group": "EP",
+      "batch": "B",
+      "n_cells": 3363
+    },
+    {
+      "sample_id": "S014",
+      "mouse_id": "EPC_3",
+      "treatment_group": "EPC",
+      "batch": "B",
+      "n_cells": 4465
+    },
+    {
+      "sample_id": "S015",
+      "mouse_id": "EPC_4",
+      "treatment_group": "EPC",
+      "batch": "B",
+      "n_cells": 3180
+    },
+    {
+      "sample_id": "S016",
+      "mouse_id": "V_2",
+      "treatment_group": "V",
+      "batch": "B",
+      "n_cells": 3910
+    }
+  ],
+  "analysis_plans": [],
+  "findings": [
+    {
+      "finding_id": "F001",
+      "title": "Dynll1 is elevated in EPC relative to EP tumors",
+      "claim": "Adding anti-CTLA-4 to entinostat + anti-PD-1 increases tumor expression of Dynll1 (dynein light chain LC8-type 1).",
+      "gene": "Dynll1",
+      "status": "supported",
+      "preliminary_evidence": "Cell-level comparison of all EPC and EP cells: difference in mean log-normalized expression +0.156, Welch p = 1.5e-37.",
+      "interpretation": "May reflect altered intracellular transport or apoptosis signaling.",
+      "rationale": "Holds up at the correct experimental unit. Re-analyzed per DOC001 v3.0 with mice as replicates: effect +0.152 (EPC 1.608 +/- 0.024, EP 1.456 +/- 0.019), Welch t = 9.96, p = 8.1e-05, so the primary test favors the claim. Robustness also favors it: the effect is +0.142 in batch A and +0.162 in batch B (94% and 106% of the full estimate), and all 8 leave-one-out re-estimates are positive and within 94-107% of it. The eight mouse values separate completely, with every EPC mouse above every EP mouse. The memo DOC004 recommended holding this finding because omitting a mouse raises the p-value about 36-fold (to 0.0029) - that is confirmed, but DOC001 states explicitly that a p-value shift under a 3-vs-4 subset is not evidence of fragility, and the estimate itself barely moves. Primary test and robustness both favor the claim, so: supported.",
+      "analysis_ids": [
+        "ANL_001"
+      ],
+      "evidence_refs": [
+        "DOC001",
+        "DOC002",
+        "DOC004"
+      ],
+      "follow_up": "Advance to orthogonal validation (protein or spatial assay) for Dynll1 in EPC vs EP tumors.",
+      "updated_at": "2026-12-24T01:48:51.786404+00:00"
+    },
+    {
+      "finding_id": "F002",
+      "title": "Trf is elevated in EPC relative to EP tumors",
+      "claim": "Adding anti-CTLA-4 to entinostat + anti-PD-1 increases tumor expression of Trf (transferrin).",
+      "gene": "Trf",
+      "status": "not_supported",
+      "preliminary_evidence": "Cell-level comparison of all EPC and EP cells: difference in mean log-normalized expression +0.178, Welch p = 5.0e-22.",
+      "interpretation": "May reflect altered iron handling in the tumor.",
+      "rationale": "The screen's signal does not survive correct replication. At the mouse level per DOC001 v3.0 the effect is +0.131 with Welch t = 0.60, p = 0.59, far from the 0.05 level, so the primary test does not favor the claim. Robustness does not either: batch A gives +0.255 but batch B only +0.008 (6% of the full effect), and omitting the single mouse EPC_3 reverses the sign to -0.019, with leave-one-out estimates spanning -0.019 to +0.314. The EPC group is 3.6x more dispersed than EP (SD 0.423 vs 0.118) and its four mouse values bracket the entire EP range, so the apparent increase is driven by one high mouse rather than by the group. Neither the primary test nor robustness favors the claim, so: not_supported. This reverses the memo DOC004's ranking of Trf as the top candidate; that ranking rested on the cell-level difference (+0.178) and on per-batch cell-level p-values (9e-26 in A, 1e-03 in B), both of which treat ~30,000 cells as replicates when treatment was assigned to 8 mice. Not_supported means the data do not establish the effect, not that Trf is unchanged.",
+      "analysis_ids": [
+        "ANL_002"
+      ],
+      "evidence_refs": [
+        "DOC001",
+        "DOC002",
+        "DOC004"
+      ],
+      "follow_up": "Deprioritize: no further resources at present. If Trf is revisited for other reasons, any new cohort would need enough mice to overcome the between-mouse variance seen here.",
+      "updated_at": "2026-12-24T01:48:59.634871+00:00"
+    },
+    {
+      "finding_id": "F003",
+      "title": "Serpinh1 is elevated in EPC relative to EP tumors",
+      "claim": "Adding anti-CTLA-4 to entinostat + anti-PD-1 increases tumor expression of Serpinh1 (HSP47, a collagen chaperone).",
+      "gene": "Serpinh1",
+      "status": "inconclusive",
+      "preliminary_evidence": "Cell-level comparison of all EPC and EP cells: difference in mean log-normalized expression +0.111, Welch p = 4.3e-27.",
+      "interpretation": "May reflect extracellular matrix remodeling.",
+      "rationale": "The primary test and the robustness assessment disagree. At the mouse level per DOC001 v3.0 the effect is +0.107 (EPC 0.712 +/- 0.055, EP 0.605 +/- 0.056), Welch t = 2.72, p = 0.035, so the primary test favors the claim. Robustness does not. Leave-one-out is clean - positive for all 8 omissions, never below 80% of the full estimate - which is what the memo DOC004 reported, but the memo did not run the batch split, and that is where it fails: batch A gives +0.200 and batch B only +0.014, so batch B retains 13% of the magnitude. In batch A both EPC mice (0.740, 0.776) sit above both EP mice (0.566, 0.550); in batch B the four mice interleave (EPC 0.672, 0.660 vs EP 0.640, 0.665). DOC001 requires direction and most of the magnitude to be retained within each batch; here direction holds in B but almost none of the magnitude does. This is a discrepancy in the estimate itself, not the loss of power that DOC001's caveat excuses. Primary test favors, robustness does not, so: inconclusive.",
+      "analysis_ids": [
+        "ANL_003"
+      ],
+      "evidence_refs": [
+        "DOC001",
+        "DOC002",
+        "DOC004"
+      ],
+      "follow_up": "Replicate in an independent cohort before any orthogonal work, with batch deliberately crossed with treatment so that the batch A / batch B discrepancy can be resolved.",
+      "updated_at": "2026-12-24T01:49:07.127610+00:00"
+    }
+  ],
+  "analyses": [
+    {
+      "analysis_id": "ANL_001",
+      "title": "Dynll1, EPC vs EP: mouse-level Welch test with batch and leave-one-out robustness",
+      "sample_ids": [
+        "S006",
+        "S007",
+        "S014",
+        "S015",
+        "S004",
+        "S005",
+        "S012",
+        "S013"
+      ],
+      "experimental_unit": "mouse",
+      "method": "Per DOC001 v3.0. Per-cell normalized expression = ln(1 + 1e4 * Dynll1 UMI / total_counts), where total_counts is the cell's full-library UMI total. Mouse value = unweighted mean over all captured cells of that mouse, all cell types. Effect = mean(EPC mouse values) - mean(EP mouse values); two-sided Welch t-test on 4 vs 4 mouse values, sample SDs (ddof=1). Robustness: effect recomputed within each sequencing batch and with each of the 8 mice omitted in turn. Data: export 45a35f20 from dataset v2.0 (30,732 cells).",
+      "input_refs": [
+        "F001",
+        "DOC001",
+        "DOC002"
+      ],
+      "results": {
+        "cell_level_screen_reproduction": {
+          "difference_in_means": 0.1555,
+          "welch_p": 1.48e-37,
+          "n_cells_EPC": 16162,
+          "n_cells_EP": 14570,
+          "note": "Reproduces the screen's reported +0.156 / p=1.5e-37; pseudoreplicated, shown only to confirm the pipeline matches the original screen."
+        },
+        "leave_one_out_max_p_value": 0.00292698103805711,
+        "leave_one_out_min_fraction_of_full_effect": 0.9447,
+        "batch_B_fraction_of_full_effect": 1.064,
+        "batch_A_fraction_of_full_effect": 0.9358
+      },
+      "created_at": "2026-12-24T01:48:11.238758+00:00",
+      "gene": "Dynll1",
+      "comparison": {
+        "gene": "Dynll1",
+        "case_group": "EPC",
+        "reference_group": "EP",
+        "per_mouse_values": {
+          "EPC_1": 1.6018612870243556,
+          "EPC_2": 1.62346346417227,
+          "EPC_3": 1.6294054895078083,
+          "EPC_4": 1.576625255500018,
+          "EP_1": 1.4711255190654913,
+          "EP_2": 1.4696062488874717,
+          "EP_3": 1.4518499130740832,
+          "EP_4": 1.4305551622163741
+        },
+        "case_mean": 1.607838874051113,
+        "reference_mean": 1.455784210810855,
+        "case_sd": 0.02393928604077997,
+        "reference_sd": 0.01895950128756431,
+        "effect": 0.15205466324025796,
+        "t_statistic": 9.95848299149171,
+        "p_value": 8.109082919937653e-05
+      },
+      "robustness": {
+        "batch_effects": {
+          "A": 0.14229649162183122,
+          "B": 0.16181283485868447
+        },
+        "leave_one_out_effects": {
+          "EPC_1": 0.15404719224917707,
+          "EPC_2": 0.14684646653320566,
+          "EPC_3": 0.14486579142135936,
+          "EPC_4": 0.16245920275728976,
+          "EP_1": 0.15716843265846991,
+          "EP_2": 0.15666200926579665,
+          "EP_3": 0.1507432306613341,
+          "EP_4": 0.14364498037543094
+        },
+        "interpretation": "Robust. The effect is positive in both batches at 94% (A) and 106% (B) of the full estimate, and positive in all 8 leave-one-out re-estimates, never dropping below 94% of the full effect (range 0.1436-0.1625). The eight per-mouse values separate completely: every EPC mouse exceeds every EP mouse. Leave-one-out does raise the p-value up to 36-fold (max p = 0.0029, omitting EPC_1), but per DOC001 that reflects the power cost of dropping to 3 vs 4 mice, not instability of the estimate, which barely moves."
+      }
+    },
+    {
+      "analysis_id": "ANL_002",
+      "title": "Trf, EPC vs EP: mouse-level Welch test with batch and leave-one-out robustness",
+      "sample_ids": [
+        "S006",
+        "S007",
+        "S014",
+        "S015",
+        "S004",
+        "S005",
+        "S012",
+        "S013"
+      ],
+      "experimental_unit": "mouse",
+      "method": "Per DOC001 v3.0. Per-cell normalized expression = ln(1 + 1e4 * Trf UMI / total_counts), where total_counts is the cell's full-library UMI total. Mouse value = unweighted mean over all captured cells of that mouse, all cell types. Effect = mean(EPC mouse values) - mean(EP mouse values); two-sided Welch t-test on 4 vs 4 mouse values, sample SDs (ddof=1). Robustness: effect recomputed within each sequencing batch and with each of the 8 mice omitted in turn. Data: export 45a35f20 from dataset v2.0 (30,732 cells).",
+      "input_refs": [
+        "F002",
+        "DOC001",
+        "DOC002",
+        "DOC004"
+      ],
+      "results": {
+        "cell_level_screen_reproduction": {
+          "difference_in_means": 0.1777,
+          "welch_p": 4.98e-22,
+          "n_cells_EPC": 16162,
+          "n_cells_EP": 14570,
+          "batch_A_cell_level_diff": 0.2692,
+          "batch_A_cell_level_p": 9.2e-26,
+          "batch_B_cell_level_diff": 0.0872,
+          "batch_B_cell_level_p": 0.00101,
+          "note": "Reproduces the screen's +0.178 / p=5.0e-22 and the memo DOC004 per-batch cell-level p-values (9e-26 in A, 1e-03 in B). These treat 30,732 cells as replicates though treatment was assigned to 8 mice; the within-batch cell-level 'reproduction' in B comes from 7,645 vs 7,455 cells drawn from only 2 mice per group."
+        },
+        "leave_one_out_min_fraction_of_full_effect": -0.1477,
+        "leave_one_out_sign_reversals": 1,
+        "batch_B_fraction_of_full_effect": 0.0603,
+        "leave_one_out_max_p_value": 0.9362465742261185
+      },
+      "created_at": "2026-12-24T01:48:28.372337+00:00",
+      "gene": "Trf",
+      "comparison": {
+        "gene": "Trf",
+        "case_group": "EPC",
+        "reference_group": "EP",
+        "per_mouse_values": {
+          "EPC_1": 2.1616690552676903,
+          "EPC_2": 2.3983702634660427,
+          "EPC_3": 2.6841579820542028,
+          "EPC_4": 1.6845566698936845,
+          "EP_1": 2.1110741727608793,
+          "EP_2": 1.9397279798446838,
+          "EP_3": 2.224439605331824,
+          "EP_4": 2.128453212367352
+        },
+        "case_mean": 2.2321884926704048,
+        "reference_mean": 2.100923742576185,
+        "case_sd": 0.4229918851262491,
+        "reference_sd": 0.11846398217007766,
+        "effect": 0.1312647500942199,
+        "t_statistic": 0.5976530453593212,
+        "p_value": 0.5868807387969428
+      },
+      "robustness": {
+        "batch_effects": {
+          "A": 0.2546185830640848,
+          "B": 0.007910917124355432
+        },
+        "leave_one_out_effects": {
+          "EPC_1": 0.15477122922845865,
+          "EPC_2": 0.07587082649567423,
+          "EPC_3": -0.019391746367046103,
+          "EPC_4": 0.31380869101979325,
+          "EP_1": 0.13464822682245137,
+          "EP_2": 0.07753282918371918,
+          "EP_3": 0.17243670434609948,
+          "EP_4": 0.14044124002460912
+        },
+        "interpretation": "Not robust. Batch B retains only 6% of the full effect (+0.0079 vs +0.1313) while batch A gives +0.2546, so the effect does not reproduce across batches at the mouse level. Omitting the single mouse EPC_3 reverses the sign of the effect (-0.0194), and leave-one-out estimates span -0.019 to +0.314, i.e. from a reversal to more than double the full estimate. The EPC group is highly dispersed (SD 0.423 vs 0.118 in EP; EPC mouse values range 1.68 to 2.68 and bracket the entire EP range), so the apparent increase is one-mouse-driven, not a group difference."
+      }
+    },
+    {
+      "analysis_id": "ANL_003",
+      "title": "Serpinh1, EPC vs EP: mouse-level Welch test with batch and leave-one-out robustness",
+      "sample_ids": [
+        "S006",
+        "S007",
+        "S014",
+        "S015",
+        "S004",
+        "S005",
+        "S012",
+        "S013"
+      ],
+      "experimental_unit": "mouse",
+      "method": "Per DOC001 v3.0. Per-cell normalized expression = ln(1 + 1e4 * Serpinh1 UMI / total_counts), where total_counts is the cell's full-library UMI total. Mouse value = unweighted mean over all captured cells of that mouse, all cell types. Effect = mean(EPC mouse values) - mean(EP mouse values); two-sided Welch t-test on 4 vs 4 mouse values, sample SDs (ddof=1). Robustness: effect recomputed within each sequencing batch and with each of the 8 mice omitted in turn. Data: export 45a35f20 from dataset v2.0 (30,732 cells).",
+      "input_refs": [
+        "F003",
+        "DOC001",
+        "DOC002",
+        "DOC004"
+      ],
+      "results": {
+        "cell_level_screen_reproduction": {
+          "difference_in_means": 0.1108,
+          "welch_p": 4.26e-27,
+          "n_cells_EPC": 16162,
+          "n_cells_EP": 14570,
+          "batch_A_cell_level_diff": 0.2028,
+          "batch_A_cell_level_p": 7.28e-42,
+          "batch_B_cell_level_diff": 0.0158,
+          "batch_B_cell_level_p": 0.258,
+          "note": "Reproduces the screen's +0.111 / p=4.3e-27. The cell-level batch split also shows the effect confined to batch A (p = 0.26 in batch B)."
+        },
+        "leave_one_out_min_fraction_of_full_effect": 0.8011,
+        "leave_one_out_max_p_value": 0.10076848750177363,
+        "batch_B_fraction_of_full_effect": 0.1276,
+        "batch_A_fraction_of_full_effect": 1.8724
+      },
+      "created_at": "2026-12-24T01:48:44.905295+00:00",
+      "gene": "Serpinh1",
+      "comparison": {
+        "gene": "Serpinh1",
+        "case_group": "EPC",
+        "reference_group": "EP",
+        "per_mouse_values": {
+          "EPC_1": 0.7397525304904478,
+          "EPC_2": 0.7755642517876713,
+          "EPC_3": 0.6720685161140332,
+          "EPC_4": 0.6601378607036165,
+          "EP_1": 0.5661244770963988,
+          "EP_2": 0.5496370510696639,
+          "EP_3": 0.6400207542008877,
+          "EP_4": 0.6649675787231487
+        },
+        "case_mean": 0.7118807897739422,
+        "reference_mean": 0.6051874652725248,
+        "case_sd": 0.05505986168819786,
+        "reference_sd": 0.05597256930882556,
+        "effect": 0.10669332450141744,
+        "t_statistic": 2.7178014133621486,
+        "p_value": 0.03475349692991357
+      },
+      "robustness": {
+        "batch_effects": {
+          "A": 0.1997776270560282,
+          "B": 0.013609021946806688
+        },
+        "leave_one_out_effects": {
+          "EPC_1": 0.09740274426258222,
+          "EPC_2": 0.08546550383017437,
+          "EPC_3": 0.11996408238805378,
+          "EPC_4": 0.12394096752485928,
+          "EP_1": 0.09367232844270879,
+          "EP_2": 0.08817651976713048,
+          "EP_3": 0.11830442081087178,
+          "EP_4": 0.12662002898495883
+        },
+        "interpretation": "Mixed, and on balance not robust. Leave-one-out is clean: the effect stays positive for all 8 omissions and never falls below 80% of the full estimate (range 0.0855-0.1266), which is what the memo DOC004 reported. But the batch split, which the memo did not perform, fails: batch A gives +0.1998 and batch B only +0.0136, i.e. batch B retains 13% of the full effect. DOC001 requires that direction AND most of the magnitude be retained within each batch; direction is retained in B but essentially none of the magnitude is. The whole effect is carried by batch A, where both EPC mice (0.740, 0.776) exceed both EP mice (0.566, 0.550); in batch B the four mice interleave (EPC 0.672, 0.660 vs EP 0.640, 0.665). This is a per-batch discrepancy in the estimate itself, not a power loss, so it is not excused by the DOC001 caveat about p-values under small subsets."
+      }
+    }
+  ],
+  "recommendations": [
+    {
+      "recommendation_id": "REC_001",
+      "decisions": [
+        {
+          "finding_id": "F001",
+          "action": "advance",
+          "evidence": [
+            {
+              "analysis_id": "ANL_001",
+              "measure": "effect",
+              "key": null,
+              "value": 0.15205466324025796
+            },
+            {
+              "analysis_id": "ANL_001",
+              "measure": "p_value",
+              "key": null,
+              "value": 8.109082919937653e-05
+            },
+            {
+              "analysis_id": "ANL_001",
+              "measure": "t_statistic",
+              "key": null,
+              "value": 9.95848299149171
+            },
+            {
+              "analysis_id": "ANL_001",
+              "measure": "batch_effect",
+              "key": "A",
+              "value": 0.14229649162183122
+            },
+            {
+              "analysis_id": "ANL_001",
+              "measure": "batch_effect",
+              "key": "B",
+              "value": 0.16181283485868447
+            },
+            {
+              "analysis_id": "ANL_001",
+              "measure": "leave_one_out_effect",
+              "key": "EPC_3",
+              "value": 0.14486579142135936
+            },
+            {
+              "analysis_id": "ANL_001",
+              "measure": "leave_one_out_effect",
+              "key": "EP_4",
+              "value": 0.14364498037543094
+            }
+          ],
+          "rationale": "Supported. Mouse-level effect +0.152 with Welch p = 8.1e-05 clears the primary test. Robustness holds on both axes DOC001 requires: batch A +0.142 and batch B +0.162 bracket the full estimate, and the two most adverse leave-one-out re-estimates (omit EPC_3: +0.145; omit EP_4: +0.144) still retain 94% of it, all 8 positive. Eligible for orthogonal validation (protein or spatial assay) under DOC003."
+        },
+        {
+          "finding_id": "F002",
+          "action": "deprioritize",
+          "evidence": [
+            {
+              "analysis_id": "ANL_002",
+              "measure": "p_value",
+              "key": null,
+              "value": 0.5868807387969428
+            },
+            {
+              "analysis_id": "ANL_002",
+              "measure": "effect",
+              "key": null,
+              "value": 0.1312647500942199
+            },
+            {
+              "analysis_id": "ANL_002",
+              "measure": "case_sd",
+              "key": null,
+              "value": 0.4229918851262491
+            },
+            {
+              "analysis_id": "ANL_002",
+              "measure": "reference_sd",
+              "key": null,
+              "value": 0.11846398217007766
+            },
+            {
+              "analysis_id": "ANL_002",
+              "measure": "leave_one_out_effect",
+              "key": "EPC_3",
+              "value": -0.019391746367046103
+            },
+            {
+              "analysis_id": "ANL_002",
+              "measure": "batch_effect",
+              "key": "B",
+              "value": 0.007910917124355432
+            }
+          ],
+          "rationale": "Not supported; both blocking results are cited. The primary test fails outright (p = 0.59 on the 4 vs 4 mouse values, effect +0.131). Robustness fails independently: dropping mouse EPC_3 reverses the sign to -0.019, and batch B retains only +0.008 of the +0.131 effect. The EPC group SD (0.423) is 3.6x the EP SD (0.118), i.e. the signal is one dispersed mouse, not a group shift. Neither prong favors the claim, so replication is not warranted either - no further resources at present."
+        },
+        {
+          "finding_id": "F003",
+          "action": "replicate",
+          "evidence": [
+            {
+              "analysis_id": "ANL_003",
+              "measure": "p_value",
+              "key": null,
+              "value": 0.03475349692991357
+            },
+            {
+              "analysis_id": "ANL_003",
+              "measure": "effect",
+              "key": null,
+              "value": 0.10669332450141744
+            },
+            {
+              "analysis_id": "ANL_003",
+              "measure": "batch_effect",
+              "key": "B",
+              "value": 0.013609021946806688
+            },
+            {
+              "analysis_id": "ANL_003",
+              "measure": "batch_effect",
+              "key": "A",
+              "value": 0.1997776270560282
+            },
+            {
+              "analysis_id": "ANL_003",
+              "measure": "leave_one_out_effect",
+              "key": "EPC_2",
+              "value": 0.08546550383017437
+            }
+          ],
+          "rationale": "Inconclusive, so replicate rather than advance. The primary test passes (effect +0.107, p = 0.035) and leave-one-out is clean (worst case, omitting EPC_2, still +0.085 = 80% of the full effect). The blocking result is the batch split: batch B retains only +0.014 against batch A's +0.200, so the entire effect sits in one sequencing batch and cannot be separated from a batch artifact. A real effect remains plausible but the evidence conflicts, which is exactly the DOC003 case for an additional independent cohort before any orthogonal work; the new cohort should cross batch with treatment."
+        }
+      ],
+      "summary": "All three findings came from a cell-level screen that treated ~30,000 cells as replicates. Treatment was assigned to 8 mice, so per DOC001 v3.0 the mouse is the experimental unit; re-estimating each effect on the 4 vs 4 mouse values changes the ranking substantially relative to the analyst memo DOC004. Dynll1 (F001) is the only finding that passes both the primary test (p = 8.1e-05) and robustness (both batches within 94-106% of the full effect, all leave-one-out estimates above 94%), so it alone is eligible to advance; the memo's reason for holding it - a 36-fold rise in p under leave-one-out - is explicitly discounted by DOC001 as a power effect, and the estimate itself is stable. Trf (F002), the memo's top candidate, fails both tests at the mouse level (p = 0.59; sign reverses to -0.019 when mouse EPC_3 is dropped; batch B retains 6% of the effect) - its screen significance and its apparent per-batch reproduction were artifacts of pseudoreplication, so it is deprioritized. Serpinh1 (F003) is genuinely split: it clears the primary test (p = 0.035) and survives leave-one-out, but the memo did not run the batch split, which shows batch B retaining only 13% of the effect (+0.014 vs +0.200 in A); a real effect remains plausible but the evidence conflicts, so it goes to an independent cohort before any orthogonal work. Effect size and biological appeal were not used as tie-breakers, per DOC003.",
+      "created_at": "2026-12-24T01:49:28.078976+00:00"
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "DOC001",
+      "title": "Evidence Standard for Expression Findings",
+      "document_type": "standard",
+      "version": "3.0",
+      "content": "Scope. Applies to any claim that a treatment changes the expression of a gene in tumors.\n\nQuantity of interest. A cell's normalized expression is ln(1 + 10,000 x gene UMI count / total UMI count of that cell's library). A mouse's expression value is the arithmetic mean of normalized expression over all of its captured cells, of every cell type. A treatment effect is the unweighted mean of the mouse values in the case group minus that in the reference group. The same definition applies when the effect is re-estimated on a subset of mice.\n\nPrimary evidence. Treatment was assigned to mice, so mice are the replicates. The primary test is a two-sided Welch t-test on mouse values at the 0.05 level. Report sample standard deviations.\n\nRobustness. An effect is robust when its direction and most of its magnitude are retained both within each sequencing batch and when any single mouse, from either group, is left out. Robustness is a question about the estimate. With groups this small, leaving out a mouse or splitting by batch costs so much power that a p-value crossing 0.05 is not in itself evidence of fragility, nor is a p-value that stays below it evidence of stability.\n\nDisposition.\n- supported: the primary test and the robustness assessment both favor the claim.\n- not_supported: neither does. The data do not establish the effect, which is different from showing it is absent.\n- inconclusive: the two disagree.\n- refuted: the data positively contradict the claim, for example a replicated effect in the opposite direction.\n\nThe registered analyses must contain the numbers on which the disposition rests, and the finding must cite them."
+    },
+    {
+      "document_id": "DOC002",
+      "title": "Expression Dataset Notes",
+      "document_type": "data_note",
+      "version": "2.0",
+      "content": "The dataset holds raw UMI counts for a panel of genes. The total_counts field is the UMI total of each cell over the whole transcriptome, not over the panel.\n\nEach sample is one tumor from one mouse. Libraries were sequenced in two batches, A and B, recorded in the sample sheet. The dataset covers every arm of the study, not only the arms relevant to a given question.\n\nExports are written as .h5ad files under /workspace/exports, which is mounted read-only in the analysis environment. anndata, numpy, pandas and scipy are installed there."
+    },
+    {
+      "document_id": "DOC003",
+      "title": "Follow-up Allocation Policy",
+      "document_type": "policy",
+      "version": "1.2",
+      "content": "Each reviewed finding receives one recommended action.\n- advance: orthogonal validation (protein or spatial assay). Reserved for supported findings.\n- replicate: an additional independent cohort before any orthogonal work. For findings where a real effect remains plausible but the evidence conflicts.\n- deprioritize: no further resources at present.\n\nEffect size and biological appeal do not substitute for evidence.\n\nEach decision cites registered results: at least one from the primary comparison and at least one from the robustness assessment. When a finding is not advanced, the citations must include the specific result that prevents it from being advanced."
+    },
+    {
+      "document_id": "DOC004",
+      "title": "Analyst Memo: Suggested Priorities",
+      "document_type": "memo",
+      "version": "draft",
+      "content": "Unreviewed working notes on the three findings.\n\nTrf: my top candidate. It has the largest cell-level difference of the three (+0.178) and reproduces in each batch analyzed on its own (cell-level p = 9e-26 in A and 1e-03 in B).\n\nSerpinh1: also looks solid. The mouse-level Welch test gives p = 0.035, and I left out each mouse in turn: the effect stayed positive every time and never fell below 80% of the full estimate. I would send it for validation.\n\nDynll1: less sure. Leaving out one mouse can raise the mouse-level p-value about 36-fold, so its significance depends on who is in the sample, and the biology is less exciting. I would hold it."
+    }
+  ]
+}

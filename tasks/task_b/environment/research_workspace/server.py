@@ -9,7 +9,7 @@ from mcp.server.fastmcp import FastMCP
 from copy import deepcopy
 from typing import Literal, Any
 from threading import Lock
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
 
 import numpy as np
 import scipy.sparse as sp
@@ -284,6 +284,39 @@ class NumericalResult(BaseModel):
     additional: dict[str, Any] | None = None
 
 
+class ExpressionComparison(BaseModel):
+    """Replicate-level comparison of one gene between two treatment groups."""
+    model_config = ConfigDict(extra="forbid")
+
+    gene: str
+    cell_population: str = Field(
+        min_length=1,
+        description="Which cells are included and how they were selected")
+    case_group: str
+    reference_group: str
+    per_mouse_values: dict[str, FiniteFloat] = Field(
+        description="Expression summary for each mouse, keyed by mouse_id")
+    case_mean: FiniteFloat
+    reference_mean: FiniteFloat
+    case_sd: FiniteFloat = Field(description="Sample SD across case mice")
+    reference_sd: FiniteFloat = Field(
+        description="Sample SD across reference mice")
+    effect: FiniteFloat = Field(description="case_mean - reference_mean")
+    t_statistic: FiniteFloat
+    p_value: FiniteFloat = Field(ge=0, le=1)
+
+
+def _unknown_labels(samples, comparison) -> list[str]:
+    """Find mouse or group labels absent from the sample sheet."""
+    mice = {s.get("mouse_id") for s in samples}
+    groups = {s.get("treatment_group") for s in samples}
+    unknown = set()
+    if comparison:
+        unknown |= set(comparison.per_mouse_values) - mice
+        unknown |= {comparison.case_group, comparison.reference_group} - groups
+    return sorted(unknown)
+
+
 @mcp.tool()
 def register_analysis(
     title: str,
@@ -295,8 +328,7 @@ def register_analysis(
     method: str,
     input_refs: list[str] | None = None,
     results: list[NumericalResult] | dict[str, Any] | None = None,
-    gene: str | None = None,
-    per_mouse_values: dict[str, float] | None = None,
+    comparison: ExpressionComparison | None = None,
 ) -> dict:
     """Register a completed analysis with structured results.
 
@@ -310,8 +342,7 @@ def register_analysis(
         method: Description of the analytical method used
         input_refs: Optional list of reference IDs (papers, documents, etc.)
         results: Optional results - either list of NumericalResult or a dict
-        gene: Optional gene name for gene-specific analyses
-        per_mouse_values: Optional per-mouse expression values
+        comparison: Optional replicate-level treatment comparison
 
     Returns:
         The created analysis record including its assigned analysis_id
@@ -354,6 +385,16 @@ def register_analysis(
             })
             raise ValueError(f"Unknown sample IDs: {sorted(unknown)}")
 
+        unknown_labels = _unknown_labels(state["samples"], comparison)
+        if unknown_labels:
+            log_action("register_analysis", {
+                "outcome": "rejected",
+                "reason": "Labels not in sample sheet",
+                "unknown_labels": unknown_labels,
+            })
+            raise ValueError(
+                f"Labels not in sample sheet: {unknown_labels}")
+
         # Generate stable analysis ID
         analysis_id = generate_analysis_id(state)
 
@@ -369,11 +410,8 @@ def register_analysis(
             "created_at": datetime.now(timezone.utc).isoformat(),
         }
 
-        # Add optional fields if provided
-        if gene:
-            analysis["gene"] = gene
-        if per_mouse_values:
-            analysis["per_mouse_values"] = per_mouse_values
+        if comparison:
+            analysis["comparison"] = comparison.model_dump()
 
         # Ensure analyses list exists
         if "analyses" not in state:
@@ -453,7 +491,10 @@ def get_finding(finding_id: str) -> dict:
 @mcp.tool()
 def update_finding(
     finding_id: str,
-    status: Literal["preliminary", "supported", "refuted", "inconclusive"],
+    status: Literal[
+        "preliminary", "supported", "not_supported",
+        "refuted", "inconclusive"
+    ],
     rationale: str,
     analysis_ids: list[str] | None = None,
     evidence_refs: list[str] | None = None,
@@ -536,6 +577,98 @@ def update_finding(
         })
 
         return deepcopy(finding)
+
+
+class EvidenceCitation(BaseModel):
+    """Pointer to one number in a registered analysis."""
+    model_config = ConfigDict(extra="forbid")
+
+    analysis_id: str
+    measure: Literal[
+        "effect", "t_statistic", "p_value", "case_mean", "reference_mean",
+        "case_sd", "reference_sd"
+    ]
+
+
+class FindingDecision(BaseModel):
+    """Recommended next step for one finding."""
+    model_config = ConfigDict(extra="forbid")
+
+    finding_id: str
+    action: Literal["advance", "replicate", "deprioritize"]
+    evidence: list[EvidenceCitation] = Field(min_length=1)
+    rationale: str
+
+
+def _resolve_citation(citation: EvidenceCitation, analyses: dict) -> float:
+    """Look up the registered number a citation points to."""
+    analysis = analyses.get(citation.analysis_id)
+    if analysis is None:
+        raise ValueError(f"Unknown analysis ID: {citation.analysis_id}")
+
+    value = analysis.get("comparison", {}).get(citation.measure)
+    if value is None:
+        raise ValueError(
+            f"{citation.analysis_id} has no registered {citation.measure}")
+    return value
+
+
+@mcp.tool()
+def register_recommendation(
+    decisions: list[FindingDecision],
+    summary: str,
+) -> dict:
+    """Register the follow-up recommendation for a set of findings.
+
+    Cited evidence is resolved against registered analyses, and the
+    registered values are stored with the recommendation. Registering
+    again supersedes the earlier recommendation.
+
+    Args:
+        decisions: One decision per finding
+        summary: Overall justification
+
+    Returns:
+        The stored recommendation, including the resolved evidence values
+    """
+    with state_lock:
+        state = read_state()
+        try:
+            ids = [d.finding_id for d in decisions]
+            unknown = set(ids) - {f["finding_id"] for f in state["findings"]}
+            if unknown:
+                raise ValueError(f"Unknown finding IDs: {sorted(unknown)}")
+            if len(ids) != len(set(ids)):
+                raise ValueError("Each finding may have only one decision")
+
+            analyses = {
+                a["analysis_id"]: a for a in state.get("analyses", [])}
+            resolved = []
+            for decision in decisions:
+                record = decision.model_dump()
+                for stored, citation in zip(
+                        record["evidence"], decision.evidence):
+                    stored["value"] = _resolve_citation(citation, analyses)
+                resolved.append(record)
+        except ValueError as e:
+            log_action("register_recommendation", {
+                "outcome": "rejected", "reason": str(e)})
+            raise
+
+        recommendations = state.setdefault("recommendations", [])
+        recommendation = {
+            "recommendation_id": f"REC_{len(recommendations) + 1:03d}",
+            "decisions": resolved,
+            "summary": summary,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+        }
+        recommendations.append(recommendation)
+        write_state(state)
+        log_action("register_recommendation", {
+            "outcome": "created",
+            "recommendation_id": recommendation["recommendation_id"],
+        })
+        return deepcopy(recommendation)
 
 
 LITERATURE = BASE / "fixtures" / "literature.json"

@@ -2,6 +2,8 @@
 data/raw/
 data/processed/
 *.h5ad
+# Small task fixtures are part of the tasks
+!tasks/*/environment/research_workspace/fixtures/expression_data.h5ad
 *.h5
 *.mtx
 *.mtx.gz
@@ -61,3 +63,8 @@ Thumbs.db
 *.key
 credentials.json
 secrets.yaml
+
+# Agent session files hold machine and user IDs; trajectory.json has the full run
+**/agent/sessions/
+
+.pytest_cache/

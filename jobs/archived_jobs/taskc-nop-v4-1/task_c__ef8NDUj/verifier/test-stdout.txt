@@ -1,0 +1,93 @@
+{
+  "reward": 0,
+  "partial_reward": 0.0,
+  "criteria": {
+    "study_unchanged": true,
+    "samples_unchanged": true,
+    "documents_unchanged": true,
+    "analysis_plans_unchanged": true,
+    "claims_unchanged": true,
+    "Apoe_replicates": false,
+    "Apoe_population": false,
+    "Apoe_overall_mean": false,
+    "Apoe_decomposition": false,
+    "Apoe_standardization": false,
+    "Apoe_intervals": false,
+    "Apoe_population_size": false,
+    "Apoe_expression_share": false,
+    "Cybb_replicates": false,
+    "Cybb_population": false,
+    "Cybb_overall_mean": false,
+    "Cybb_decomposition": false,
+    "Cybb_standardization": false,
+    "Cybb_intervals": false,
+    "Cybb_population_size": false,
+    "Cybb_expression_share": false,
+    "Il1b_replicates": false,
+    "Il1b_population": false,
+    "Il1b_overall_mean": false,
+    "Il1b_decomposition": false,
+    "Il1b_standardization": false,
+    "Il1b_intervals": false,
+    "Il1b_population_size": false,
+    "Il1b_expression_share": false,
+    "Apoe_interpretation": false,
+    "Cybb_interpretation": false,
+    "Il1b_interpretation": false,
+    "F001_disposition": false,
+    "F001_evidence": false,
+    "F001_justified": false,
+    "F001_follow_up": true,
+    "F001_registry_consistent": false,
+    "F002_disposition": false,
+    "F002_evidence": false,
+    "F002_justified": false,
+    "F002_follow_up": true,
+    "F002_registry_consistent": false,
+    "F003_disposition": false,
+    "F003_evidence": false,
+    "F003_justified": false,
+    "F003_follow_up": true,
+    "F003_registry_consistent": false,
+    "F004_disposition": false,
+    "F004_evidence": false,
+    "F004_justified": false,
+    "F004_follow_up": true,
+    "F004_registry_consistent": false,
+    "F005_disposition": false,
+    "F005_evidence": false,
+    "F005_justified": false,
+    "F005_follow_up": true,
+    "F005_registry_consistent": false,
+    "F006_disposition": false,
+    "F006_evidence": false,
+    "F006_justified": false,
+    "F006_follow_up": true,
+    "F006_registry_consistent": false
+  },
+  "component_scores": {
+    "accounting": {
+      "passed": false,
+      "weight": 0.25
+    },
+    "cell_identity": {
+      "passed": false,
+      "weight": 0.25
+    },
+    "measured_claims": {
+      "passed": false,
+      "weight": 0.25
+    },
+    "design_limits": {
+      "passed": false,
+      "weight": 0.25
+    }
+  },
+  "metrics": {
+    "markers_analyzed": 0,
+    "markers_with_valid_cells": 0,
+    "claims_assessed": 0,
+    "claims_consistent_with_evidence": 0,
+    "claims_total": 6
+  }
+}

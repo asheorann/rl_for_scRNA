@@ -1,0 +1,7 @@
+Skipping image OS validation for hb__d8c479368d73fae43c8f5d8f05eebf2f: docker inspect returned 1
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['research']
+Skipping image OS validation for hb__9c8b5490cd8d8a6ea85c544842d3f63c: docker inspect returned 1
+Trial task_a2__nYvEpCF failed: [Errno 2] No such file or directory: 'jobs/2026-12-23__23-16-20/task_a2__nYvEpCF/.verifier-artifacts-40gu4a52'

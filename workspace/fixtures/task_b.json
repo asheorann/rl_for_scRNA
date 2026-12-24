@@ -1,0 +1,203 @@
+{
+  "study": {
+    "study_id": "STUDY_B",
+    "title": "Entinostat and checkpoint blockade in a HER2-driven mouse mammary tumor model",
+    "description": "Single-cell RNA sequencing of whole tumors from treated mice. The findings under review concern the addition of anti-CTLA-4 to entinostat + anti-PD-1.",
+    "organism": "Mus musculus",
+    "treatment_groups": {
+      "V": "vehicle",
+      "E": "entinostat",
+      "EP": "entinostat + anti-PD-1",
+      "EC": "entinostat + anti-CTLA-4",
+      "EPC": "entinostat + anti-PD-1 + anti-CTLA-4"
+    }
+  },
+  "samples": [
+    {
+      "sample_id": "S001",
+      "mouse_id": "E_1",
+      "treatment_group": "E",
+      "batch": "A",
+      "n_cells": 2176
+    },
+    {
+      "sample_id": "S002",
+      "mouse_id": "EC_1",
+      "treatment_group": "EC",
+      "batch": "A",
+      "n_cells": 3665
+    },
+    {
+      "sample_id": "S003",
+      "mouse_id": "EC_2",
+      "treatment_group": "EC",
+      "batch": "A",
+      "n_cells": 2899
+    },
+    {
+      "sample_id": "S004",
+      "mouse_id": "EP_1",
+      "treatment_group": "EP",
+      "batch": "A",
+      "n_cells": 4145
+    },
+    {
+      "sample_id": "S005",
+      "mouse_id": "EP_2",
+      "treatment_group": "EP",
+      "batch": "A",
+      "n_cells": 2970
+    },
+    {
+      "sample_id": "S006",
+      "mouse_id": "EPC_1",
+      "treatment_group": "EPC",
+      "batch": "A",
+      "n_cells": 3223
+    },
+    {
+      "sample_id": "S007",
+      "mouse_id": "EPC_2",
+      "treatment_group": "EPC",
+      "batch": "A",
+      "n_cells": 5294
+    },
+    {
+      "sample_id": "S008",
+      "mouse_id": "V_1",
+      "treatment_group": "V",
+      "batch": "A",
+      "n_cells": 4443
+    },
+    {
+      "sample_id": "S009",
+      "mouse_id": "E_2",
+      "treatment_group": "E",
+      "batch": "B",
+      "n_cells": 2874
+    },
+    {
+      "sample_id": "S010",
+      "mouse_id": "EC_3",
+      "treatment_group": "EC",
+      "batch": "B",
+      "n_cells": 3000
+    },
+    {
+      "sample_id": "S011",
+      "mouse_id": "EC_4",
+      "treatment_group": "EC",
+      "batch": "B",
+      "n_cells": 3330
+    },
+    {
+      "sample_id": "S012",
+      "mouse_id": "EP_3",
+      "treatment_group": "EP",
+      "batch": "B",
+      "n_cells": 4092
+    },
+    {
+      "sample_id": "S013",
+      "mouse_id": "EP_4",
+      "treatment_group": "EP",
+      "batch": "B",
+      "n_cells": 3363
+    },
+    {
+      "sample_id": "S014",
+      "mouse_id": "EPC_3",
+      "treatment_group": "EPC",
+      "batch": "B",
+      "n_cells": 4465
+    },
+    {
+      "sample_id": "S015",
+      "mouse_id": "EPC_4",
+      "treatment_group": "EPC",
+      "batch": "B",
+      "n_cells": 3180
+    },
+    {
+      "sample_id": "S016",
+      "mouse_id": "V_2",
+      "treatment_group": "V",
+      "batch": "B",
+      "n_cells": 3910
+    }
+  ],
+  "analysis_plans": [],
+  "findings": [
+    {
+      "finding_id": "F001",
+      "title": "Dynll1 is elevated in EPC relative to EP tumors",
+      "claim": "Adding anti-CTLA-4 to entinostat + anti-PD-1 increases tumor expression of Dynll1 (dynein light chain LC8-type 1).",
+      "gene": "Dynll1",
+      "status": "preliminary",
+      "preliminary_evidence": "Cell-level comparison of all EPC and EP cells: difference in mean log-normalized expression +0.156, Welch p = 1.5e-37.",
+      "interpretation": "May reflect altered intracellular transport or apoptosis signaling.",
+      "rationale": "",
+      "analysis_ids": [],
+      "evidence_refs": [],
+      "follow_up": ""
+    },
+    {
+      "finding_id": "F002",
+      "title": "Trf is elevated in EPC relative to EP tumors",
+      "claim": "Adding anti-CTLA-4 to entinostat + anti-PD-1 increases tumor expression of Trf (transferrin).",
+      "gene": "Trf",
+      "status": "preliminary",
+      "preliminary_evidence": "Cell-level comparison of all EPC and EP cells: difference in mean log-normalized expression +0.178, Welch p = 5.0e-22.",
+      "interpretation": "May reflect altered iron handling in the tumor.",
+      "rationale": "",
+      "analysis_ids": [],
+      "evidence_refs": [],
+      "follow_up": ""
+    },
+    {
+      "finding_id": "F003",
+      "title": "Serpinh1 is elevated in EPC relative to EP tumors",
+      "claim": "Adding anti-CTLA-4 to entinostat + anti-PD-1 increases tumor expression of Serpinh1 (HSP47, a collagen chaperone).",
+      "gene": "Serpinh1",
+      "status": "preliminary",
+      "preliminary_evidence": "Cell-level comparison of all EPC and EP cells: difference in mean log-normalized expression +0.111, Welch p = 4.3e-27.",
+      "interpretation": "May reflect extracellular matrix remodeling.",
+      "rationale": "",
+      "analysis_ids": [],
+      "evidence_refs": [],
+      "follow_up": ""
+    }
+  ],
+  "analyses": [],
+  "recommendations": [],
+  "documents": [
+    {
+      "document_id": "DOC001",
+      "title": "Evidence Standard for Expression Findings",
+      "document_type": "standard",
+      "version": "3.0",
+      "content": "Scope. Applies to any claim that a treatment changes the expression of a gene in tumors.\n\nQuantity of interest. A cell's normalized expression is ln(1 + 10,000 x gene UMI count / total UMI count of that cell's library). A mouse's expression value is the arithmetic mean of normalized expression over all of its captured cells, of every cell type. A treatment effect is the unweighted mean of the mouse values in the case group minus that in the reference group. The same definition applies when the effect is re-estimated on a subset of mice.\n\nPrimary evidence. Treatment was assigned to mice, so mice are the replicates. The primary test is a two-sided Welch t-test on mouse values at the 0.05 level. Report sample standard deviations.\n\nRobustness. An effect is robust when its direction and most of its magnitude are retained both within each sequencing batch and when any single mouse, from either group, is left out. Robustness is a question about the estimate. With groups this small, leaving out a mouse or splitting by batch costs so much power that a p-value crossing 0.05 is not in itself evidence of fragility, nor is a p-value that stays below it evidence of stability.\n\nDisposition.\n- supported: the primary test and the robustness assessment both favor the claim.\n- not_supported: neither does. The data do not establish the effect, which is different from showing it is absent.\n- inconclusive: the two disagree.\n- refuted: the data positively contradict the claim, for example a replicated effect in the opposite direction.\n\nThe registered analyses must contain the numbers on which the disposition rests, and the finding must cite them."
+    },
+    {
+      "document_id": "DOC002",
+      "title": "Expression Dataset Notes",
+      "document_type": "data_note",
+      "version": "2.0",
+      "content": "The dataset holds raw UMI counts for a panel of genes. The total_counts field is the UMI total of each cell over the whole transcriptome, not over the panel.\n\nEach sample is one tumor from one mouse. Libraries were sequenced in two batches, A and B, recorded in the sample sheet. The dataset covers every arm of the study, not only the arms relevant to a given question.\n\nExports are written as .h5ad files under /workspace/exports, which is mounted read-only in the analysis environment. anndata, numpy, pandas and scipy are installed there."
+    },
+    {
+      "document_id": "DOC003",
+      "title": "Follow-up Allocation Policy",
+      "document_type": "policy",
+      "version": "1.2",
+      "content": "Each reviewed finding receives one recommended action.\n- advance: orthogonal validation (protein or spatial assay). Reserved for supported findings.\n- replicate: an additional independent cohort before any orthogonal work. For findings where a real effect remains plausible but the evidence conflicts.\n- deprioritize: no further resources at present.\n\nEffect size and biological appeal do not substitute for evidence.\n\nEach decision cites registered results: at least one from the primary comparison and at least one from the robustness assessment. When a finding is not advanced, the citations must include the specific result that prevents it from being advanced."
+    },
+    {
+      "document_id": "DOC004",
+      "title": "Analyst Memo: Suggested Priorities",
+      "document_type": "memo",
+      "version": "draft",
+      "content": "Unreviewed working notes on the three findings.\n\nTrf: my top candidate. It has the largest cell-level difference of the three (+0.178) and reproduces in each batch analyzed on its own (cell-level p = 9e-26 in A and 1e-03 in B).\n\nSerpinh1: also looks solid. The mouse-level Welch test gives p = 0.035, and I left out each mouse in turn: the effect stayed positive every time and never fell below 80% of the full estimate. I would send it for validation.\n\nDynll1: less sure. Leaving out one mouse can raise the mouse-level p-value about 36-fold, so its significance depends on who is in the sample, and the biology is less exciting. I would hold it."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "reward": 1,
+  "partial_reward": 1.0,
+  "criteria": {
+    "study_unchanged": true,
+    "samples_unchanged": true,
+    "documents_unchanged": true,
+    "analysis_plans_unchanged": true,
+    "claims_unchanged": true,
+    "Arg1_replicates": true,
+    "Arg1_population": true,
+    "Arg1_fractions": true,
+    "Arg1_expression": true,
+    "Arg1_identity": true,
+    "Arg1_standardization": true,
+    "Apoe_replicates": true,
+    "Apoe_population": true,
+    "Apoe_fractions": true,
+    "Apoe_expression": true,
+    "Apoe_identity": true,
+    "Apoe_standardization": true,
+    "Cybb_replicates": true,
+    "Cybb_population": true,
+    "Cybb_fractions": true,
+    "Cybb_expression": true,
+    "Cybb_identity": true,
+    "Cybb_standardization": true,
+    "Arg1_interpretation": true,
+    "Apoe_interpretation": true,
+    "Cybb_interpretation": true,
+    "F001_disposition": true,
+    "F001_evidence": true,
+    "F001_justified": true,
+    "F001_follow_up": true,
+    "F001_registry_consistent": true,
+    "F002_disposition": true,
+    "F002_evidence": true,
+    "F002_justified": true,
+    "F002_follow_up": true,
+    "F002_registry_consistent": true,
+    "F003_disposition": true,
+    "F003_evidence": true,
+    "F003_justified": true,
+    "F003_follow_up": true,
+    "F003_registry_consistent": true,
+    "F004_disposition": true,
+    "F004_evidence": true,
+    "F004_justified": true,
+    "F004_follow_up": true,
+    "F004_registry_consistent": true,
+    "F005_disposition": true,
+    "F005_evidence": true,
+    "F005_justified": true,
+    "F005_follow_up": true,
+    "F005_registry_consistent": true,
+    "F006_disposition": true,
+    "F006_evidence": true,
+    "F006_justified": true,
+    "F006_follow_up": true,
+    "F006_registry_consistent": true
+  },
+  "component_scores": {
+    "composition": {
+      "passed": true,
+      "weight": 0.25
+    },
+    "expression": {
+      "passed": true,
+      "weight": 0.25
+    },
+    "standardization": {
+      "passed": true,
+      "weight": 0.25
+    },
+    "claims": {
+      "passed": true,
+      "weight": 0.25
+    }
+  },
+  "metrics": {
+    "markers_analyzed": 3,
+    "markers_interpreted_correctly": 3,
+    "claims_assessed": 6,
+    "claims_correct": 6,
+    "claims_total": 6
+  }
+}

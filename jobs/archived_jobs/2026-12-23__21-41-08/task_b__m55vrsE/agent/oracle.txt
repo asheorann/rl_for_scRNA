@@ -1,0 +1,4 @@
+600 of 4289 labelled myeloid cells look endothelial
+Tctex1d2 supported advance Labelled Myeloid cells: effect -0.097, p=0.00222. Without endothelial-like cells: effect -0.095, p=0.012.
+Crem not_supported deprioritize Labelled Myeloid cells: effect -0.144, p=0.551. Without endothelial-like cells: effect -0.141, p=0.604.
+Pls3 not_supported deprioritize Labelled Myeloid cells: effect +0.055, p=0.0132. Without endothelial-like cells: effect +0.008, p=0.251. The apparent change depends on an endothelial-like population inside the Myeloid label, so myeloid-intrinsic regulation is not established.

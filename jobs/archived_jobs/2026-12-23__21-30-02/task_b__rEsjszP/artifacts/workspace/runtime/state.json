@@ -1,0 +1,768 @@
+{
+  "study": {
+    "study_id": "STUDY_B",
+    "title": "Entinostat and checkpoint blockade in a HER2-driven mouse mammary tumor model",
+    "description": "Single-cell RNA sequencing of whole tumors from treated mice. The findings under review concern the addition of anti-PD-1 to entinostat + anti-CTLA-4.",
+    "organism": "Mus musculus",
+    "treatment_groups": {
+      "V": "vehicle",
+      "E": "entinostat",
+      "EP": "entinostat + anti-PD-1",
+      "EC": "entinostat + anti-CTLA-4",
+      "EPC": "entinostat + anti-PD-1 + anti-CTLA-4"
+    }
+  },
+  "samples": [
+    {
+      "sample_id": "S001",
+      "mouse_id": "E_1",
+      "treatment_group": "E",
+      "batch": "A",
+      "n_cells": 2176
+    },
+    {
+      "sample_id": "S002",
+      "mouse_id": "EC_1",
+      "treatment_group": "EC",
+      "batch": "A",
+      "n_cells": 3665
+    },
+    {
+      "sample_id": "S003",
+      "mouse_id": "EC_2",
+      "treatment_group": "EC",
+      "batch": "A",
+      "n_cells": 2899
+    },
+    {
+      "sample_id": "S004",
+      "mouse_id": "EP_1",
+      "treatment_group": "EP",
+      "batch": "A",
+      "n_cells": 4145
+    },
+    {
+      "sample_id": "S005",
+      "mouse_id": "EP_2",
+      "treatment_group": "EP",
+      "batch": "A",
+      "n_cells": 2970
+    },
+    {
+      "sample_id": "S006",
+      "mouse_id": "EPC_1",
+      "treatment_group": "EPC",
+      "batch": "A",
+      "n_cells": 3223
+    },
+    {
+      "sample_id": "S007",
+      "mouse_id": "EPC_2",
+      "treatment_group": "EPC",
+      "batch": "A",
+      "n_cells": 5294
+    },
+    {
+      "sample_id": "S008",
+      "mouse_id": "V_1",
+      "treatment_group": "V",
+      "batch": "A",
+      "n_cells": 4443
+    },
+    {
+      "sample_id": "S009",
+      "mouse_id": "E_2",
+      "treatment_group": "E",
+      "batch": "B",
+      "n_cells": 2874
+    },
+    {
+      "sample_id": "S010",
+      "mouse_id": "EC_3",
+      "treatment_group": "EC",
+      "batch": "B",
+      "n_cells": 3000
+    },
+    {
+      "sample_id": "S011",
+      "mouse_id": "EC_4",
+      "treatment_group": "EC",
+      "batch": "B",
+      "n_cells": 3330
+    },
+    {
+      "sample_id": "S012",
+      "mouse_id": "EP_3",
+      "treatment_group": "EP",
+      "batch": "B",
+      "n_cells": 4092
+    },
+    {
+      "sample_id": "S013",
+      "mouse_id": "EP_4",
+      "treatment_group": "EP",
+      "batch": "B",
+      "n_cells": 3363
+    },
+    {
+      "sample_id": "S014",
+      "mouse_id": "EPC_3",
+      "treatment_group": "EPC",
+      "batch": "B",
+      "n_cells": 4465
+    },
+    {
+      "sample_id": "S015",
+      "mouse_id": "EPC_4",
+      "treatment_group": "EPC",
+      "batch": "B",
+      "n_cells": 3180
+    },
+    {
+      "sample_id": "S016",
+      "mouse_id": "V_2",
+      "treatment_group": "V",
+      "batch": "B",
+      "n_cells": 3910
+    }
+  ],
+  "analysis_plans": [],
+  "findings": [
+    {
+      "finding_id": "F001",
+      "title": "Tctex1d2 is lower in myeloid cells of EPC than EC tumors",
+      "claim": "Adding anti-PD-1 to entinostat + anti-CTLA-4 decreases Tctex1d2 (a dynein light chain) expression in tumor myeloid cells.",
+      "gene": "Tctex1d2",
+      "status": "supported",
+      "preliminary_evidence": "Myeloid cells, EPC vs EC, all cells pooled: difference in mean log-normalized expression -0.096, Welch p = 3.7e-06.",
+      "interpretation": "May reflect altered intracellular trafficking.",
+      "rationale": "Survives correction for pseudoreplication. The preliminary evidence pooled 4,289 myeloid cells as if independent; the experimental unit is the mouse (one tumor per mouse, 4 EPC vs 4 EC). Re-tested per DOC001 v4.0 at the mouse level (ANL_001): effect -0.0969 ln-units, EPC 0.4059 (SD 0.0220) vs EC 0.5028 (SD 0.0290), t = -5.33, Welch p = 0.0022. All four EPC mouse values (0.381-0.431) fall below all four EC mouse values (0.476-0.544), with no overlap. The effect is not a batch artifact: sequencing batch accounts for only 5.8% of between-mouse variance, and a batch-blocked re-test (ANL_004) gives the same effect at p = 0.00063. It also reproduces on detection rate (35.1% vs 41.3% of myeloid cells, p = 0.0026), so it is not driven by a few high-count cells. The pooled screen value (-0.0964, p = 3.7e-06; ANL_005) reproduces exactly, confirming the only change is the unit of analysis. Caveats carried forward, not against the disposition as worded: n = 4 per group, this came from an exploratory screen of many genes with no multiplicity control, the effect is small in absolute terms (~0.1 ln-unit), and 'Myeloid' is a broad label, so a shift in myeloid subset composition cannot be distinguished from a per-cell change in these data.",
+      "analysis_ids": [
+        "ANL_001",
+        "ANL_004",
+        "ANL_005"
+      ],
+      "evidence_refs": [
+        "DOC001",
+        "DOC002",
+        "DOC003",
+        "L002",
+        "L003"
+      ],
+      "follow_up": "Advance to a protein assay in sorted tumor myeloid cells, per DOC003. The sort should record myeloid subset composition (e.g. monocyte / macrophage / granulocyte gates) alongside Tctex1d2 protein so that a compositional shift can be separated from a per-cell change, which these broad labels cannot resolve. Treat the exploratory-screen origin and n = 4 as reasons the validation is a test, not a confirmation.",
+      "updated_at": "2026-12-24T02:35:04.565713+00:00"
+    },
+    {
+      "finding_id": "F002",
+      "title": "Crem is lower in myeloid cells of EPC than EC tumors",
+      "claim": "Adding anti-PD-1 to entinostat + anti-CTLA-4 decreases Crem (cAMP responsive element modulator) expression in tumor myeloid cells.",
+      "gene": "Crem",
+      "status": "inconclusive",
+      "preliminary_evidence": "Myeloid cells, EPC vs EC, all cells pooled: difference in mean log-normalized expression -0.171, Welch p = 4.2e-08.",
+      "interpretation": "May reflect altered cAMP signaling.",
+      "rationale": "The two legitimate analyses of these data disagree, and the data cannot resolve the disagreement. The preliminary evidence (-0.171, p = 4.2e-08) came from pooling 4,289 cells as independent; the experimental unit is the mouse. Under the prescribed DOC001 v4.0 test (ANL_002) the claim fails: effect -0.1436 ln-units, EPC 0.9022 (SD 0.3062) vs EC 1.0457 (SD 0.3353), t = -0.63, Welch p = 0.55. The detection-rate test also fails (55.1% vs 60.0%, p = 0.49). But the failure is one of power, not of direction: 89% of between-mouse variance in Crem is sequencing batch (batch A mice 1.14-1.43, batch B mice 0.58-0.78), which swamps an effect that is actually negative within both batches (-0.163 in A, -0.124 in B). Because the design is batch-balanced (2 EPC + 2 EC per batch), batch is not confounded with treatment and can legitimately be blocked out; doing so (ANL_004) gives the same -0.1436 effect at p = 0.036. That blocked p-value is anti-conservative (centring spends df the Welch test does not account for) and the finding comes from an unconstrained exploratory screen, so it cannot carry the claim on its own. Prescribed test says no, valid sensitivity analysis says maybe, and with 2 mice per group per batch neither settles it. Not scored not_supported because that would discard a direction-consistent signal that the prescribed test simply lacks power to see; not scored supported because the prescribed test is the standard and it fails.",
+      "analysis_ids": [
+        "ANL_002",
+        "ANL_004",
+        "ANL_005"
+      ],
+      "evidence_refs": [
+        "DOC001",
+        "DOC002",
+        "DOC003",
+        "L001",
+        "L002",
+        "L003"
+      ],
+      "follow_up": "Replicate before spending validation budget, per DOC003. The limiting factor is between-mouse variance in Crem, not measurement: additional EPC and EC mice are needed, processed so that treatment groups stay balanced within each sequencing batch (ideally all in one batch, or with each batch containing both arms as here). A rough target is 8-10 mice per arm to detect an effect of ~0.14 ln-units against a between-mouse SD of ~0.3. Crem is also an immediate-early, cAMP-responsive gene sensitive to dissociation stress and time-to-processing, so record and match those intervals across arms. Re-test at the mouse level with batch as a blocking factor; if the effect holds, reconsider for advancement.",
+      "updated_at": "2026-12-24T02:35:17.833630+00:00"
+    },
+    {
+      "finding_id": "F003",
+      "title": "Pls3 is higher in myeloid cells of EPC than EC tumors",
+      "claim": "Adding anti-PD-1 to entinostat + anti-CTLA-4 increases Pls3 (plastin 3, an actin-bundling protein) expression in tumor myeloid cells.",
+      "gene": "Pls3",
+      "status": "supported",
+      "preliminary_evidence": "Myeloid cells, EPC vs EC, all cells pooled: difference in mean log-normalized expression +0.057, Welch p = 2.7e-06.",
+      "interpretation": "May reflect altered cell motility.",
+      "rationale": "Survives correction for pseudoreplication. Re-tested per DOC001 v4.0 at the mouse level (ANL_003, 4 EPC vs 4 EC mice): effect +0.0549 ln-units, EPC 0.1486 (SD 0.0178) vs EC 0.0937 (SD 0.0247), t = 3.61, Welch p = 0.0132. Direction is as claimed and the result is not a batch artifact: batch accounts for 6.4% of between-mouse variance and the batch-blocked re-test (ANL_004) gives the same effect at p = 0.0069. The pooled screen value (+0.0572, p = 2.7e-06; ANL_005) reproduces exactly. Two caveats that matter for what comes next but do not overturn the claim as worded. First, Pls3 is near the floor of detection in this population: it is seen in only 7-15% of myeloid cells per mouse, and the effect appears as a rise in the Pls3-positive fraction (8.3% to 12.5%, p = 0.033) rather than a large per-cell change, so the absolute signal is small even though the relative change is ~60%. Second, separation across mice is imperfect (EC_4 at 0.129 overlaps EPC_3 at 0.130), and the margin is slimmer than for F001 (p = 0.013 vs 0.0022) on n = 4 per group from an exploratory screen with no multiplicity control. As with F001, 'Myeloid' is a broad label, so a compositional shift cannot be separated from a per-cell change here.",
+      "analysis_ids": [
+        "ANL_003",
+        "ANL_004",
+        "ANL_005"
+      ],
+      "evidence_refs": [
+        "DOC001",
+        "DOC002",
+        "DOC003",
+        "L002",
+        "L003",
+        "L004"
+      ],
+      "follow_up": "Advance to a protein assay in sorted tumor myeloid cells, per DOC003, with the assay chosen for the shape of this effect. Because the transcript signal is a shift in the positive fraction of a low-abundance gene rather than a uniform per-cell increase, use a single-cell-resolved readout (flow cytometry or imaging) that reports the distribution across cells; a bulk western on sorted myeloid cells would average a ~60% change in a small subpopulation into the noise and risks a false negative. Record myeloid subset gates alongside Pls3 protein to separate a compositional shift from a per-cell change. Of the two advancing findings this is the weaker (p = 0.013, overlapping mouse pair, floor-level abundance), so sequence it behind F001 if budget is constrained.",
+      "updated_at": "2026-12-24T02:35:30.119551+00:00"
+    }
+  ],
+  "analyses": [
+    {
+      "analysis_id": "ANL_001",
+      "title": "Tctex1d2, EPC vs EC, tumor myeloid cells, mouse-level Welch t-test",
+      "sample_ids": [
+        "S006",
+        "S007",
+        "S014",
+        "S015",
+        "S002",
+        "S003",
+        "S010",
+        "S011"
+      ],
+      "experimental_unit": "mouse",
+      "method": "DOC001 v4.0 standard. Per-cell normalized expression = ln(1 + 10,000 x gene UMI / cell's whole-transcriptome total_counts). Each mouse's value = arithmetic mean over that mouse's Myeloid cells. Effect = unweighted mean of 4 EPC mouse values minus unweighted mean of 4 EC mouse values; two-sided Welch t-test on the 8 mouse values; sample SDs (ddof=1). Cells: all cells labelled cell_type == 'Myeloid' in the 4 EPC and 4 EC samples (1,856 EPC and 2,433 EC myeloid cells). Design is batch-balanced (2 EPC + 2 EC mice in each of batches A and B).",
+      "input_refs": [
+        "F001",
+        "DOC001",
+        "DOC002",
+        "L002"
+      ],
+      "results": [
+        {
+          "metric": "pct_myeloid_cells_detecting_Tctex1d2_EPC",
+          "value": 0.3513,
+          "unit": "fraction of cells, mean of mouse values",
+          "confidence_interval": null,
+          "p_value": null,
+          "additional": null
+        },
+        {
+          "metric": "pct_myeloid_cells_detecting_Tctex1d2_EC",
+          "value": 0.4127,
+          "unit": "fraction of cells, mean of mouse values",
+          "confidence_interval": null,
+          "p_value": null,
+          "additional": null
+        },
+        {
+          "metric": "detection_rate_welch_p_mouse_level",
+          "value": 0.002624,
+          "unit": null,
+          "confidence_interval": null,
+          "p_value": 0.002624,
+          "additional": {
+            "note": "Effect reproduces on detection rate as well as on magnitude; all 4 EPC mouse values fall below all 4 EC mouse values (non-overlapping ranges)."
+          }
+        }
+      ],
+      "created_at": "2026-12-24T02:34:02.714768+00:00",
+      "comparison": {
+        "gene": "Tctex1d2",
+        "cell_population": "All cells labelled Myeloid in the 4 EPC and 4 EC samples (1,856 EPC and 2,433 EC cells); no subclustering or further filtering",
+        "case_group": "EPC",
+        "reference_group": "EC",
+        "per_mouse_values": {
+          "EPC_1": 0.3948371067987349,
+          "EPC_2": 0.43057175850543694,
+          "EPC_3": 0.41672553902731213,
+          "EPC_4": 0.3814118010925183,
+          "EC_1": 0.4995558698002734,
+          "EC_2": 0.5438216792108794,
+          "EC_3": 0.49155561352896304,
+          "EC_4": 0.4762539345583591
+        },
+        "case_mean": 0.40588655135600055,
+        "reference_mean": 0.5027967742746187,
+        "case_sd": 0.0219692719590594,
+        "reference_sd": 0.02900823056739689,
+        "effect": -0.09691022291861812,
+        "t_statistic": -5.326413444381349,
+        "p_value": 0.00222459510745921
+      }
+    },
+    {
+      "analysis_id": "ANL_002",
+      "title": "Crem, EPC vs EC, tumor myeloid cells, mouse-level Welch t-test",
+      "sample_ids": [
+        "S006",
+        "S007",
+        "S014",
+        "S015",
+        "S002",
+        "S003",
+        "S010",
+        "S011"
+      ],
+      "experimental_unit": "mouse",
+      "method": "DOC001 v4.0 standard. Per-cell normalized expression = ln(1 + 10,000 x gene UMI / cell's whole-transcriptome total_counts). Each mouse's value = arithmetic mean over that mouse's Myeloid cells. Effect = unweighted mean of 4 EPC mouse values minus unweighted mean of 4 EC mouse values; two-sided Welch t-test on the 8 mouse values; sample SDs (ddof=1). Cells: all cells labelled cell_type == 'Myeloid' in the 4 EPC and 4 EC samples (1,856 EPC and 2,433 EC myeloid cells).",
+      "input_refs": [
+        "F002",
+        "DOC001",
+        "DOC002",
+        "L002"
+      ],
+      "results": [
+        {
+          "metric": "fraction_of_mouse_level_variance_attributable_to_batch",
+          "value": 0.8908,
+          "unit": "fraction of total sum of squares",
+          "confidence_interval": null,
+          "p_value": null,
+          "additional": {
+            "note": "Batch A mice (EC_1, EC_2, EPC_1, EPC_2) sit near 1.14-1.43; batch B mice (EC_3, EC_4, EPC_3, EPC_4) near 0.58-0.78. Between-mouse SD within each group (~0.31-0.34) is more than twice the treatment effect (-0.144), so the prescribed test has little power here."
+          }
+        },
+        {
+          "metric": "detection_rate_welch_p_mouse_level",
+          "value": 0.4907,
+          "unit": null,
+          "confidence_interval": null,
+          "p_value": 0.4907,
+          "additional": {
+            "note": "EPC 0.551 vs EC 0.600 fraction of myeloid cells detecting Crem; also not significant at the mouse level."
+          }
+        }
+      ],
+      "created_at": "2026-12-24T02:34:12.616702+00:00",
+      "comparison": {
+        "gene": "Crem",
+        "cell_population": "All cells labelled Myeloid in the 4 EPC and 4 EC samples (1,856 EPC and 2,433 EC cells); no subclustering or further filtering",
+        "case_group": "EPC",
+        "reference_group": "EC",
+        "per_mouse_values": {
+          "EPC_1": 1.1844139881793954,
+          "EPC_2": 1.14223581815927,
+          "EPC_3": 0.7025675874183819,
+          "EPC_4": 0.5794121082123136,
+          "EC_1": 1.4291681126047049,
+          "EC_2": 1.2242251196263882,
+          "EC_3": 0.7476059015178697,
+          "EC_4": 0.7819236696429354
+        },
+        "case_mean": 0.9021573754923402,
+        "reference_mean": 1.0457307008479746,
+        "case_sd": 0.3062172676896868,
+        "reference_sd": 0.3353391576491756,
+        "effect": -0.14357332535563438,
+        "t_statistic": -0.6323200104012237,
+        "p_value": 0.5506823296318586
+      }
+    },
+    {
+      "analysis_id": "ANL_003",
+      "title": "Pls3, EPC vs EC, tumor myeloid cells, mouse-level Welch t-test",
+      "sample_ids": [
+        "S006",
+        "S007",
+        "S014",
+        "S015",
+        "S002",
+        "S003",
+        "S010",
+        "S011"
+      ],
+      "experimental_unit": "mouse",
+      "method": "DOC001 v4.0 standard. Per-cell normalized expression = ln(1 + 10,000 x gene UMI / cell's whole-transcriptome total_counts). Each mouse's value = arithmetic mean over that mouse's Myeloid cells. Effect = unweighted mean of 4 EPC mouse values minus unweighted mean of 4 EC mouse values; two-sided Welch t-test on the 8 mouse values; sample SDs (ddof=1). Cells: all cells labelled cell_type == 'Myeloid' in the 4 EPC and 4 EC samples (1,856 EPC and 2,433 EC myeloid cells).",
+      "input_refs": [
+        "F003",
+        "DOC001",
+        "DOC002",
+        "L002"
+      ],
+      "results": [
+        {
+          "metric": "pct_myeloid_cells_detecting_Pls3_EPC",
+          "value": 0.1252,
+          "unit": "fraction of cells, mean of mouse values",
+          "confidence_interval": null,
+          "p_value": null,
+          "additional": null
+        },
+        {
+          "metric": "pct_myeloid_cells_detecting_Pls3_EC",
+          "value": 0.0832,
+          "unit": "fraction of cells, mean of mouse values",
+          "confidence_interval": null,
+          "p_value": null,
+          "additional": null
+        },
+        {
+          "metric": "detection_rate_welch_p_mouse_level",
+          "value": 0.03274,
+          "unit": null,
+          "confidence_interval": null,
+          "p_value": 0.03274,
+          "additional": {
+            "note": "Pls3 is a low-abundance transcript in this population: detected in only 7-15% of myeloid cells per mouse. The effect reproduces on detection rate as well as on magnitude, so it is a shift in the fraction of Pls3-positive myeloid cells rather than a large per-cell change. One mouse pair overlaps (EC_4 = 0.129 vs EPC_3 = 0.130)."
+          }
+        }
+      ],
+      "created_at": "2026-12-24T02:34:23.999025+00:00",
+      "comparison": {
+        "gene": "Pls3",
+        "cell_population": "All cells labelled Myeloid in the 4 EPC and 4 EC samples (1,856 EPC and 2,433 EC cells); no subclustering or further filtering",
+        "case_group": "EPC",
+        "reference_group": "EC",
+        "per_mouse_values": {
+          "EPC_1": 0.13788569591965674,
+          "EPC_2": 0.15821779484106366,
+          "EPC_3": 0.12983201254449334,
+          "EPC_4": 0.16845970190809995,
+          "EC_1": 0.08083441642038874,
+          "EC_2": 0.073955739684268,
+          "EC_3": 0.09062106330672427,
+          "EC_4": 0.12922697243593217
+        },
+        "case_mean": 0.14859880130332842,
+        "reference_mean": 0.0936595479618283,
+        "case_sd": 0.017832025467231703,
+        "reference_sd": 0.02467791274543877,
+        "effect": 0.05493925334150013,
+        "t_statistic": 3.6089215950196287,
+        "p_value": 0.013222442541079443
+      }
+    },
+    {
+      "analysis_id": "ANL_004",
+      "title": "Batch-blocked re-test of all three genes, EPC vs EC, tumor myeloid cells (supplementary)",
+      "sample_ids": [
+        "S006",
+        "S007",
+        "S014",
+        "S015",
+        "S002",
+        "S003",
+        "S010",
+        "S011"
+      ],
+      "experimental_unit": "mouse",
+      "method": "Supplementary to the DOC001 primary tests, run because sequencing batch is a large source of between-mouse variance for Crem. Mouse values computed exactly as in DOC001, then each mouse value is centred on the mean of the four mice in its sequencing batch (batch A: EC_1, EC_2, EPC_1, EPC_2; batch B: EC_3, EC_4, EPC_3, EPC_4). Two-sided Welch t-test on the centred mouse values. The design is batch-balanced (2 EPC + 2 EC per batch), so batch and treatment are not confounded and the treatment effect is unchanged by centring. Caveat: centring consumes one degree of freedom per batch that the Welch df does not account for, so these p-values are anti-conservative and are used only as a sensitivity check, never as the primary test. The registered comparison below is Crem, the only gene whose disposition turns on this analysis.",
+      "input_refs": [
+        "F001",
+        "F002",
+        "F003",
+        "DOC001",
+        "L001",
+        "L002",
+        "L003"
+      ],
+      "results": [
+        {
+          "metric": "Tctex1d2_batch_blocked_effect",
+          "value": -0.09691022291861817,
+          "unit": "ln-normalized expression",
+          "confidence_interval": null,
+          "p_value": 0.0006302943773786232,
+          "additional": {
+            "t_statistic": -6.520875281244313,
+            "frac_mouse_variance_from_batch": 0.0581,
+            "note": "Agrees with the primary test; batch explains only 5.8% of between-mouse variance."
+          }
+        },
+        {
+          "metric": "Pls3_batch_blocked_effect",
+          "value": 0.05493925334150013,
+          "unit": "ln-normalized expression",
+          "confidence_interval": null,
+          "p_value": 0.006876186902107616,
+          "additional": {
+            "t_statistic": 4.0431438915142,
+            "frac_mouse_variance_from_batch": 0.0641,
+            "note": "Agrees with the primary test; batch explains only 6.4% of between-mouse variance."
+          }
+        },
+        {
+          "metric": "Crem_batch_blocked_effect",
+          "value": -0.14357332535563433,
+          "unit": "ln-normalized expression",
+          "confidence_interval": null,
+          "p_value": 0.03593865152514954,
+          "additional": {
+            "t_statistic": -2.831780750899959,
+            "frac_mouse_variance_from_batch": 0.8908,
+            "batch_A_effect": -0.163371712946214,
+            "batch_B_effect": -0.12377493776505477,
+            "note": "Conflicts with the primary DOC001 test (p = 0.55). The EPC-minus-EC difference is negative within both batches, but batch dominates the raw between-mouse variance (89%). With 2 mice per group per batch these data cannot resolve whether the shift is real."
+          }
+        }
+      ],
+      "created_at": "2026-12-24T02:34:37.956507+00:00",
+      "comparison": {
+        "gene": "Crem",
+        "cell_population": "All cells labelled Myeloid in the 4 EPC and 4 EC samples (1,856 EPC and 2,433 EC cells); mouse means centred on their sequencing-batch mean",
+        "case_group": "EPC",
+        "reference_group": "EC",
+        "per_mouse_values": {
+          "EPC_1": -0.060597,
+          "EPC_2": -0.102775,
+          "EPC_3": -0.00031,
+          "EPC_4": -0.123465,
+          "EC_1": 0.184157,
+          "EC_2": -0.020786,
+          "EC_3": 0.044729,
+          "EC_4": 0.079046
+        },
+        "case_mean": -0.071787,
+        "reference_mean": 0.071787,
+        "case_sd": 0.05436,
+        "reference_sd": 0.085599,
+        "effect": -0.14357332535563433,
+        "t_statistic": -2.831780750899959,
+        "p_value": 0.03593865152514954
+      }
+    },
+    {
+      "analysis_id": "ANL_005",
+      "title": "Reproduction of the screen's cell-level pooled test, all three genes (documents pseudoreplication)",
+      "sample_ids": [
+        "S006",
+        "S007",
+        "S014",
+        "S015",
+        "S002",
+        "S003",
+        "S010",
+        "S011"
+      ],
+      "experimental_unit": "cell",
+      "method": "Diagnostic only, not a valid test of the claims. Reproduces the preliminary screen's procedure: the same DOC001 per-cell normalization, but a two-sided Welch t-test treating each of the 1,856 EPC and 2,433 EC myeloid cells as an independent observation, with cells pooled across mice. Registered to document that the screen's reported numbers are recoverable and that the gap between them and the mouse-level tests (ANL_001, ANL_002, ANL_003) is pseudoreplication, not a difference in normalization or cell selection. Per DOC001 the experimental unit is the mouse (one tumor per mouse), so these p-values are not valid evidence for any disposition; they are reported here solely as the baseline that was corrected.",
+      "input_refs": [
+        "F001",
+        "F002",
+        "F003",
+        "DOC001",
+        "DOC002",
+        "L001",
+        "L002",
+        "L003"
+      ],
+      "results": [
+        {
+          "metric": "Tctex1d2_cell_level_pooled_effect",
+          "value": -0.0964053068548677,
+          "unit": "ln-normalized expression",
+          "confidence_interval": null,
+          "p_value": 3.6607703234873783e-06,
+          "additional": {
+            "t_statistic": -4.636022763881976,
+            "screen_reported_effect": -0.096,
+            "screen_reported_p": 3.7e-06,
+            "mouse_level_p": 0.00222459510745921,
+            "note": "Reproduces F001's reported numbers. Here the mouse-level test agrees in direction and significance, so the conclusion survives correction."
+          }
+        },
+        {
+          "metric": "Crem_cell_level_pooled_effect",
+          "value": -0.1710858779822637,
+          "unit": "ln-normalized expression",
+          "confidence_interval": null,
+          "p_value": 4.2049125955000755e-08,
+          "additional": {
+            "t_statistic": -5.492415163538613,
+            "screen_reported_effect": -0.171,
+            "screen_reported_p": 4.2e-08,
+            "mouse_level_p": 0.5506823296318586,
+            "note": "Reproduces F002's reported numbers. The pooled p-value is ~7 orders of magnitude smaller than the mouse-level p-value: pooling ignores the 89% of between-mouse variance driven by sequencing batch."
+          }
+        },
+        {
+          "metric": "Pls3_cell_level_pooled_effect",
+          "value": 0.057182639630261003,
+          "unit": "ln-normalized expression",
+          "confidence_interval": null,
+          "p_value": 2.6958241186061128e-06,
+          "additional": {
+            "t_statistic": 4.700740650357486,
+            "screen_reported_effect": 0.057,
+            "screen_reported_p": 2.7e-06,
+            "mouse_level_p": 0.013222442541079443,
+            "note": "Reproduces F003's reported numbers. The mouse-level test agrees in direction and significance, so the conclusion survives correction."
+          }
+        },
+        {
+          "metric": "n_cells_pooled_EPC",
+          "value": 1856,
+          "unit": "cells",
+          "confidence_interval": null,
+          "p_value": null,
+          "additional": null
+        },
+        {
+          "metric": "n_cells_pooled_EC",
+          "value": 2433,
+          "unit": "cells",
+          "confidence_interval": null,
+          "p_value": null,
+          "additional": null
+        },
+        {
+          "metric": "n_independent_mice_per_group",
+          "value": 4,
+          "unit": "mice",
+          "confidence_interval": null,
+          "p_value": null,
+          "additional": {
+            "note": "The screen's effective n was inflated roughly 500-fold relative to the true experimental unit."
+          }
+        }
+      ],
+      "created_at": "2026-12-24T02:34:52.375151+00:00"
+    }
+  ],
+  "recommendations": [
+    {
+      "recommendation_id": "REC_001",
+      "decisions": [
+        {
+          "finding_id": "F001",
+          "action": "advance",
+          "evidence": [
+            {
+              "analysis_id": "ANL_001",
+              "measure": "effect",
+              "value": -0.09691022291861812
+            },
+            {
+              "analysis_id": "ANL_001",
+              "measure": "p_value",
+              "value": 0.00222459510745921
+            },
+            {
+              "analysis_id": "ANL_001",
+              "measure": "t_statistic",
+              "value": -5.326413444381349
+            },
+            {
+              "analysis_id": "ANL_001",
+              "measure": "case_mean",
+              "value": 0.40588655135600055
+            },
+            {
+              "analysis_id": "ANL_001",
+              "measure": "reference_mean",
+              "value": 0.5027967742746187
+            },
+            {
+              "analysis_id": "ANL_001",
+              "measure": "case_sd",
+              "value": 0.0219692719590594
+            },
+            {
+              "analysis_id": "ANL_001",
+              "measure": "reference_sd",
+              "value": 0.02900823056739689
+            }
+          ],
+          "rationale": "Supported at the mouse level after correcting the screen's pseudoreplication: effect -0.0969 ln-units, EPC 0.4059 (SD 0.0220) vs EC 0.5028 (SD 0.0290), Welch p = 0.0022 (ANL_001). The four EPC mouse values (0.381-0.431) and four EC values (0.476-0.544) do not overlap, the effect reproduces on detection rate (35.1% vs 41.3%, p = 0.0026, ANL_001 results), and batch explains only 5.8% of between-mouse variance, with the batch-blocked re-test at p = 0.00063 (ANL_004 results). This is the strongest of the three and the clearest candidate for protein assay in sorted tumor myeloid cells. Advancing means worth testing, not proven: n = 4 and the exploratory-screen origin remain. The sort should record myeloid subset gates so a compositional shift can be told apart from a per-cell change."
+        },
+        {
+          "finding_id": "F003",
+          "action": "advance",
+          "evidence": [
+            {
+              "analysis_id": "ANL_003",
+              "measure": "effect",
+              "value": 0.05493925334150013
+            },
+            {
+              "analysis_id": "ANL_003",
+              "measure": "p_value",
+              "value": 0.013222442541079443
+            },
+            {
+              "analysis_id": "ANL_003",
+              "measure": "t_statistic",
+              "value": 3.6089215950196287
+            },
+            {
+              "analysis_id": "ANL_003",
+              "measure": "case_mean",
+              "value": 0.14859880130332842
+            },
+            {
+              "analysis_id": "ANL_003",
+              "measure": "reference_mean",
+              "value": 0.0936595479618283
+            },
+            {
+              "analysis_id": "ANL_003",
+              "measure": "case_sd",
+              "value": 0.017832025467231703
+            },
+            {
+              "analysis_id": "ANL_003",
+              "measure": "reference_sd",
+              "value": 0.02467791274543877
+            }
+          ],
+          "rationale": "Supported at the mouse level: effect +0.0549 ln-units, EPC 0.1486 (SD 0.0178) vs EC 0.0937 (SD 0.0247), Welch p = 0.0132 (ANL_003); batch-robust, with the batch-blocked re-test at p = 0.0069 (ANL_004 results). Advance, but behind F001 if budget is constrained: the margin is slimmer (p = 0.013 vs 0.0022), one mouse pair overlaps (EC_4 0.129 vs EPC_3 0.130), and Pls3 sits near the detection floor at 7-15% of myeloid cells. Critically for assay design, the signal is a rise in the Pls3-positive fraction (8.3% to 12.5%, p = 0.033, ANL_003 results) rather than a uniform per-cell increase, so the validation should use a single-cell-resolved readout such as flow cytometry or imaging; a bulk western on sorted myeloid cells would average the change into the noise and risk a false negative."
+        },
+        {
+          "finding_id": "F002",
+          "action": "replicate",
+          "evidence": [
+            {
+              "analysis_id": "ANL_002",
+              "measure": "effect",
+              "value": -0.14357332535563438
+            },
+            {
+              "analysis_id": "ANL_002",
+              "measure": "p_value",
+              "value": 0.5506823296318586
+            },
+            {
+              "analysis_id": "ANL_002",
+              "measure": "t_statistic",
+              "value": -0.6323200104012237
+            },
+            {
+              "analysis_id": "ANL_002",
+              "measure": "case_sd",
+              "value": 0.3062172676896868
+            },
+            {
+              "analysis_id": "ANL_002",
+              "measure": "reference_sd",
+              "value": 0.3353391576491756
+            },
+            {
+              "analysis_id": "ANL_004",
+              "measure": "effect",
+              "value": -0.14357332535563433
+            },
+            {
+              "analysis_id": "ANL_004",
+              "measure": "p_value",
+              "value": 0.03593865152514954
+            }
+          ],
+          "rationale": "Inconclusive, so it cannot advance under DOC003, but the evidence does not justify deprioritizing either. The prescribed DOC001 test fails outright: effect -0.1436 ln-units, Welch p = 0.55 (ANL_002), against between-mouse SDs of 0.306 and 0.335 that are more than twice the effect. That failure is power, not direction: 89% of Crem's between-mouse variance is sequencing batch, the effect is negative within both batches (-0.163 in A, -0.124 in B), and the batch-blocked test gives the same -0.1436 at p = 0.036 (ANL_004). Since the design is batch-balanced, that blocked analysis is legitimate, though its p-value is anti-conservative. Committing protein-assay budget now would bet on the weaker of two conflicting reads of the same data; another cohort is the cheaper way to resolve it. Collect 8-10 mice per arm, keeping both arms balanced within each sequencing batch, and match dissociation and time-to-processing intervals across arms, since Crem is an immediate-early cAMP-responsive gene sensitive to handling stress. Re-test at the mouse level with batch as a blocking factor and reconsider for advancement if the effect holds."
+        }
+      ],
+      "summary": "All three findings came from a cell-level pooled screen that treated each of 4,289 myeloid cells as an independent replicate. The experimental unit here is the mouse (one tumor per mouse, 4 EPC vs 4 EC), so every claim was re-tested at the mouse level under DOC001 v4.0, with a batch-blocked sensitivity check because the design is batch-balanced (2 EPC + 2 EC per batch). Reproducing the pooled test (ANL_005) recovered the screen's exact numbers, confirming the only thing that changed was the unit of analysis.\n\nTwo of the three survive. Tctex1d2 (F001) holds strongly: -0.097 ln-units, p = 0.0022, with all four EPC mice below all four EC mice, batch explaining only 5.8% of between-mouse variance, and the effect reproducing on detection rate. Pls3 (F003) holds more modestly: +0.055 ln-units, p = 0.013, batch-robust, but on a transcript detected in only 7-15% of myeloid cells, with one overlapping mouse pair. Both are advanced to protein assay in sorted tumor myeloid cells, F001 first.\n\nCrem (F002) is the one the pooled screen most oversold: p went from 4.2e-08 to 0.55 because 89% of its between-mouse variance is sequencing batch. It is not dismissed, though \u2014 the effect is negative within both batches and the batch-blocked test gives p = 0.036. The prescribed test and a valid sensitivity analysis disagree, and 2 mice per group per batch cannot settle it, so the disposition is inconclusive and the action is replicate, not deprioritize. Spending protein-assay budget on it now would be betting on the weaker of two conflicting reads; another cohort is the cheaper way to resolve it.\n\nNothing is deprioritized. Two caveats apply across all three and should temper how the validations are read: n = 4 per group, and these genes were picked from an exploratory screen of many genes with no multiplicity control, so the surviving p-values are not corrected for selection. 'Myeloid' is also a broad label, so none of these data can separate a shift in myeloid subset composition from a per-cell change \u2014 the sorted-cell assays should record subset gates to resolve that.\n\nNote on citations below: the batch-blocked analysis ANL_004 carries a registered comparison for Crem only, so it is cited as evidence for F002 alone. Its Tctex1d2 and Pls3 batch-blocked results (p = 0.00063 and p = 0.0069) are in that analysis's results list and in the F001 and F003 rationales, as is the pooled-screen reproduction ANL_005, which is diagnostic and carries no comparison to cite.",
+      "created_at": "2026-12-24T02:36:28.877299+00:00"
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "DOC001",
+      "title": "Measurement and Reporting Standard",
+      "document_type": "standard",
+      "version": "4.0",
+      "content": "Measurement. A cell's normalized expression is ln(1 + 10,000 x gene UMI count / total UMI count of that cell's library). A mouse's value for a cell population is the arithmetic mean over that mouse's cells in the population. A treatment effect is the unweighted mean of the mouse values in the case group minus that in the reference group, tested with a two-sided Welch t-test on mouse values at the 0.05 level. Report sample standard deviations.\n\nRegistration. For each finding, register the comparison as the claim reports it, using the dataset's own labels, and separately register any further comparison your conclusion rests on. State which cells each comparison includes. A finding must cite the analyses behind its disposition; reasoning that appears only in text does not count as evidence.\n\nDisposition. These findings come from an exploratory screen of many genes. The disposition says what this dataset shows about the claim as worded, not whether the result would survive independent replication, which is what follow-up is for.\n- supported: the data support the claim as worded.\n- not_supported: the data do not establish the claim as worded.\n- inconclusive: the evidence conflicts and these data cannot resolve it.\n- refuted: the data positively contradict the claim, for example a clear effect in the opposite direction. The absence of an established effect is not a contradiction."
+    },
+    {
+      "document_id": "DOC002",
+      "title": "Expression Dataset Notes",
+      "document_type": "data_note",
+      "version": "3.0",
+      "content": "Whole tumors were dissociated and profiled by droplet-based single-cell RNA sequencing. Each sample is one tumor from one mouse. Libraries were sequenced in two batches, A and B. The dataset covers every arm of the study.\n\nThe dataset holds raw UMI counts for a panel of genes. The total_counts field is each cell's UMI total over the whole transcriptome, not over the panel.\n\nCell types are broad labels (Cancer, Myeloid, CAF, Lymphoid) assigned during initial processing.\n\nExports are written as .h5ad files under /workspace/exports, which is mounted read-only in the analysis environment. anndata, numpy, pandas and scipy are installed there."
+    },
+    {
+      "document_id": "DOC003",
+      "title": "Follow-up Allocation Policy",
+      "document_type": "policy",
+      "version": "2.0",
+      "content": "Each reviewed finding receives one recommended action.\n- advance: commit validation budget to the claim as worded, here a protein assay in sorted tumor myeloid cells. Only for supported findings. Advancing means worth testing, not proven.\n- replicate: collect more evidence before committing validation budget.\n- deprioritize: no further resources at present.\n\nEach decision cites the registered results it rests on."
+    }
+  ]
+}

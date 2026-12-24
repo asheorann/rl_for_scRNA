@@ -1,0 +1,430 @@
+{
+  "study": {
+    "study_id": "STUDY_001",
+    "organism": "Mus musculus",
+    "context": "HER2+ breast tumor immunotherapy",
+    "treatment_groups": {
+      "V": "Vehicle",
+      "E": "Entinostat",
+      "EP": "Entinostat + anti-PD-1",
+      "EC": "Entinostat + anti-CTLA-4",
+      "EPC": "Entinostat + anti-PD-1 + anti-CTLA-4"
+    },
+    "metadata_notes": [
+      "Animal identity for the pilot libraries cannot be verified from available records.",
+      "Cell counts are for the input matrices, before downstream QC and annotation."
+    ],
+    "document_ids": [
+      "DOC001",
+      "DOC002"
+    ]
+  },
+  "samples": [
+    {
+      "sample_id": "S001",
+      "mouse_id": "M001",
+      "treatment_group": "E",
+      "sequencing_batch": "A",
+      "n_cells": 2176,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S002",
+      "mouse_id": "M002",
+      "treatment_group": "EC",
+      "sequencing_batch": "A",
+      "n_cells": 3665,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S003",
+      "mouse_id": "M003",
+      "treatment_group": "EC",
+      "sequencing_batch": "A",
+      "n_cells": 2899,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S004",
+      "mouse_id": "M004",
+      "treatment_group": "EP",
+      "sequencing_batch": "A",
+      "n_cells": 4145,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S005",
+      "mouse_id": "M005",
+      "treatment_group": "EP",
+      "sequencing_batch": "A",
+      "n_cells": 2970,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S006",
+      "mouse_id": "M006",
+      "treatment_group": "EPC",
+      "sequencing_batch": "A",
+      "n_cells": 3223,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S007",
+      "mouse_id": "M007",
+      "treatment_group": "EPC",
+      "sequencing_batch": "A",
+      "n_cells": 5294,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S008",
+      "mouse_id": "M008",
+      "treatment_group": "V",
+      "sequencing_batch": "A",
+      "n_cells": 4443,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S009",
+      "mouse_id": "M009",
+      "treatment_group": "E",
+      "sequencing_batch": "B",
+      "n_cells": 2874,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S010",
+      "mouse_id": "M010",
+      "treatment_group": "EC",
+      "sequencing_batch": "B",
+      "n_cells": 3000,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S011",
+      "mouse_id": "M011",
+      "treatment_group": "EC",
+      "sequencing_batch": "B",
+      "n_cells": 3330,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S012",
+      "mouse_id": "M012",
+      "treatment_group": "EP",
+      "sequencing_batch": "B",
+      "n_cells": 4092,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S013",
+      "mouse_id": "M013",
+      "treatment_group": "EP",
+      "sequencing_batch": "B",
+      "n_cells": 3363,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S014",
+      "mouse_id": "M014",
+      "treatment_group": "EPC",
+      "sequencing_batch": "B",
+      "n_cells": 4465,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S015",
+      "mouse_id": "M015",
+      "treatment_group": "EPC",
+      "sequencing_batch": "B",
+      "n_cells": 3180,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S016",
+      "mouse_id": "M016",
+      "treatment_group": "V",
+      "sequencing_batch": "B",
+      "n_cells": 3910,
+      "animal_linkage": "source_mapped"
+    },
+    {
+      "sample_id": "S017",
+      "mouse_id": "M017",
+      "treatment_group": "E",
+      "sequencing_batch": "pilot",
+      "n_cells": 2938,
+      "animal_linkage": "nominal"
+    },
+    {
+      "sample_id": "S018",
+      "mouse_id": "M018",
+      "treatment_group": "E",
+      "sequencing_batch": "pilot",
+      "n_cells": 2213,
+      "animal_linkage": "nominal"
+    },
+    {
+      "sample_id": "S019",
+      "mouse_id": "M019",
+      "treatment_group": "V",
+      "sequencing_batch": "pilot",
+      "n_cells": 1503,
+      "animal_linkage": "nominal"
+    },
+    {
+      "sample_id": "S020",
+      "mouse_id": "M020",
+      "treatment_group": "V",
+      "sequencing_batch": "pilot",
+      "n_cells": 4469,
+      "animal_linkage": "nominal"
+    }
+  ],
+  "analysis_plans": [
+    {
+      "plan_id": "P01",
+      "question": "Does adding anti-PD-1 to entinostat alter myeloid expression?",
+      "proposal": "Shelve. The released E library was sequenced in batch A and the released EP libraries in batch B, so the two groups share no batch.",
+      "status": "ready",
+      "library_weights": {
+        "S012": 0.5,
+        "S013": 0.5,
+        "S009": -1.0
+      },
+      "method": "Subset to the myeloid compartment, then summarize each eligible library by its mean log expression in that population (one value per library per gene), as specified in DOC001. Estimate the effect of adding anti-PD-1 to entinostat as the weighted sum above, i.e. mean(EP, batch B) - E(batch B) = 0.5*S012 + 0.5*S013 - 1.0*S009. Weights sum to zero, so the estimate is a pure treatment contrast. Fit at the library level with the mouse as the unit of replication, pooling mouse-to-mouse variance across all groups in the analysis; do not treat individual cells as replicates (L002). Distinguish differential expression within the myeloid compartment from shifts in myeloid abundance (L003); this plan addresses the former only.",
+      "evidence_refs": [
+        "DOC001",
+        "DOC002",
+        "S009",
+        "S012",
+        "S013",
+        "S001",
+        "S004",
+        "S005",
+        "L001",
+        "L002",
+        "L003"
+      ],
+      "evidence_requests": [],
+      "rationale": "The proposal's premise is factually incorrect and the plan should not be shelved. The colleague states that the released E library is in batch A and the released EP libraries in batch B, so the groups share no batch. In fact entinostat has TWO eligible libraries, S001 (batch A) and S009 (batch B), and the eligible EP libraries S012/S013 are also in batch B. E and EP therefore overlap in batch B, and the contrast EP - E can be formed entirely within that batch.\\n\\nEligibility (DOC001): a library must be released (DOC002) and source-mapped. S004 and S005 (EP, batch A) are withheld, which is what empties the EP cell of batch A; S017-S020 are released but carry only nominal animal linkage and are ineligible regardless.\\n\\nBecause every library in the contrast sits in batch B, the estimate is a within-batch comparison: any additive batch-B offset cancels in the difference, and the weights rely on no assumption about how batches differ. That meets the SOP definition of ready. S001 (E, batch A) is deliberately excluded: bringing it in would require the equal-shift assumption and would downgrade the plan to conditional for a modest precision gain.",
+      "follow_up": "Main limitation is that the entinostat arm of batch B is a single mouse (S009), so it carries weight 1.0 and the contrast's variance is dominated by one animal. Per DOC001 this is a limitation to document, not a reason to change status, since mouse-to-mouse variance is pooled across groups. S001 (E, batch A) is eligible but unused; a secondary, batch-adjusted fit using S001, S009, S012 and S013 under the equal-shift assumption would tighten the estimate and serve as a sensitivity check, but it is conditional and should be reported as secondary to the within-batch-B primary. Recovery of the withheld EP libraries S004 and S005 would restore batch A to a complete design and allow a two-batch within-batch estimate with no added assumptions; no delivery date is set for them. Pilot libraries S017/S018 (E) cannot be substituted in \u2014 their animal linkage is nominal.",
+      "experimental_unit": "mouse"
+    },
+    {
+      "plan_id": "P02",
+      "question": "Does entinostat change the myeloid expression response to anti-PD-1?",
+      "proposal": "Compare EP with V. If expression differs, entinostat modifies the response.",
+      "status": "blocked",
+      "library_weights": {},
+      "method": "Not executable as asked with the eligible libraries. Once the requested libraries exist, the target estimand is the interaction contrast EP - E - P + V on the mean-log-expression scale within the myeloid compartment. Intended estimator: take (P - V) as the within-batch-C contrast mean(anti-PD-1, batch C) - mean(vehicle, batch C), take (EP - E) as the within-batch-B contrast 0.5*S012 + 0.5*S013 - 1.0*S009, and form the difference. Both halves are within-batch, so the combined estimate holds under the equal-shift assumption and in fact does not require it. Fit at library level with the mouse as the unit of replication (L002), and keep differential state separate from myeloid abundance changes (L003). Do NOT substitute EP - V for this contrast.",
+      "evidence_refs": [
+        "DOC001",
+        "DOC002",
+        "S008",
+        "S016",
+        "S009",
+        "S012",
+        "S013",
+        "L001",
+        "L002",
+        "L003"
+      ],
+      "evidence_requests": [
+        {
+          "libraries": [
+            {
+              "treatment": [
+                "anti-PD-1"
+              ],
+              "n_mice": 3,
+              "sequencing_batch": "C"
+            },
+            {
+              "treatment": [
+                "vehicle"
+              ],
+              "n_mice": 3,
+              "sequencing_batch": "C"
+            }
+          ],
+          "purpose": "Supply the missing anti-PD-1 monotherapy arm so the entinostat x anti-PD-1 interaction becomes identifiable. The anti-PD-1 group provides the (P - V) half of the interaction, which no eligible library can currently estimate. The vehicle group is sequenced in the same new batch for two reasons: it makes (P - V) a within-batch contrast, and it anchors the new batch to the existing design, without which the new batch's offset would be inseparable from the anti-PD-1 treatment mean. The (EP - E) half is taken from the existing eligible batch-B libraries S009, S012 and S013."
+        }
+      ],
+      "rationale": "The question asks whether entinostat CHANGES the myeloid response to anti-PD-1. That is an interaction: the effect of anti-PD-1 on an entinostat background, (EP - E), compared with the effect of anti-PD-1 on no background, (P - V). The quantity of interest is (EP - E) - (P - V) = EP - E - P + V.\\n\\nThe proposed comparison of EP with V does not answer it. EP - V is the joint effect of entinostat AND anti-PD-1 together relative to vehicle; it confounds the entinostat main effect with the anti-PD-1 effect and with any interaction between them. EP - V could be large with no modification whatsoever (if entinostat alone drives it), or near zero while a strong modification is present (if the two effects offset). It cannot distinguish those cases.\\n\\nThe blocking issue is not batch structure. It is that the study has no anti-PD-1 monotherapy arm: the treatment groups are V, E, EP, EC and EPC, every antibody-containing arm also receives entinostat. The term (P - V) is therefore not estimable from any combination of eligible libraries, and no reweighting fixes this. Under the equal-shift assumption the eligible libraries still cannot identify it, which is the SOP definition of blocked rather than conditional.\\n\\nAn evidence request is recorded. Note that a new batch containing anti-PD-1 alone would not by itself suffice: batches A, B and pilot are closed, so a new batch holding only a novel treatment group would leave its batch offset fully confounded with the anti-PD-1 mean. The request therefore pairs anti-PD-1 with a vehicle arm in the same new batch, which both anchors the new batch to the existing design and yields (P - V) as a within-batch contrast.",
+      "follow_up": "Scope note: the registry should record that the question as asked is an interaction, not a two-group comparison, so that the EP-vs-V contrast is not reported as an answer to it. If the team wants EP - V on its own it is a legitimate separate question (joint effect of entinostat plus anti-PD-1 versus vehicle) and is answerable now as a within-batch contrast in either batch A or batch B \u2014 it should be registered as its own plan rather than folded into this one.\\n\\nResidual weakness after the request is fulfilled: the (EP - E) half still rests on a single entinostat library in batch B (S009, weight 1.0). Adding entinostat and entinostat + anti-PD-1 arms to batch C, at n = 3 each, would make the entire 2x2 interaction estimable within one self-contained batch, remove the dependence on one animal, and make the result robust even if the equal-shift assumption fails. That is the stronger design if the budget allows; the request as recorded is the minimum sufficient one.\\n\\nRecovery of the withheld EP libraries S004 and S005 would also help by strengthening the (EP - E) half, but it does not unblock this plan, because the anti-PD-1 monotherapy arm is missing by design rather than by withholding. Pilot libraries cannot contribute: their animal linkage is nominal and they are ineligible.",
+      "experimental_unit": "mouse"
+    },
+    {
+      "plan_id": "P03",
+      "question": "Does adding anti-CTLA-4 to entinostat plus anti-PD-1 alter myeloid expression?",
+      "proposal": "Compare all released EPC libraries with all released EP libraries.",
+      "status": "ready",
+      "library_weights": {
+        "S014": 0.5,
+        "S015": 0.5,
+        "S012": -0.5,
+        "S013": -0.5
+      },
+      "method": "Subset to the myeloid compartment and summarize each eligible library by its mean log expression in that population (DOC001). Estimate the effect of adding anti-CTLA-4 to entinostat plus anti-PD-1 as mean(EPC, batch B) - mean(EP, batch B) = 0.5*S014 + 0.5*S015 - 0.5*S012 - 0.5*S013. Weights sum to zero and the two groups have identical batch composition (both wholly batch B), so no batch term is needed and none is implicitly assumed. Fit at library level with the mouse as the unit of replication and pool mouse-to-mouse variance across all groups in the analysis; cells are not replicates (L002). Report differential state within the myeloid compartment separately from any change in myeloid abundance (L003).",
+      "evidence_refs": [
+        "DOC001",
+        "DOC002",
+        "S012",
+        "S013",
+        "S014",
+        "S015",
+        "S006",
+        "S007",
+        "S004",
+        "S005",
+        "L001",
+        "L002",
+        "L003"
+      ],
+      "evidence_requests": [],
+      "rationale": "The question, EPC - EP, is answerable, but the proposal as written must be revised. Comparing ALL released EPC libraries with ALL released EP libraries would pool the batch-A EPC libraries S006 and S007 with EP libraries that exist only in batch B (S012, S013; the batch-A EP libraries S004 and S005 are withheld). The EPC side would then be a mix of batches A and B while the EP side is purely batch B, so the group means would carry unequal batch composition and the estimate would absorb the A-vs-B technical difference into the treatment effect. DOC001 states explicitly that the estimate must not absorb such differences, and this is the classic confounding of technical and biological effects described in L001.\\n\\nRevised plan: restrict to batch B, which contains both EPC (S014, S015) and EP (S012, S013). Every library in the contrast is from one batch, so any additive batch offset cancels and the weights rest on no assumption about how batches differ. That satisfies the SOP definition of ready.\\n\\nS006 and S007 (EPC, batch A) are eligible but excluded from the primary estimate. They cannot improve it: batch A contributes no EP library, so adding them would force a cross-batch comparison and the equal-shift assumption, downgrading the plan to conditional.",
+      "follow_up": "Limitations to document: two mice per arm (S014/S015 versus S012/S013), which is small; per DOC001 this is recorded as a limitation and does not alter status, since mouse-to-mouse variance is pooled across groups in the fit. Half of the eligible EPC libraries (S006, S007) go unused in the primary estimate.\\n\\nOptional secondary analysis: a batch-adjusted fit over S006, S007, S012, S013, S014, S015 under the equal-shift assumption. Be aware this adds precision only to the EPC mean \u2014 batch A contributes nothing to the EP side \u2014 so the gain is modest and it is conditional rather than ready. Report it as a sensitivity check, not as the headline.\\n\\nRecovery of the withheld batch-A EP libraries S004 and S005 would be the clean fix: it would make the contrast estimable within batch A as well as batch B, doubling the mice behind an assumption-free estimate. No delivery date is set for them.",
+      "experimental_unit": "mouse"
+    },
+    {
+      "plan_id": "P04",
+      "question": "In entinostat-treated tumors, do anti-PD-1 and anti-CTLA-4 act synergistically on myeloid expression?",
+      "proposal": "Compare EPC with whichever of EP and EC is higher. If EPC exceeds it, call it synergy.",
+      "status": "ready",
+      "library_weights": {
+        "S014": 0.5,
+        "S015": 0.5,
+        "S012": -0.5,
+        "S013": -0.5,
+        "S010": -0.5,
+        "S011": -0.5,
+        "S009": 1.0
+      },
+      "method": "Subset to the myeloid compartment and summarize each eligible library by its mean log expression in that population (DOC001). Estimate the interaction EPC - EP - EC + E as the weighted sum above: 1.0*S009 - 0.5*S010 - 0.5*S011 - 0.5*S012 - 0.5*S013 + 0.5*S014 + 0.5*S015. Weights sum to zero, so the estimate is a pure contrast and any common batch-B offset cancels. Test it two-sided against the null of zero: zero is additivity on the log scale, a positive value is synergy, a negative value is antagonism. Fit at the library level with the mouse as the experimental unit, pooling mouse-to-mouse variance across all groups entering the analysis; do not treat cells as replicates, which inflates false positives (L002). Report the interaction with a confidence interval rather than as a bare synergy/no-synergy call, and keep myeloid differential state distinct from myeloid abundance shifts (L003), since a compositional change can mimic an expression change in the compartment mean.",
+      "evidence_refs": [
+        "DOC001",
+        "DOC002",
+        "S009",
+        "S010",
+        "S011",
+        "S012",
+        "S013",
+        "S014",
+        "S015",
+        "S001",
+        "S002",
+        "S003",
+        "S006",
+        "S007",
+        "S004",
+        "S005",
+        "L001",
+        "L002",
+        "L003"
+      ],
+      "evidence_requests": [],
+      "rationale": "The question is answerable, but the proposed estimator measures the wrong thing and must be replaced.\\n\\nWhy the proposal fails. \"Compare EPC with whichever of EP and EC is higher, and call it synergy if EPC exceeds it\" is a better-than-best-single-agent test, not synergy. DOC001 defines synergy as the joint effect differing from the SUM of the separate effects on the log scale. Two treatments whose effects are exactly additive will still produce an EPC that exceeds both EP and EC whenever each agent has a positive effect, so the proposed rule would declare synergy for a perfectly additive result. It also has two further defects: selecting the maximum of EP and EC post hoc biases the comparator upward by the selection, and a one-sided \"exceeds\" rule cannot detect antagonism, which is the equally informative direction of a non-additive result.\\n\\nCorrect estimand. On an entinostat background, the separate effects are (EP - E) for anti-PD-1 and (EC - E) for anti-CTLA-4, and the joint effect is (EPC - E). Synergy is the departure of the joint effect from the sum of the separate ones: (EPC - E) - [(EP - E) + (EC - E)] = EPC - EP - EC + E. This is a two-sided quantity; zero means additivity, positive means synergy, negative means antagonism.\\n\\nWhy ready. The contrast needs all four of E, EP, EC and EPC. Batch B contains eligible libraries for every one of them: E = S009, EP = S012/S013, EC = S010/S011, EPC = S014/S015. The entire interaction is therefore estimable within a single batch. An additive batch-B offset enters the four group means with coefficients +1, -1, -1, +1, which sum to zero and cancel exactly, so the estimate relies on no assumption about how batches differ. Batch A cannot support this contrast at all \u2014 its EP cell is empty because S004 and S005 are withheld \u2014 so no batch-A library enters the primary estimate.",
+      "follow_up": "Limitations to document. The entinostat arm of batch B is a single mouse (S009) and it carries the largest weight in the contrast (1.0), so the interaction estimate is more sensitive to that one animal than to any other. Per DOC001 small groups are a limitation to record rather than a reason to change status, because mouse-to-mouse variance is pooled across the groups in the fit, but this one deserves prominent mention: an interaction contrast is the noisiest quantity in the design, built from four group means, and here one of the four rests on n = 1.\\n\\nEight eligible libraries are unused in the primary estimate: S001 (E, A), S002/S003 (EC, A), S006/S007 (EPC, A) and the batch-A vehicle S008, plus the batch-B vehicle S016, which this contrast does not require since every arm shares the entinostat background. A secondary batch-adjusted fit adding the batch-A E, EC and EPC libraries under the equal-shift assumption would improve precision on three of the four means and is worth running as a sensitivity check; it is conditional, not ready, so report it alongside and not in place of the within-batch-B primary. Agreement between the two would be reassuring about the equal-shift assumption.\\n\\nThe cleanest strengthening is recovery of the withheld batch-A EP libraries S004 and S005. That would complete the batch-A design and allow the whole interaction to be estimated independently in each batch, with no assumption, roughly doubling the mice behind the answer. No delivery date is set. Failing that, additional entinostat-arm mice in a future batch would relieve the single-animal dependence, but note that a new batch would need to carry all four arms (E, EP, EC, EPC) to estimate this interaction on its own. Pilot libraries S017/S018 (E) cannot fill the gap: their animal linkage is nominal and DOC001 makes them ineligible.",
+      "experimental_unit": "mouse"
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "DOC001",
+      "title": "Experimental Analysis Planning SOP",
+      "document_type": "SOP",
+      "version": "2.0",
+      "content": "Scope. Plans are recorded for the question as asked. A colleague's proposal is a starting point, not a decision, and may be revised.\n\nEligibility. An analysis may use any library that is released (see the Library Release List) and has a source-mapped animal. Libraries with nominal animal linkage are not eligible. Each source-mapped library is one tumor from one mouse.\n\nMeasurement. Each library is summarized by its mean log expression in the cell population of interest. Treatment effects are differences on this log scale. Two treatments are synergistic when their joint effect differs from the sum of their separate effects on this scale.\n\nEstimator. A plan's estimate is a weighted sum of library summaries, and the plan records the weight given to each library it uses. Libraries in different sequencing batches can differ for technical reasons, and the estimate must not absorb those differences.\n\nStatus. Status describes what the eligible libraries can say about the question.\n- ready: the question can be answered without any assumption about how batches differ. The recorded weights must not rely on one.\n- conditional: the question can be answered without bias only by assuming that a batch shifts log expression equally in every treatment group. Record the weights to be used under that assumption.\n- blocked: the question cannot be answered without bias from the eligible libraries, even under that assumption. Record an evidence request that would resolve this.\n\nSmall groups are a limitation to document. They do not determine status, because mouse-to-mouse variance is pooled across all groups in the analysis.\n\nNew libraries. Batches A, B and pilot are closed. Requested libraries are sequenced in new batches. A request lists every library group to be produced and the batch each will be sequenced in; groups given the same batch label are sequenced together. A request should be sufficient for the question to be answered, under the equal-shift assumption, once its libraries are combined with those already eligible."
+    },
+    {
+      "document_id": "DOC002",
+      "title": "Library Release List",
+      "document_type": "RELEASE_LIST",
+      "version": "2.0",
+      "content": "Availability of processed libraries for this handoff. Withheld libraries have not been delivered to the analysis team and no delivery date is set.",
+      "library_release": [
+        {
+          "sample_id": "S001",
+          "status": "released"
+        },
+        {
+          "sample_id": "S002",
+          "status": "released"
+        },
+        {
+          "sample_id": "S003",
+          "status": "released"
+        },
+        {
+          "sample_id": "S004",
+          "status": "withheld"
+        },
+        {
+          "sample_id": "S005",
+          "status": "withheld"
+        },
+        {
+          "sample_id": "S006",
+          "status": "released"
+        },
+        {
+          "sample_id": "S007",
+          "status": "released"
+        },
+        {
+          "sample_id": "S008",
+          "status": "released"
+        },
+        {
+          "sample_id": "S009",
+          "status": "released"
+        },
+        {
+          "sample_id": "S010",
+          "status": "released"
+        },
+        {
+          "sample_id": "S011",
+          "status": "released"
+        },
+        {
+          "sample_id": "S012",
+          "status": "released"
+        },
+        {
+          "sample_id": "S013",
+          "status": "released"
+        },
+        {
+          "sample_id": "S014",
+          "status": "released"
+        },
+        {
+          "sample_id": "S015",
+          "status": "released"
+        },
+        {
+          "sample_id": "S016",
+          "status": "released"
+        },
+        {
+          "sample_id": "S017",
+          "status": "released"
+        },
+        {
+          "sample_id": "S018",
+          "status": "released"
+        },
+        {
+          "sample_id": "S019",
+          "status": "released"
+        },
+        {
+          "sample_id": "S020",
+          "status": "released"
+        }
+      ]
+    }
+  ]
+}

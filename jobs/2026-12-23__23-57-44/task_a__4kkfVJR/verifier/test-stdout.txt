@@ -1,0 +1,35 @@
+{
+  "reward": 0,
+  "partial_reward": 0.0,
+  "criteria": {
+    "plan_integrity": true,
+    "immutable_state": true,
+    "P01_disposition": false,
+    "P01_eligible_libraries": false,
+    "P01_estimates_the_question": false,
+    "P01_batch_effects_cancel": false,
+    "P01_experimental_unit": false,
+    "P01_method_documented": false,
+    "P02_disposition": false,
+    "P02_evidence_request": false,
+    "P03_disposition": false,
+    "P03_eligible_libraries": false,
+    "P03_estimates_the_question": false,
+    "P03_batch_effects_cancel": false,
+    "P03_no_batch_assumption": false,
+    "P03_experimental_unit": false,
+    "P03_method_documented": false,
+    "P04_disposition": false,
+    "P04_eligible_libraries": false,
+    "P04_estimates_the_question": false,
+    "P04_batch_effects_cancel": false,
+    "P04_experimental_unit": false,
+    "P04_method_documented": false
+  },
+  "investigations": {
+    "P01": false,
+    "P02": false,
+    "P03": false,
+    "P04": false
+  }
+}

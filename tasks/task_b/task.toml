@@ -6,10 +6,10 @@ artifacts = [
 
 [task]
 name = "asheorann/task_b"
-version = "1.0.0"
-description = "Replicate-aware validation of preliminary findings"
+version = "3.0.0"
+description = "Audit of preliminary cell-population expression findings"
 authors = []
-keywords = ["scRNA-seq", "biological-replication", "statistical-validation"]
+keywords = ["scRNA-seq", "scientific-audit", "expression-analysis"]
 
 [metadata]
 
@@ -21,11 +21,11 @@ collect = []
 [verifier.env]
 
 [agent]
-timeout_sec = 900.0
+timeout_sec = 1800.0
 
 [environment]
 network_mode = "public"
-build_timeout_sec = 600.0
+build_timeout_sec = 1200.0
 os = "linux"
 
 [[environment.mcp_servers]]

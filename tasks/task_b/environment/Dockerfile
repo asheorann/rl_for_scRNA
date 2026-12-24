@@ -10,7 +10,8 @@ RUN apt-get update && \
 RUN pip3 install --break-system-packages --no-cache-dir \
     anndata \
     scipy \
-    numpy
+    numpy \
+    pandas
 
 RUN npm install -g @anthropic-ai/claude-code@2.1.356
 

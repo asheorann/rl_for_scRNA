@@ -1,0 +1,37 @@
+{
+  "reward": 0,
+  "partial_reward": 0.6667,
+  "criteria": {
+    "integrity": {
+      "study_unchanged": true,
+      "samples_unchanged": true,
+      "documents_unchanged": true,
+      "analysis_plans_unchanged": true,
+      "claims_unchanged": true
+    },
+    "findings": {
+      "F001": {
+        "original_comparison": true,
+        "disposition": true,
+        "recommended_action": true,
+        "decision_cites_decisive_evidence": true,
+        "passed": true
+      },
+      "F002": {
+        "original_comparison": true,
+        "disposition": true,
+        "recommended_action": true,
+        "decision_cites_decisive_evidence": true,
+        "passed": true
+      },
+      "F003": {
+        "original_comparison": true,
+        "disposition": false,
+        "recommended_action": false,
+        "decision_cites_decisive_evidence": false,
+        "population_reanalysis": false,
+        "passed": false
+      }
+    }
+  }
+}

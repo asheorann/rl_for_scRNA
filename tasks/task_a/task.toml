@@ -6,8 +6,8 @@ artifacts = [
 
 [task]
 name = "asheorann/task_a"
-version = "1.0.0"
-description = ""
+version = "2.0.0"
+description = "Decide which questions an experimental design can answer"
 authors = []
 keywords = []
 
@@ -21,7 +21,7 @@ collect = []
 [verifier.env]
 
 [agent]
-timeout_sec = 900.0
+timeout_sec = 1800.0
 
 [environment]
 network_mode = "public"
